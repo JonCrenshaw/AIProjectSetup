@@ -1,6 +1,6 @@
 # Project plan: AI project setup plugin
 
-*Status: draft plan, 2026-11-29. Nothing built yet. Name: **AIProjectSetup** (public GitHub repo). Plugin ID: `aiprojectsetup` (to confirm in M0).*
+*Status: draft plan, 2026-11-29. Nothing built yet. Name: **AIProjectSetup** (public GitHub repo). Plugin ID: `aips` (ADR 0016).*
 
 ---
 
@@ -78,7 +78,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── CONTRACT.md             # what every adapter must provide (see §7)
 │   ├── claude/                 # FULL adapter
 │   │   ├── hooks/              # hooks.json + scripts, see §8 (manifest "hooks" field points here)
-│   │   ├── agents/             # subagent definitions (manifest "agents" field points here)
+│   │   ├── agents/             # subagent definitions (manifest "agents" field lists each file; ADR 0016)
 │   │   ├── settings-templates/ # permission allowlists, plugin auto-enable, status line: written INTO projects by skills (plugins can't ship settings)
 │   │   └── notes.md            # Claude-specific behavior (CLAUDE.md vs AGENTS.md, memory, compaction)
 │   └── codex/                  # STUB in v1: manifest + list of gaps against CONTRACT.md
@@ -250,7 +250,7 @@ Each adapter documents how it provides each of these capabilities, or what it do
 |---|---|---|
 | Install / manifest | `.claude-plugin/` plugin + marketplace | Copy templates by hand |
 | Instructions file name | `CLAUDE.md` (imports `AGENTS.md` content) | `AGENTS.md` / `GEMINI.md` |
-| Run a skill | Plugin skills (namespaced) | Paste the skill text as a prompt |
+| Run a skill | Plugin skills (`/aips:<skill>`) | Paste the skill text as a prompt |
 | Fresh-context subagent | Plugin `agents/` | Ask the user to open a new session with a handover prompt |
 | Session-start event | `SessionStart` hook | `start` skill + instruction to run it |
 | Session-end event | `SessionEnd` hook → breadcrumb | Git state only |
@@ -345,7 +345,7 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 
 ## 13. Distribution and versioning
 
-- **Claude:** `claude plugin marketplace add <owner>/<repo>` then `claude plugin install <name>@<name>`. Cowork via marketplace or ZIP upload.
+- **Claude:** `claude plugin marketplace add JonCrenshaw/AIProjectSetup` then `claude plugin install aips@aips`. Cowork via marketplace or ZIP upload.
 - **OpenAI (later):** shared `skills/` plus root `plugin.json` (Agent Plugins format) and `.agents/plugins/marketplace.json`. First via `codex plugin marketplace add`; public directory submission (ZIP, verified identity, review; no hooks allowed) only if it's worth it.
 - **Semantic versioning.** A CI check keeps versions in sync across manifests. Every release has a changelog entry.
 - Each project's `.setup/config.yml` records the plugin version it was set up with; `retrofit` uses that to suggest upgrades.
@@ -378,7 +378,7 @@ Sized so each PR can be finished in one session.
 - ~~Public or private~~ → **public**.
 - ~~License~~ → **Apache-2.0**.
 - ~~Where the Claude manifest lives~~ → repo root `.claude-plugin/`, pointing `agents` and `hooks` into `hosts/claude/` (verified).
-- Skill names are namespaced (`/aiprojectsetup:wrap`), which is long. Shorter plugin ID? Decide in M1.
+- ~~Shorter plugin ID~~ → **`aips`** (`/aips:wrap`), ADR 0016.
 
 **Claude Code behavior:** ~~to confirm~~ → checked in M0. Results and their effect on the plan are in [`verification/m0-claude-code.md`](verification/m0-claude-code.md). Two changes: plugins can't ship settings or status line config (they become templates), and `CLAUDE.md` compaction instructions aren't documented (dropped).
 

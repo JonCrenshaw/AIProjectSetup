@@ -1,6 +1,6 @@
 # 0015. The repo root is the Claude plugin root
 
-- Status: Accepted
+- Status: Accepted; partly superseded by 0016 (names → `aips`; `agents` takes file paths, not a directory)
 - Date: 2026-11-29
 
 ## Context

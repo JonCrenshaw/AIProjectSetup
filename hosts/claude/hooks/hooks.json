@@ -1,0 +1,4 @@
+{
+  "description": "AIProjectSetup hooks. Empty until M3 (session start/end, pre-compaction, merge guard).",
+  "hooks": {}
+}

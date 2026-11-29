@@ -6,6 +6,8 @@ Sources: [hooks](https://code.claude.com/docs/en/hooks.md), [plugin manifest](ht
 
 ## Results
 
+> **Correction (M1, ADR 0016):** the manifest `agents` field takes `.md` file paths, not a directory; row "Manifest location / custom paths" below is wrong on that point. The plugin and marketplace are now named `aips`, not `aiprojectsetup`.
+
 | Plan assumption | Result | Effect on the plan |
 |---|---|---|
 | `SessionStart` hook, incl. after compaction | ✅ Matchers: `startup`, `resume`, `clear`, `compact`, `fork`. Stdout (or `additionalContext` JSON) is injected as context. | As planned. |
