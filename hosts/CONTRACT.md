@@ -20,4 +20,4 @@ Shared skills refer to these capabilities by name. Adding a tool means filling i
 | Permission model | How allowed and approval-required commands are configured |
 | Persistent memory | Any built-in memory, and what belongs there vs in project docs |
 
-The Claude adapter's answers are in [`docs/plan.md`](../docs/plan.md) §7–8 until M1 moves them to `hosts/claude/notes.md`. Fallbacks for tools without a capability are listed there too.
+The Claude adapter's answers are in [`claude/notes.md`](claude/notes.md). Fallbacks for tools without a capability are in [`docs/plan.md`](../docs/plan.md) §7 and in each pattern file's "With host capabilities" section.

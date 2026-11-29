@@ -1,0 +1,15 @@
+{
+  "name": "aips",
+  "description": "AIProjectSetup: a plugin for setting up and running projects with an AI coding agent.",
+  "owner": {
+    "name": "AIProjectSetup contributors",
+    "url": "https://github.com/JonCrenshaw/AIProjectSetup"
+  },
+  "plugins": [
+    {
+      "name": "aips",
+      "source": "./",
+      "description": "Session start, checkpoint and wrap, decision records and lesson routing."
+    }
+  ]
+}
