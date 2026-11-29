@@ -1,6 +1,6 @@
 # M1: Core skills + Claude manifest
 
-*Status: in progress · started 2026-11-29 · plan: [`plan.md`](../plan.md) §14*
+*Status: done 2026-11-29 · started 2026-11-29 · plan: [`plan.md`](../plan.md) §14*
 
 ## Goal
 
@@ -39,3 +39,7 @@ PRs 2 → 3 → 4 → 5 run in order: skills cite patterns, the manifest needs t
 ## Log
 
 - 2026-11-29: doc written; plugin ID `aips` chosen by the maintainer (ADR in PR 4).
+- 2026-11-29: PR 2 merged (pattern format + 11 core patterns + guide stubs).
+- 2026-11-29: PR 3 merged (five skills).
+- 2026-11-29: PR 4 merged (manifest, ADR 0016; `agents` takes files, not a directory).
+- 2026-11-29: PR 5: installed locally; start → checkpoint → wrap worked on a throwaway project; skill wording fixed from the run ([`verification/m1-end-to-end.md`](../verification/m1-end-to-end.md)). M1 done.

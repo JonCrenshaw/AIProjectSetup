@@ -5,7 +5,7 @@ description: Route a lesson learned to where the next mistake would happen (a ch
 
 # Lesson
 
-Implements [`P-lessons`](../../docs/patterns/P-lessons.md), as part of [`P-capture`](../../docs/patterns/P-capture.md).
+Implements [`P-lessons`](../../catalog/patterns/P-lessons.md), as part of [`P-capture`](../../catalog/patterns/P-capture.md).
 
 **Never write silently.** Propose; write only after the user agrees.
 

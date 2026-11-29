@@ -4,7 +4,7 @@ Tool-neutral process skills: one folder per skill, each with a `SKILL.md`. Shipp
 
 Rules:
 - Refer to **capabilities** defined in [`hosts/CONTRACT.md`](../hosts/CONTRACT.md) ("run a fresh-context reviewer", "the project instructions file"), never to one tool's tool names.
-- Each skill links to the guide page for the pattern(s) it implements.
+- Each skill links the pattern file(s) it implements in `catalog/patterns/` (that's where formats and templates live; the guide pages explain the why).
 
 Built (M1): `start`, `checkpoint`, `wrap`, `adr`, `lesson`. Planned (see [`docs/plan.md`](../docs/plan.md) §6): `new-project` (M2), `send-feedback` (M4), `retrofit` (M6).
 

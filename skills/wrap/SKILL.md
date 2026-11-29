@@ -5,11 +5,12 @@ description: Finish a piece of work and ship it. Checkpoints, checks docs are co
 
 # Wrap
 
-Implements [`P-wrap`](../../docs/patterns/P-wrap.md) and [`P-feedback`](../../docs/patterns/P-feedback.md).
+Implements [`P-wrap`](../../catalog/patterns/P-wrap.md) and [`P-feedback`](../../catalog/patterns/P-feedback.md).
 
 ## The yes
 
 - **Offer** the wrap when the work looks finished or the user says they're done. Say what it will do (branch, one-line commit summary, PR, merge).
+- When asking for the yes for steps 6–10, list the files the commit will include, including any docs steps 1–5 wrote (ADRs, feedback entries).
 - **Don't run steps 6–10 without the user's yes.** A yes covers this wrap only, unless the user explicitly says it covers later wraps too.
 - Steps 1–5 change only docs and are safe to run while you wait.
 
@@ -29,23 +30,33 @@ Also follow the project's own conventions from its instructions file: commit mes
 
 ## Steps
 
-1. **Checkpoint.** Run the `checkpoint` skill. `now.md` should now describe the state *after* this work merges: the next step is the next piece of work.
+1. **Checkpoint.** Run the `checkpoint` skill. `now.md` should describe the state *after this wrap finishes*: merged, or committed on a branch if the project has no remote or no PR tool (see steps 7–8). The next step is the next piece of work.
 
 2. **Consistency pass.** Compare the change (the diff against the main branch) with the docs:
    - Do docs, READMEs and the instructions file still describe what the code or content does?
    - Does the change respect the load-bearing principle? A decision made along the way has an ADR?
    - Is the instructions file still under its size budget (about 150 lines)?
-   If the host offers a fresh-context subagent, give it the diff and the list of docs and ask it to find contradictions; it hasn't seen this session, so it reads what's written, not what was meant. Otherwise do the pass yourself. Fix what it finds, or list it for the user.
+   If the host offers a fresh-context subagent, give it the diff and the list of docs and ask it to find contradictions; it hasn't seen this session, so it reads what's written, not what was meant. Tell it that `now.md` already describes the post-wrap state, so a branch or commit named there that doesn't exist yet is expected. Otherwise do the pass yourself.
+   Fix what it finds: a missing decision record → the `adr` skill; a lesson → the `lesson` skill; stale docs → edit them. List anything you can't fix for the user.
 
 3. **Notes triage.** If the inbox file has content, propose a home for each item (ADR, lesson, `now.md`, delete). Clear what's handled once the user agrees.
 
-4. **Feedback capture.** Skip if `feedback.mode` is `never`. Look back over the session for friction with the *process* (not the project): an instruction the user had to repeat, a skill step that didn't fit, a default they overrode, a step that confused. Append one entry per item to the feedback log in the format in `P-feedback`, describing the process only (no names, paths, code or project details). Nothing to log is fine. If unsent entries are at the threshold, offer to send (or, with no send skill installed, mention the count).
+4. **Feedback capture.** Skip if `feedback.mode` is `never`. Look back over the session for friction with the *process* (not the project): an instruction the user had to repeat, a skill step that didn't fit, a default they overrode, a step that confused. Append one entry per item to the feedback log, describing the process only (no names, paths, code or project details):
+
+   ```markdown
+   - YYYY-MM-DD · P-<pattern id> · <plugin version> · <host> · friction|missing|unused|bug
+     What happened (process only): ...
+     Suggestion: ...
+     Sent: no
+   ```
+
+   Plugin version: from the plugin's manifest. Host: the agent product's name. Pattern IDs are in the plugin's `catalog/patterns/`. Nothing to log is fine. If unsent entries are at the threshold, offer to send (or, with no send skill installed, mention the count).
 
 5. **Gates.** Run each command in `gates`. If one fails: stop. Record the failure in `now.md`, and if a PR exists or is created, leave it as a draft. Don't merge.
 
 6. **Commit.** If you're on the main branch, create a branch first, named by the project's convention. Stage only files that belong to this work. Write the message in the project's style (check recent `git log` if unsure). Never skip the project's commit checks.
 
-7. **Push.** No remote? Stop here and tell the user which steps were skipped (push, PR, merge). The work is committed locally.
+7. **Push.** No remote? Stop here and tell the user which steps were skipped (push, PR, merge, and the return to the main branch). Stay on the work branch so the user sees the work; merging it locally is their call.
 
 8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, and anything the consistency pass left open. No tool available? Give the user the compare link and stop.
 
