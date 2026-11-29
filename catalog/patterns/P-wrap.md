@@ -1,0 +1,40 @@
+---
+id: P-wrap
+title: Wrap tied to shipping
+tier: core
+summary: Commit, PR and merge happen only inside the wrap, which first checkpoints, checks consistency, triages notes and runs gates; git steps need the user's yes.
+skills: [wrap, checkpoint]
+capabilities: [Pre-command guard, Fresh-context subagent, Permission model]
+requires: [P-now, P-capture]
+config: [gates, wrap.merge, wrap.merge_method]
+guide: docs/patterns/P-wrap.md
+---
+
+## What
+The wrap is how work reaches the main branch: checkpoint → consistency pass → notes triage → feedback capture → gates → commit → push → PR → merge → clean main branch. The agent offers it when work looks finished or the user signals they're done.
+
+## Why
+If tidy-up depends on the user saying "wrap", it gets skipped whenever work is merged some other way. Tying it to shipping means every merge made through the agent passes the consistency pass (ADR 0009). Asking before git steps keeps outward-facing actions under the user's control.
+
+## When you don't need it
+Projects without version control: the wrap shrinks to checkpoint + consistency pass + notes triage. Projects without a remote or PR host stop after the commit.
+
+## Implementation
+- Gates are project facts: commands listed under `gates` in `.setup/config.yml` that must pass. No gates by default.
+- `wrap.merge` (default `true`) and `wrap.merge_method` (default `squash`) control the last steps.
+- A failing gate stops the wrap: leave the PR as a draft and record the failure in `now.md`.
+- Never run git steps without a yes. A yes covers later wraps in the same session only if the user says so.
+
+```markdown
+## Finishing: wrap
+Offer to wrap when work looks finished or the user signals they're done. Never run git steps without a yes.
+Commits, PRs and merges happen only as part of a wrap.
+```
+
+## With host capabilities
+- **Pre-command guard:** block a merge command when `now.md` wasn't updated on the branch.
+- **Fresh-context subagent:** run the consistency pass with a reviewer that hasn't seen the session.
+- **Permission model:** keep push and merge off the allowlist, so the host's prompt is a second approval.
+
+## Signals to add it
+Always.

@@ -1,0 +1,33 @@
+---
+id: P-start
+title: Session start ritual
+tier: core
+summary: Each session begins by loading state, running staleness checks, triaging the inbox and confirming the goal before any edit.
+skills: [start]
+capabilities: [Session-start event, Run a skill, Transcript access]
+requires: [P-now]
+config: [staleness.recap_after_days]
+guide: docs/patterns/P-start.md
+---
+
+## What
+A short routine at the start of every session: read the instructions file, `now.md` and the active milestone doc; check staleness (did the PR in `now.md` merge? has it been more than two weeks?); check whether the last session ended without a wrap; triage the inbox; confirm today's goal.
+
+## Why
+Sessions that start editing straight away often redo or contradict earlier work, and a stale `now.md` after a merge is the usual cause. Confirming the goal costs one message and catches misunderstandings before they cost a session.
+
+## When you don't need it
+Very short sessions that only answer a question. The goal check is still worth it.
+
+## Implementation
+- Run the `start` skill, or follow the start steps in the instructions file.
+- Staleness recap: if `now.md` is older than `staleness.recap_after_days` (default 14), open with a three-line recap.
+- Missed wrap: if git shows commits or uncommitted changes newer than `now.md`, offer a recovery checkpoint before new work.
+
+## With host capabilities
+- **Session-start event:** runs the cheap checks automatically and injects a short status, so nobody has to ask.
+- **Transcript access:** lets a recovery checkpoint read the previous session instead of guessing from git.
+- Fallback: the instructions file tells the agent to run `start` first.
+
+## Signals to add it
+Always.
