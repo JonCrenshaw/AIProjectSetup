@@ -9,7 +9,7 @@ Implements [`P-adr`](../../catalog/patterns/P-adr.md), as part of [`P-capture`](
 
 ## Project facts to read
 
-- Folder: `paths.decisions` in `.setup/config.yml`, default `docs/decisions/`.
+- Folder: `paths.decisions` in `.setup/config.yml`, default `docs/decisions/` (key reference: [`catalog/config.md`](../../catalog/config.md)).
 - Format: if the folder has a README (or the project's instructions file) describing a format, use it. Otherwise use the format in `P-adr`.
 
 ## Steps

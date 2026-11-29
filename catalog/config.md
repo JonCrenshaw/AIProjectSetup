@@ -1,0 +1,76 @@
+# `.setup/config.yml` reference
+
+Project facts the skills read. It lives in the user's project at `.setup/config.yml`, is committed, and is written by `new-project`. Decision: [ADR 0017](../docs/decisions/0017-config-schema.md). Commented example: [`templates/config.yml`](templates/config.yml).
+
+## Rules
+
+- **Every key is optional.** No file, or a missing key, means the default below. A project with no `.setup/config.yml` behaves exactly like one with every default.
+- **Format:** YAML. A dotted name here (`paths.now`) means nesting (`paths:` → `now:`).
+- **Paths** are relative to the project root. Folders end in `/`.
+- **Unknown keys are ignored**, so a config written by a newer plugin still works with an older one. Don't invent keys; add them here first.
+- **Wrong type or unreadable file:** say so in one line, use the defaults for what can't be read, and carry on. Never rewrite the file to fix it without the user's yes.
+- **Only facts a skill reads later go here.** Prose answers (principle, authority, expertise, correctness concerns) go in the instructions file.
+- **Every key a skill or pattern reads is listed here with the same default.** A skill's key table and a pattern's `config:` list must match this page.
+
+## Keys
+
+### Setup record
+
+Written by `new-project`. No M1 skill changes behavior on them; they record how the project was set up.
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `plugin_version` | string (semver) | none: set up before config existed, or by hand | `retrofit` (M6), to suggest upgrades |
+| `patterns` | list of pattern IDs | none: treat as core patterns only | `retrofit` (M6); `new-project` |
+| `hosts` | list of host adapter names (`hosts/<name>/`), e.g. `claude` | none: unknown | M3 settings generation; `new-project` |
+| `project.kind` | `code` · `non-code` | `code` | `new-project` (pattern choice); `retrofit` (M6) |
+| `project.team` | `solo` · `shared` | `solo` | `new-project` (pattern choice); `retrofit` (M6) |
+
+A bursty time pattern has no key of its own: `new-project` sets a lower `staleness.recap_after_days` and suggests smaller milestones.
+
+### Paths
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap` · `P-now` |
+| `paths.decisions` | folder | `docs/decisions/` | `adr`, `checkpoint`, `wrap` · `P-adr` |
+| `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap` · `P-start` |
+| `paths.feedback` | path | `.setup/feedback.md` | `start`, `wrap` · `P-feedback` |
+| `paths.milestones` | folder | `docs/milestones/` | `P-milestones` (M2) |
+| `paths.ideas` | folder | `docs/ideas/` | `P-ideas` (M2) |
+
+### Session start
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `staleness.recap_after_days` | integer ≥ 1 | `14` | `start` · `P-start` |
+
+### Wrap
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `gates` | list of shell commands, run from the project root | `[]` (none) | `wrap` · `P-wrap` |
+| `wrap.merge` | boolean | `true` | `wrap` · `P-wrap` |
+| `wrap.merge_method` | `squash` · `merge` · `rebase` | `squash` | `wrap` · `P-wrap` |
+
+### Feedback
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `feedback.mode` | `threshold` · `ask-every-wrap` · `private` · `never` | `threshold` | `start`, `wrap` · `P-feedback` |
+| `feedback.threshold_entries` | integer ≥ 1 | `5` | `start`, `wrap` · `P-feedback` |
+| `feedback.threshold_days` | integer ≥ 1 | `30` | `start`, `wrap` · `P-feedback` |
+
+The threshold is reached when unsent entries reach `threshold_entries`, or the oldest unsent entry is `threshold_days` old.
+
+### Reserved
+
+| Section | For |
+|---|---|
+| `permissions` | Answers for host settings files (permission allowlist, plugin auto-enable). Keys defined in M3; until then `new-project` doesn't write it. |
+
+## Adding a key
+
+1. Add it here: type, default, who reads it. The default must keep existing projects working unchanged.
+2. Add it to the reading skill's table and the pattern's `config:` list, with the same default.
+3. Renaming or removing a key, or changing a default, changes behavior in existing projects: it needs an ADR (`AGENTS.md`).

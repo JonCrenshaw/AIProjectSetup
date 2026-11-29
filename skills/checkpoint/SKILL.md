@@ -11,7 +11,13 @@ Implements [`P-capture`](../../catalog/patterns/P-capture.md) and [`P-context`](
 
 ## Project facts to read
 
-`.setup/config.yml` if it exists; otherwise defaults: `paths.now` = `docs/now.md`, `paths.decisions` = `docs/decisions/`, `paths.inbox` = `notes.txt`.
+`.setup/config.yml` if it exists; otherwise defaults (key reference: [`catalog/config.md`](../../catalog/config.md)):
+
+| Key | Default |
+|---|---|
+| `paths.now` | `docs/now.md` |
+| `paths.decisions` | `docs/decisions/` |
+| `paths.inbox` | `notes.txt` |
 
 ## Steps
 

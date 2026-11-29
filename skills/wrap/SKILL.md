@@ -16,7 +16,7 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md) and [`P-feedback`](../..
 
 ## Project facts to read
 
-`.setup/config.yml` if it exists; otherwise defaults:
+`.setup/config.yml` if it exists; otherwise defaults (key reference: [`catalog/config.md`](../../catalog/config.md)):
 
 | Key | Default |
 |---|---|
@@ -25,6 +25,7 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md) and [`P-feedback`](../..
 | `wrap.merge` | `true` |
 | `wrap.merge_method` | `squash` |
 | `feedback.mode` | `threshold` |
+| `feedback.threshold_entries`, `feedback.threshold_days` | `5`, `30` |
 
 Also follow the project's own conventions from its instructions file: commit message style, branch naming, extra wrap steps.
 
@@ -50,7 +51,7 @@ Also follow the project's own conventions from its instructions file: commit mes
      Sent: no
    ```
 
-   Plugin version: from the plugin's manifest. Host: the agent product's name. Pattern IDs are in the plugin's `catalog/patterns/`. Nothing to log is fine. If unsent entries are at the threshold, offer to send (or, with no send skill installed, mention the count).
+   Plugin version: from the plugin's manifest. Host: the agent product's name. Pattern IDs are in the plugin's `catalog/patterns/`. Nothing to log is fine. If unsent entries are at the threshold (see `start` step 4) and `feedback.mode` isn't `private`, offer to send (or, with no send skill installed, mention the count).
 
 5. **Gates.** Run each command in `gates`. If one fails: stop. Record the failure in `now.md`, and if a PR exists or is created, leave it as a draft. Don't merge.
 
