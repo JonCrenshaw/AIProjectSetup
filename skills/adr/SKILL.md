@@ -5,7 +5,7 @@ description: Record a decision as a numbered, append-only decision record (ADR),
 
 # Decision record
 
-Implements [`P-adr`](../../docs/patterns/P-adr.md), as part of [`P-capture`](../../docs/patterns/P-capture.md).
+Implements [`P-adr`](../../catalog/patterns/P-adr.md), as part of [`P-capture`](../../catalog/patterns/P-capture.md).
 
 ## Project facts to read
 

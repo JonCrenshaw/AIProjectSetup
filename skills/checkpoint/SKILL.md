@@ -5,7 +5,7 @@ description: Save the project's current state to disk without any git steps. Upd
 
 # Checkpoint
 
-Implements [`P-capture`](../../docs/patterns/P-capture.md) and [`P-context`](../../docs/patterns/P-context.md), writing [`P-now`](../../docs/patterns/P-now.md).
+Implements [`P-capture`](../../catalog/patterns/P-capture.md) and [`P-context`](../../catalog/patterns/P-context.md), writing [`P-now`](../../catalog/patterns/P-now.md).
 
 **No git.** No commit, push, branch change or stash. A checkpoint only writes project docs, so it never needs the user's yes, but say in one line what changed.
 
@@ -18,13 +18,13 @@ Implements [`P-capture`](../../docs/patterns/P-capture.md) and [`P-context`](../
 1. **Rewrite `now.md`.** Replace it, don't append. Keep the project's existing section headings; if there's no file, use the format in `P-now`. Make sure it has:
    - today's date;
    - the active branch / PR;
-   - what's in flight, and what's done since the last update (one line each, no history);
+   - what's in flight, and what finished since the last update (one line each, no history; if the file has no heading for finished work, fold it into the in-flight line rather than adding a heading);
    - what's waiting on the user;
    - **exactly one** next concrete step.
    Keep any project-specific fields that are already there (e.g. a review date).
 
 2. **File what's only in the conversation.** Look back over the session for:
-   - decisions with no ADR → write an ADR stub with the `adr` skill (context + decision is enough);
+   - decisions with no ADR → write an ADR stub with the `adr` skill (context + decision is enough). A decision is anything that changes behavior users rely on, adds a dependency, touches the load-bearing principle, or would need explaining twice: a rounding or edge-case rule counts;
    - lessons that clear the bar → propose them with the `lesson` skill (that skill asks before writing);
    - ideas or loose ends → one line in the inbox file, if the project has one; otherwise mention them.
 
