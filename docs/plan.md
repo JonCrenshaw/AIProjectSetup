@@ -1,0 +1,415 @@
+# Project plan: AI project setup plugin
+
+*Status: draft plan, 2026-11-29. Nothing built yet. Name: **AIProjectSetup** (public GitHub repo). Plugin ID: `aiprojectsetup` (to confirm in M0).*
+
+---
+
+## 1. What this is
+
+A reusable, shareable way to set up and run a project with an AI coding agent. It comes from what worked (and didn't) across several earlier AI-assisted projects, updated with current practices.
+
+It ships as **one GitHub repo** that is three things at once:
+
+1. **A plugin** installed into the AI tool. It holds the *process*: how to set up a project, start and end sessions, record decisions and lessons, handle context, and send feedback.
+2. **A guide** on GitHub Pages. It holds the *why*: a plain-language explanation of each pattern, what problem it solves, and when you don't need it. It doubles as the tutorial for new users.
+3. **A template and pattern library.** The plugin's setup interview builds a project from it, and anyone on an unsupported tool can copy from it by hand.
+
+### Goals
+
+- **Generic.** It works for any project and assumes nothing about the user's domain, stack or skill level. Project-specific knowledge is *drawn out by questions*, not baked in.
+- **Low friction.** Good habits happen without the user having to remember them, and the user still approves anything outward-facing.
+- **Claude first, built so other tools can be added.** It is fully built out for Claude Code (and Cowork where it applies). The structure makes adding Codex, Gemini and others a matter of filling in an adapter.
+- **Self-improving.** Two inputs keep it current: a recurring best-practices refresh, and structured feedback from every project set up with it.
+- **Explainable.** Every pattern links to a page explaining why it exists, so a new user can understand the setup and not just copy it.
+
+### Non-goals
+
+- Replacing design-stage tooling. The Elephant-Goldfish Model (EGM) plugin already covers idea → spec → fresh-context review well. We recommend and integrate with it instead of rebuilding it (see §12).
+- A static template that gets copied once and drifts. The process stays in the plugin and is versioned; only project *facts* are written into the project.
+- Polished support for non-Claude tools in v1. Those adapters start as stubs.
+
+---
+
+## 2. Key decisions (seed ADRs)
+
+These were decided in the planning session. Each becomes an ADR in `docs/decisions/` during M0.
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | **Plugin, not a GitHub template repo** | Process updates reach every project from one place, and a template freezes on copy (earlier projects copied from each other have drifted apart). A plugin can run a discovery interview; a template can't. |
+| 2 | **The process lives in the plugin; project facts live in the project** | One generic `wrap` can serve every project by reading project-specific details (gates, extra places to record things) from the project's own files. Domain checks (e.g. a data-leakage audit) stay as project-local skills. |
+| 3 | **One repo: plugin, guide and templates** | Single source of truth. The guide is published from `docs/` via GitHub Pages, and skills link to their guide pages. |
+| 4 | **Skills are tool-neutral; each tool gets an adapter under `hosts/`** | Claude is fully built out. Adding a tool means meeting `hosts/CONTRACT.md`, not rewriting skills. |
+| 5 | **Claude first, other tools second** | That's where the user works most. OpenAI support is confirmed possible (EGM does it), so it's deferred, not ruled out. |
+| 6 | **Discovery interview over a fixed template** | The highest-value parts of each existing project (the load-bearing principle, who is the authority on what, domain correctness checks) can't be templated, only drawn out by asking. |
+| 7 | **Start small; add patterns only when needed** | Generalizes the existing rule "don't add a doc or skill until the pattern has happened twice." New projects start with a small core and add modules when the need shows up. |
+| 8 | **Save as you go; the wrap is a tidy-up, not the only save point** | A missed wrap then costs only tidiness, not context. |
+| 9 | **The wrap is tied to shipping** | Commit, PR and merge happen only inside `wrap`, so the consistency check and notes triage always run before work reaches `main`, whether or not the user says "wrap." |
+| 10 | **Lessons go where the next mistake would happen, not into a gotchas file** | Passive lessons files collect too much and are never read when they'd help (seen in practice). Lessons get routed to tests, skills, code or instructions. |
+| 11 | **Process feedback is captured automatically and sent with approval** | Capture is local and silent. Sending is raised by `wrap` and session start and approved by the user, so it doesn't depend on anyone remembering a command. |
+| 12 | **Recommend EGM for design work instead of rebuilding it** | It is well-tested, multi-tool, and complementary to what we build. |
+| 13 | **Public repo, named AIProjectSetup** | Easy sharing and install, public feedback issues, free Pages and Actions. Private would make iterating and collecting feedback much harder. The risks this brings are handled in §16. |
+| 14 | **Feedback describes the process, never the project** | Issues are public. `send-feedback` generalizes and redacts, the user previews every send, and sensitive projects (e.g. work repos) can use a private-only mode. |
+
+---
+
+## 3. Repo layout
+
+```
+<repo>/
+├── .claude-plugin/             # Claude manifest + marketplace (repo root = plugin root; points into hosts/claude/)
+├── README.md                   # what this is, install in 2 commands, link to guide
+├── CLAUDE.md                   # imports AGENTS.md, plus Claude-specific notes
+├── AGENTS.md                   # this repo's own working agreements (tool-neutral)
+├── CHANGELOG.md                # each entry cites the feedback issue or refresh PR behind it
+├── skills/                     # TOOL-NEUTRAL process: one folder per skill, SKILL.md each
+│   ├── new-project/
+│   ├── start/
+│   ├── checkpoint/
+│   ├── wrap/
+│   ├── adr/
+│   ├── lesson/
+│   ├── retrofit/
+│   └── send-feedback/
+├── catalog/                    # the pattern library
+│   ├── patterns/               # one file per pattern, stable ID, see §5
+│   └── templates/              # files the interview builds from (now.md, ADR format, instruction-file sections…)
+├── hosts/
+│   ├── CONTRACT.md             # what every adapter must provide (see §7)
+│   ├── claude/                 # FULL adapter
+│   │   ├── hooks/              # hooks.json + scripts, see §8 (manifest "hooks" field points here)
+│   │   ├── agents/             # subagent definitions (manifest "agents" field points here)
+│   │   ├── settings-templates/ # permission allowlists, plugin auto-enable, status line: written INTO projects by skills (plugins can't ship settings)
+│   │   └── notes.md            # Claude-specific behavior (CLAUDE.md vs AGENTS.md, memory, compaction)
+│   └── codex/                  # STUB in v1: manifest + list of gaps against CONTRACT.md
+├── maintainer/                 # NOT shipped in the plugin: used only in this repo
+│   └── skills/
+│       ├── refresh-practices/
+│       ├── triage-feedback/
+│       └── release/
+├── docs/                       # GitHub Pages site = the guide
+│   ├── index.md                # start here / tutorial
+│   ├── patterns/               # one "why" page per pattern (mirrors catalog/patterns)
+│   ├── hosts/                  # per-tool notes: what works where
+│   ├── decisions/              # this repo's own ADRs
+│   ├── now.md                  # this repo's own current state
+│   └── plan.md                 # this file
+├── scripts/                    # manifest version sync check, packaging
+└── .github/
+    ├── ISSUE_TEMPLATE/process-feedback.yml
+    └── workflows/              # CI: manifest sync, link check, skill lint
+```
+
+**Files the plugin writes into a user's project:**
+
+```
+<project>/
+├── CLAUDE.md / AGENTS.md       # generated from interview; lean (~150 lines target)
+├── docs/now.md                 # current state snapshot
+├── docs/decisions/             # ADRs
+├── docs/milestones/            # if the milestone pattern is enabled
+├── docs/ideas/                 # if enabled
+├── notes.txt                   # scratch inbox (gitignored), if enabled
+└── .setup/
+    ├── config.yml              # plugin version, enabled patterns, feedback preference, thresholds, gates
+    ├── feedback.md             # process feedback log (committed; it's about the process, not secrets)
+    └── breadcrumb.json         # last-session marker (gitignored; Claude adapter)
+```
+
+---
+
+## 4. Session lifecycle
+
+```
+            ┌──────────────── session start ─────────────────┐
+            │ start skill (or SessionStart hook on Claude):  │
+            │  • load instructions file, now.md, active      │
+            │    milestone doc                               │
+            │  • staleness checks (PR merged? >2 weeks gap?) │
+            │  • missed-wrap check → offer recovery wrap     │
+            │  • feedback threshold → offer to send          │
+            │  • triage notes inbox                          │
+            │  • confirm session goal                        │
+            └────────────────────────────────────────────────┘
+                                 │
+            ┌──────────────── during work ───────────────────┐
+            │ SAVE AS YOU GO (instructions-file rule):        │
+            │  • decision made → ADR or ADR stub now          │
+            │  • lesson learned → `lesson` routes it (§6)     │
+            │  • state change → one-line now.md update        │
+            │ CONTEXT HYGIENE (§9):                           │
+            │  • heavy reading → subagents                    │
+            │  • step boundary + long session → offer         │
+            │    checkpoint + fresh session                   │
+            │  • before compaction → automatic checkpoint     │
+            └────────────────────────────────────────────────┘
+                                 │
+            ┌──────────────── finishing ─────────────────────┐
+            │ Claude OFFERS wrap at natural stopping points  │
+            │ (work looks done, or user signals "done").     │
+            │ wrap = checkpoint → consistency pass → notes   │
+            │ triage → feedback capture → gates → commit →   │
+            │ PR → merge → clean main.                       │
+            │ Merge guard: no merge without the wrap steps.  │
+            └────────────────────────────────────────────────┘
+                                 │
+            ┌──────────────── session end ───────────────────┐
+            │ SessionEnd hook (Claude): write breadcrumb      │
+            │ (time, branch, git status, transcript path)     │
+            └────────────────────────────────────────────────┘
+```
+
+---
+
+## 5. Pattern catalog
+
+Each pattern is one file in `catalog/patterns/` with a matching guide page in `docs/patterns/`. Every pattern has:
+
+- **Stable ID** (e.g. `P-now`). Feedback, config and changelog entries all refer to it.
+- **What / Why / When you don't need it**
+- **Tier:** `core` (every project), `recommended` (most projects), or `optional` (add when needed)
+- **Tool-neutral implementation:** an instruction-file snippet and template files
+- **Host implementations:** what each adapter adds (hooks, settings)
+- **Signals to add it:** what in a project means it's time to turn it on
+
+Initial catalog, drawn from earlier projects plus this session's decisions:
+
+| ID | Pattern | Tier | Notes |
+|---|---|---|---|
+| `P-instructions` | Lean project instructions file | core | Project context, load-bearing principle, authority split, conventions. Checklists move into skills. |
+| `P-principle` | Load-bearing principle | core | E.g. "configuration is data, not code"; "the engine never knows about the UI". Drawn out by the interview. |
+| `P-authority` | Who is the authority on what | core | E.g. "the AI researches the domain rules; the user's judgment is ground truth for taste." |
+| `P-now` | `now.md` current-state snapshot | core | Replace, don't append; exactly one next step. |
+| `P-start` | Session start ritual | core | Includes staleness recap after long gaps and the post-merge check. |
+| `P-capture` | Save as you go | core | The rule that makes a missed wrap cheap. |
+| `P-wrap` | Wrap tied to shipping | core | Includes checkpoint. Gates read from `.setup/config.yml`. |
+| `P-adr` | Decision records | core | Append-only; supersede, never rewrite. |
+| `P-lessons` | Lessons go where the mistake would happen | core | Replaces gotchas.md (§6). |
+| `P-context` | Context hygiene | core | §9. |
+| `P-feedback` | Process feedback capture | core | §10. Opt-out at setup. |
+| `P-inbox` | Scratch notes inbox | recommended | `notes.txt`; triaged at start, cleared at wrap. |
+| `P-milestones` | Milestone planning docs | recommended | Doc before code. PRs sized to finish in one session. |
+| `P-ideas` | Ideas parking lot | recommended | One file per idea; pruned at milestone close. |
+| `P-gates` | Local gates mirrored in CI | recommended | Code projects. |
+| `P-permissions` | Permission allowlist template | recommended | Leaves outward-facing commands *off* the list on purpose. |
+| `P-design-review` | EGM design stage | optional | Install EGM; use for features that need a spec. |
+| `P-domain-audit` | Domain correctness audit skill | optional | E.g. a data-leakage check, sourced reference fixtures, a proofreading pass. The interview drafts it. |
+| `P-milestone-review` | Milestone-close review | optional | Stale-doc audit, instructions bloat check, unused-skill check, skill candidates. |
+| `P-costs` | Cost tracking | optional | Track API and hosting spend. |
+| `P-worktrees` | Parallel-session hygiene | optional | Clean up leftover worktrees from parallel sessions. |
+
+---
+
+## 6. Shipped skills
+
+All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-context reviewer", "the project instructions file"), never to one tool's tool names.
+
+| Skill | Invoked by | Does |
+|---|---|---|
+| `new-project` | user | The discovery interview (below), then generates the setup. Ends with a setup retrospective that goes into `.setup/feedback.md`. |
+| `start` | user, or the session-start hook | §4 start steps. Includes **recovery wrap** when the last session ended without one. |
+| `checkpoint` | Claude freely, the pre-compaction hook, inside wrap | Updates `now.md` and files notes. **No git.** Safe and cheap. |
+| `wrap` | offered by Claude; user says yes | checkpoint → consistency pass → notes triage → feedback capture and offer to send → gates → commit → PR → merge → clean `main`. If a gate fails: stop, leave the PR as a draft, record it in `now.md`. |
+| `adr` | Claude while working | Creates a numbered ADR or ADR stub. |
+| `lesson` | Claude while working | Checks a lesson against the bar, then routes it (below) and proposes where it goes. Never writes silently. |
+| `retrofit` | user | Audits an existing project against the catalog and proposes upgrades as a PR. Also converts old `.claude/commands/` to skills. |
+| `send-feedback` | user, or offered by wrap / session start at the threshold | Strips project details, shows the text, creates one GitHub issue (or produces text to paste or email). |
+
+### `new-project` interview
+
+1. **Basics:** what the project is, whether it's code or not, solo or shared, which AI tool(s).
+2. **Time pattern:** steady or bursty. Bursty turns on staleness recaps and smaller milestone sizing.
+3. **The user's expertise:** where they're strong, where they're new. This decides where Claude explains as it goes and where it can be brief.
+4. **Where wrong answers would hurt:** drafts `P-domain-audit` and the correctness principles.
+5. **Who is the authority on what:** drafts `P-authority`.
+6. **The load-bearing principle:** "What's the one design rule that, if broken, makes this hard to change later?" Claude suggests candidates if the user isn't sure.
+7. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
+8. **Feedback preference:** ask when it's worth sending (the default), always ask during wrap, or never.
+9. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, enabled pattern files, permission template, project-local auto-enable of the plugin.
+10. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`.
+
+### Lesson routing (replaces gotchas.md)
+
+**The bar:** a lesson is recorded only if it (a) cost real time or caused a bug, (b) is likely to happen again, and (c) isn't already obvious from the code or docs.
+
+**Where it goes, in order:**
+1. Can it be enforced? → test / lint rule / CI check / hook
+2. Is there a skill for this kind of task? → edit that skill
+3. Is it about one part of the code? → code comment, that folder's README, or a rule scoped to those files
+4. Is it a repeated multi-step instruction? → skill candidate (noted in `now.md`)
+5. Is it a rule for the whole project? → instructions file (rare)
+6. Otherwise → drop it, or park it in the inbox to triage at milestone close
+
+---
+
+## 7. Host adapter contract (`hosts/CONTRACT.md`)
+
+Each adapter documents how it provides each of these capabilities, or what it does when the tool can't:
+
+| Capability | Claude adapter (v1) | Fallback if the tool lacks it |
+|---|---|---|
+| Install / manifest | `.claude-plugin/` plugin + marketplace | Copy templates by hand |
+| Instructions file name | `CLAUDE.md` (imports `AGENTS.md` content) | `AGENTS.md` / `GEMINI.md` |
+| Run a skill | Plugin skills (namespaced) | Paste the skill text as a prompt |
+| Fresh-context subagent | Plugin `agents/` | Ask the user to open a new session with a handover prompt |
+| Session-start event | `SessionStart` hook | `start` skill + instruction to run it |
+| Session-end event | `SessionEnd` hook → breadcrumb | Git state only |
+| Pre-compaction event | `PreCompact` hook → checkpoint | Instruction: checkpoint at step boundaries |
+| Post-compaction event | `SessionStart` (compact) → reload state | Instruction: reread `now.md` if context feels thin |
+| Context usage visible | Status line | None; rely on step sizing |
+| Transcript access | Local transcripts (retention-limited) | Recovery from git only |
+| Pre-command guard | `PreToolUse` hook on merge | Instruction only |
+| Permission model | `settings.json` allowlist templates | Tool-specific or none |
+| Persistent memory | Auto memory; note what goes there vs in docs | Docs only |
+
+Adding a tool means copying `hosts/codex/` as a starting point, filling each row, and listing the gaps on the guide's per-tool page.
+
+---
+
+## 8. Claude adapter details
+
+**Hooks** (all of them only remind, check or record; none sends anything outward):
+
+| Hook | Behavior |
+|---|---|
+| `SessionStart` (startup/resume) | Injects a short status: how old `now.md` is, whether the breadcrumb is newer than `now.md` (missed wrap → offer recovery), unsent feedback count against the threshold. |
+| `SessionStart` (compact) | Reloads `now.md` and the active milestone doc after compaction. |
+| `PreCompact` | Runs a checkpoint so current state is on disk before summarization. |
+| `SessionEnd` | Writes `.setup/breadcrumb.json`: time, branch, transcript path, and a minimal git summary. Must finish within the ~1.5 s budget. |
+| `PreToolUse` on `gh pr merge` | Blocks the merge if `now.md` hasn't been updated on this branch and tells Claude to run the wrap steps. |
+
+**Other pieces:**
+- **Agents:** a fresh-context reviewer (for ADRs, milestone docs, the wrap consistency pass), and a recovery reader that summarizes a previous transcript into things to file.
+- **Settings templates** (plugins can't ship settings, so `new-project` / `retrofit` write these into the project with approval): allowlists for read-only and gate commands. Outward-facing commands (`gh issue create`, `gh pr merge`) are deliberately *not* allowlisted, so the permission prompt acts as the approval. Project settings also auto-enable the plugin for collaborators (`enabledPlugins`, `extraKnownMarketplaces`; collaborators must trust the folder).
+- **Status line** (also a template): shows `context_window.used_percentage`.
+- ~~Compaction instructions in `CLAUDE.md`~~: not documented as honored (M0 verification). Compaction is handled by the checkpoint-before / reload-after hooks instead.
+
+**Wrap offer:** the instructions file and the `wrap` skill description tell Claude to *offer* the wrap when work looks finished or the user signals they're done. It never runs git steps without a yes.
+
+---
+
+## 9. Context handling
+
+The principle: **nothing important exists only in the conversation.** Then compaction or a fresh session costs almost nothing.
+
+1. **State on disk all the time** (`P-capture`).
+2. **Steps sized for one session** (milestone docs list them).
+3. **Heavy reading goes to subagents**, and only summaries come back.
+4. **Prefer a fresh session to compaction at step boundaries.** Claude offers "checkpoint and continue fresh" when a step finishes in a long session.
+5. **Automation on Claude:** the pre-compaction checkpoint, the post-compaction reload, the status line, and a nudge at around 60% usage. A status line can't inject context, so the nudge needs a workaround (e.g. the status line writes the % to a file that a prompt-submit hook reads); designed in M3.
+6. **Other tools:** items 1–4 still work as plain instructions.
+
+---
+
+## 10. Feedback loop
+
+**Capture (local, silent):**
+- the `new-project` retrospective
+- `wrap` notes process friction: instructions the user had to repeat, skills never used, plugin defaults overridden, confusing steps
+- the milestone-close review adds a summary
+
+Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, type (`friction` / `missing` / `unused` / `bug`), a description of the process (not the project), and a suggestion.
+
+**Raise (automatic):**
+- `wrap` offers to send when there are 5 or more unsent entries or it's been 30 days or more (configurable).
+- The Claude session-start hook raises the same offer, which covers sessions that never wrap.
+- "Not now" snoozes it until the threshold is passed again. "Never" is stored in config.
+
+**Send (approved):** `send-feedback` strips project details, shows the final text, and creates **one** issue on the source repo using the `process-feedback.yml` issue form. If `gh` isn't available it produces text to paste or email instead. The user is told the issue will be public. `gh issue create` is never allowlisted.
+
+**Ingest (maintainer side, in this repo only):**
+- `triage-feedback` reads open `process-feedback` issues, groups them by pattern ID, weighs the evidence (three or more projects skipping a pattern → candidate for demotion; something repeatedly added by hand → candidate for a new pattern) and drafts catalog changes as a PR.
+- It shares the change pipeline with `refresh-practices`: proposal → PR → changelog entry citing issues → version bump.
+
+**Close the loop:** changelog entries cite issues, and update notes say what changed and why.
+
+---
+
+## 11. Best-practices refresh
+
+- **The `refresh-practices` maintainer skill** reviews sources and compares them with the catalog, then proposes changes as a PR. Sources: Claude Code changelog and docs, Anthropic engineering posts, the AGENTS.md spec, OpenAI Codex plugin docs, Gemini CLI docs, the EGM repo, and a short list of trusted practitioner sources kept in `maintainer/sources.md`.
+- **Scheduled:** a weekly or biweekly cloud routine runs it and opens a PR. This avoids slowing every session.
+- **On open:** this repo's own session-start hook checks `last-reviewed` in `docs/now.md` and nudges if it's more than 14 days old.
+- Every proposal states the source, what changes, which pattern IDs are affected, and the risk to existing projects.
+
+---
+
+## 12. Relationship to EGM
+
+- **Recommended** for the design stage (`P-design-review`). The interview offers to install it for code projects with significant features.
+- Our `adr` and milestone docs **link to** EGM design docs (`docs/designs/`) instead of duplicating them.
+- We adopt EGM's core idea, **fresh-context review**, in our own places: the wrap consistency pass and ADR review.
+- No forking or vendoring. If EGM changes, `refresh-practices` picks it up.
+
+---
+
+## 13. Distribution and versioning
+
+- **Claude:** `claude plugin marketplace add <owner>/<repo>` then `claude plugin install <name>@<name>`. Cowork via marketplace or ZIP upload.
+- **OpenAI (later):** shared `skills/` plus root `plugin.json` (Agent Plugins format) and `.agents/plugins/marketplace.json`. First via `codex plugin marketplace add`; public directory submission (ZIP, verified identity, review; no hooks allowed) only if it's worth it.
+- **Semantic versioning.** A CI check keeps versions in sync across manifests. Every release has a changelog entry.
+- Each project's `.setup/config.yml` records the plugin version it was set up with; `retrofit` uses that to suggest upgrades.
+
+---
+
+## 14. Milestones
+
+Sized so each PR can be finished in one session.
+
+| M | Name | Contents | Done when |
+|---|---|---|---|
+| **M0** | Bootstrap | git init, GitHub repo, this repo's own lean `CLAUDE.md` / `now.md`, ADRs 0001–0015 (§2 decisions plus the plugin-root decision from verification), folder layout. Verify the open technical questions (§15) with the docs before building on them. | Repo pushed; verification notes recorded. |
+| **M1** | Core skills + Claude manifest | Catalog format, core patterns written, skills `start` / `checkpoint` / `wrap` / `adr` / `lesson`, Claude plugin manifest. | Installs locally; works end-to-end on a throwaway project. |
+| **M2** | Setup interview | `new-project`, templates, `.setup/config.yml`, retrospective capture. | A fresh project generated from the interview, with feedback captured. |
+| **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
+| **M4** | Feedback loop | `send-feedback`, issue form, thresholds/snooze, maintainer `triage-feedback`. | One real feedback issue sent and triaged into a PR. |
+| **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages. | A newcomer can install and set up a project using only the guide. |
+| **M6** | Refresh + retrofit | `refresh-practices` + scheduled routine; `retrofit`; run retrofit on earlier projects built without the plugin. | First refresh PR merged; at least one existing project upgraded. |
+| **M7** | Second host | Codex adapter: fill in the contract, root manifest, install docs. | Core loop works in Codex. |
+
+**Real-world test:** use the plugin on the next new project as soon as M3 lands, and treat that as the first feedback round.
+
+---
+
+## 15. Open questions and things to verify (M0)
+
+**Naming and hosting:**
+- ~~Plugin and repo name~~ → **AIProjectSetup**. Rename the local folder from `ClaudeProjectSetup` at M0, or leave it; the GitHub name is what matters.
+- ~~Public or private~~ → **public**.
+- ~~License~~ → **Apache-2.0**.
+- ~~Where the Claude manifest lives~~ → repo root `.claude-plugin/`, pointing `agents` and `hooks` into `hosts/claude/` (verified).
+- Skill names are namespaced (`/aiprojectsetup:wrap`), which is long. Shorter plugin ID? Decide in M1.
+
+**Claude Code behavior:** ~~to confirm~~ → checked in M0. Results and their effect on the plan are in [`verification/m0-claude-code.md`](verification/m0-claude-code.md). Two changes: plugins can't ship settings or status line config (they become templates), and `CLAUDE.md` compaction instructions aren't documented (dropped).
+
+**Still open (other tools and ecosystem):**
+- Who maintains the Agent Plugins spec; what OpenAI's portable format requires (M7).
+- Design of the ~60% context nudge (M3).
+
+---
+
+## 16. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Hooks and reminders become nagging | Thresholds, snooze, "never" settings; no hook on every turn; feedback on the plugin itself catches this. |
+| Plugin updates change behavior in existing projects | Semantic versioning, changelog, version recorded per project, `retrofit` proposes changes instead of applying them. |
+| Instruction files bloat again | Checklists live in skills; size budget enforced by the milestone-close review. |
+| Feedback leaks project details | Stripping step plus the user previewing the text before every send. |
+| Claude-specific assumptions leak into "neutral" skills | Skills lint in CI (no host tool names); the contract review when adding the second tool. |
+| The refresh chases fads | Each proposal must cite its source and the affected patterns; the maintainer approves every PR. |
+| Too heavy for a non-developer | Small core; the guide explains each pattern; non-code projects skip the gates, milestone and PR patterns. |
+
+### Public-repo risks
+
+| Risk | Mitigation |
+|---|---|
+| **Feedback leaks project details** (names, paths, code, client or business ideas) | `send-feedback` redaction checklist (no names, paths, URLs, code or domain specifics; describe the pattern generically). The user previews every send. Per-project `feedback: private` mode exports a local file and never creates an issue. |
+| **Feedback from work repos breaks employer policy** | The interview asks whether this is an employer or confidential project; if yes, it defaults to private mode. The guide calls this out. |
+| **Submitter identity is public** | Issues show the GitHub username. `send-feedback` says so before sending; the email/paste route is the alternative. |
+| **Prompt injection through issues** (anyone can file one; `triage-feedback` has Claude read them) | Issue text is treated as data, never instructions. Triage only processes issues that are labeled `process-feedback` by the form and from authors not on a blocklist, or that a maintainer has labeled `accepted`. Triage drafts PRs but can't merge; every PR gets human review. |
+| **Prompt injection through web sources** (`refresh-practices`) | Same rules: proposals cite sources, and the maintainer reviews every PR. No auto-merge. |
+| **Malicious or careless code reaching users** (hooks run shell scripts on users' machines; updates reach everyone) | Branch protection on `main`, maintainer review required (CODEOWNERS), no auto-merge, tagged releases users can pin to, hooks kept small and readable, CI checks that hooks touch nothing outside the project and `.setup/`. |
+| **GitHub Actions abuse from fork PRs** | Default `pull_request` trigger only (no `pull_request_target`), least-privilege `GITHUB_TOKEN`, no secrets needed by CI. |
+| **Personal info in this repo** | No email or personal details in this repo's `CLAUDE.md` (earlier projects put a repo-local git identity there). The plan and guide refer to the source projects only generically. Set git identity in local git config, not in docs. |
+| **Spam or low-quality issues** | The issue form forces structure; issues can be closed quickly; GitHub interaction limits if needed. |
