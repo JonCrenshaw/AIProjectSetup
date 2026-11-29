@@ -6,7 +6,7 @@ summary: Each session begins by loading state, running staleness checks, triagin
 skills: [start]
 capabilities: [Session-start event, Run a skill, Transcript access]
 requires: [P-now]
-config: [staleness.recap_after_days]
+config: [staleness.recap_after_days, paths.inbox]
 guide: docs/patterns/P-start.md
 ---
 

@@ -1,0 +1,37 @@
+---
+name: checkpoint
+description: Save the project's current state to disk without any git steps. Updates now.md and files loose decisions and lessons. Safe and cheap; use freely at step boundaries, before the conversation is summarized, when the user asks to save, and as the first step of a wrap.
+---
+
+# Checkpoint
+
+Implements [`P-capture`](../../docs/patterns/P-capture.md) and [`P-context`](../../docs/patterns/P-context.md), writing [`P-now`](../../docs/patterns/P-now.md).
+
+**No git.** No commit, push, branch change or stash. A checkpoint only writes project docs, so it never needs the user's yes, but say in one line what changed.
+
+## Project facts to read
+
+`.setup/config.yml` if it exists; otherwise defaults: `paths.now` = `docs/now.md`, `paths.decisions` = `docs/decisions/`, `paths.inbox` = `notes.txt`.
+
+## Steps
+
+1. **Rewrite `now.md`.** Replace it, don't append. Keep the project's existing section headings; if there's no file, use the format in `P-now`. Make sure it has:
+   - today's date;
+   - the active branch / PR;
+   - what's in flight, and what's done since the last update (one line each, no history);
+   - what's waiting on the user;
+   - **exactly one** next concrete step.
+   Keep any project-specific fields that are already there (e.g. a review date).
+
+2. **File what's only in the conversation.** Look back over the session for:
+   - decisions with no ADR → write an ADR stub with the `adr` skill (context + decision is enough);
+   - lessons that clear the bar → propose them with the `lesson` skill (that skill asks before writing);
+   - ideas or loose ends → one line in the inbox file, if the project has one; otherwise mention them.
+
+3. **Milestone doc.** If `now.md` links an active milestone doc with a log section, add one dated line for any step finished since the last entry.
+
+4. **Report** in one or two lines: what changed, and the next step.
+
+## In a long session
+
+If this checkpoint falls at the end of a step and the session has been long, offer to continue in a fresh session. `now.md` is the handover: a new session only needs to run `start`.
