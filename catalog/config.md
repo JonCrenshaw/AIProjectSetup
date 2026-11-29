@@ -34,10 +34,10 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 |---|---|---|---|
 | `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap` · `P-now` |
 | `paths.decisions` | folder | `docs/decisions/` | `adr`, `checkpoint`, `wrap` · `P-adr` |
-| `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap` · `P-start` |
+| `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap` · `P-start`, `P-inbox` |
 | `paths.feedback` | path | `.setup/feedback.md` | `start`, `wrap` · `P-feedback` |
-| `paths.milestones` | folder | `docs/milestones/` | `P-milestones` (M2) |
-| `paths.ideas` | folder | `docs/ideas/` | `P-ideas` (M2) |
+| `paths.milestones` | folder | `docs/milestones/` | `P-milestones` |
+| `paths.ideas` | folder | `docs/ideas/` | `P-ideas` |
 
 ### Session start
 
@@ -49,7 +49,7 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
-| `gates` | list of shell commands, run from the project root | `[]` (none) | `wrap` · `P-wrap` |
+| `gates` | list of shell commands, run from the project root | `[]` (none) | `wrap` · `P-wrap`, `P-gates` |
 | `wrap.merge` | boolean | `true` | `wrap` · `P-wrap` |
 | `wrap.merge_method` | `squash` · `merge` · `rebase` | `squash` | `wrap` · `P-wrap` |
 
@@ -67,7 +67,7 @@ The threshold is reached when unsent entries reach `threshold_entries`, or the o
 
 | Section | For |
 |---|---|
-| `permissions` | Answers for host settings files (permission allowlist, plugin auto-enable). Keys defined in M3; until then `new-project` doesn't write it. |
+| `permissions` | Answers for host settings files (permission allowlist, plugin auto-enable). Used by `P-permissions`. Keys defined in M3; until then `new-project` doesn't write it. |
 
 ## Adding a key
 
