@@ -45,3 +45,4 @@ Order: 2 → 3 → 4 → 5 → 6. Patterns need the schema to name their keys, t
 
 - 2026-11-29: doc written; maintainer chose recommended-tier patterns only and deferred settings files to M3.
 - 2026-11-29: PR 2 config schema (`catalog/config.md`, example, ADR 0017); added setup-record keys, `paths.milestones`, `paths.ideas`; `permissions` reserved for M3.
+- 2026-11-29: PR 3 recommended pattern files and guide stubs (`P-inbox`, `P-milestones`, `P-ideas`, `P-gates`, `P-permissions`); `P-permissions` reads no keys until M3 and its template lives in the host adapter; no CI template in M2.

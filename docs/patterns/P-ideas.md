@@ -1,0 +1,13 @@
+# Ideas parking lot (`P-ideas`)
+
+*Tier: recommended · Pattern file: [`catalog/patterns/P-ideas.md`](../../catalog/patterns/P-ideas.md)*
+
+> **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
+
+One committed file per idea that isn't scheduled yet, pruned when a milestone closes.
+
+## Why
+Good ideas that come up mid-task derail the session if acted on and get lost if not. The inbox is for triage within days; ideas need a longer-lived, committed home. One file per idea keeps each one linkable from a milestone doc or ADR and makes deleting one a clean change.
+
+## When you don't need it
+Projects with an issue tracker the team already uses for this, or projects with few enough ideas that the inbox and `now.md` cover them.
