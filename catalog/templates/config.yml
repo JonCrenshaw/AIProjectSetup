@@ -1,0 +1,49 @@
+# .setup/config.yml: project facts the AIProjectSetup skills read.
+# Reference (every key, type, default, reader): catalog/config.md in the plugin.
+# Every key is optional; a missing key uses the default shown in its comment.
+
+# --- Setup record (written by new-project) ---
+plugin_version: 0.1.0          # plugin version this project was set up with
+patterns:                      # enabled pattern IDs; default: core only
+  - P-now
+  - P-start
+  - P-capture
+  - P-context
+  - P-wrap
+  - P-adr
+  - P-lessons
+  - P-instructions
+  - P-principle
+  - P-authority
+  - P-feedback
+hosts: [claude]                # AI tools in use (host adapter names)
+project:
+  kind: code                   # code | non-code (default: code)
+  team: solo                   # solo | shared (default: solo)
+
+# --- Paths (relative to the project root; folders end in /) ---
+paths:
+  now: docs/now.md             # default
+  decisions: docs/decisions/   # default
+  inbox: notes.txt             # default; keep it gitignored
+  feedback: .setup/feedback.md # default
+  milestones: docs/milestones/ # default
+  ideas: docs/ideas/           # default
+
+# --- Session start ---
+staleness:
+  recap_after_days: 14         # default 14; lower it for bursty projects
+
+# --- Wrap ---
+gates: []                      # commands that must succeed before merge, e.g. ["npm test"]
+wrap:
+  merge: true                  # default true; false leaves the PR open
+  merge_method: squash         # squash | merge | rebase (default: squash)
+
+# --- Feedback ---
+feedback:
+  mode: threshold              # threshold | ask-every-wrap | private | never
+  threshold_entries: 5         # default 5 unsent entries
+  threshold_days: 30           # default 30 days since the oldest unsent entry
+
+# permissions: reserved for host settings answers (defined in M3)

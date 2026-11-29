@@ -15,7 +15,7 @@ summary: One sentence, used in listings and the setup interview.
 skills: [checkpoint, wrap] # shipped skills that implement or apply it (may be empty)
 capabilities: []          # CONTRACT.md capabilities it uses when the host has them
 requires: []              # other pattern IDs it depends on
-config: []                # .setup/config.yml keys it reads, with defaults in the body
+config: []                # .setup/config.yml keys it reads (must be in catalog/config.md), with defaults in the body
 guide: docs/patterns/P-now.md
 ---
 ```

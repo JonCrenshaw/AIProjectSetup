@@ -73,6 +73,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   └── send-feedback/
 ├── catalog/                    # the pattern library
 │   ├── patterns/               # one file per pattern, stable ID, see §5
+│   ├── config.md               # .setup/config.yml schema: every key, default, reader (ADR 0017)
 │   └── templates/              # files the interview builds from (now.md, ADR format, instruction-file sections…)
 ├── hosts/
 │   ├── CONTRACT.md             # what every adapter must provide (see §7)
@@ -225,7 +226,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 6. **The load-bearing principle:** "What's the one design rule that, if broken, makes this hard to change later?" Claude suggests candidates if the user isn't sure.
 7. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
 8. **Feedback preference:** ask when it's worth sending (the default), always ask during wrap, or never.
-9. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files, the permission template and auto-enable, arrive in M3; M2 records the answers in `.setup/config.yml`.)
+9. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files, the permission template and auto-enable, arrive in M3, which also asks their questions and defines the `permissions` keys; ADR 0017.)
 10. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`.
 
 ### Lesson routing (replaces gotchas.md)
