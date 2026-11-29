@@ -2,7 +2,7 @@
 
 The pattern library.
 
-- `patterns/`: one file per pattern, each with a stable ID (e.g. `P-now`), tier (`core` / `recommended` / `optional`), what / why / when you don't need it, a tool-neutral implementation, host implementations, and signals for when to add it.
+- `patterns/`: one file per pattern, each with a stable ID (e.g. `P-now`). Format: [`patterns/README.md`](patterns/README.md). Each has a guide page in [`docs/patterns/`](../docs/patterns/).
 - `templates/`: files the `new-project` interview builds from (`now.md`, ADR format, instruction-file sections, `.setup/config.yml`).
 
-The initial catalog is listed in [`docs/plan.md`](../docs/plan.md) §5. Written from M1.
+The initial catalog is listed in [`docs/plan.md`](../docs/plan.md) §5. Core patterns written in M1; recommended and optional ones are added when a skill needs them.

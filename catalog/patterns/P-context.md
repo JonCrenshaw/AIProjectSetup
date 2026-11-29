@@ -1,0 +1,38 @@
+---
+id: P-context
+title: Context hygiene
+tier: core
+summary: Nothing important exists only in the conversation; heavy reading goes to subagents, steps fit one session, and a fresh session beats summarization at step boundaries.
+skills: [checkpoint]
+capabilities: [Fresh-context subagent, Pre-compaction event, Post-compaction event, Context usage visible]
+requires: [P-capture, P-now]
+config: []
+guide: docs/patterns/P-context.md
+---
+
+## What
+Working habits that keep the session's context small and its state on disk: state is saved as you go, steps are sized for one session, heavy reading is delegated and only summaries come back, and at a step boundary in a long session the agent offers to checkpoint and continue fresh.
+
+## Why
+Long sessions get summarized, and summaries lose detail unpredictably. If everything that matters is on disk, losing the conversation costs almost nothing.
+
+## When you don't need it
+Never skip it; on short projects it costs nothing.
+
+## Implementation
+
+```markdown
+- Heavy reading or research → delegate it and keep only the summary.
+- At a step boundary in a long session → offer to checkpoint and continue in a fresh session.
+```
+
+Milestone docs size steps so each fits one session.
+
+## With host capabilities
+- **Fresh-context subagent:** where heavy reading goes.
+- **Pre-compaction event:** checkpoint before summarization. **Post-compaction event:** reload `now.md` and the milestone doc after.
+- **Context usage visible:** show usage, and nudge before quality drops.
+- Fallback: the instructions above, plus step sizing.
+
+## Signals to add it
+Always.
