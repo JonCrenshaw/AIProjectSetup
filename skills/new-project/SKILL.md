@@ -10,13 +10,15 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 ## Before you start
 
 - **Check the folder.** If it already has `AGENTS.md`, a host instructions file (see each host adapter's "Instructions file name") or `.setup/`, stop: this skill is for new projects. Say what you found and that the plugin's later `retrofit` skill covers existing setups. A README, licence, `.gitignore` or an empty git repo is fine.
-- **Write nothing outside the project folder**, and nothing at all until the user approves the file list in step 9. Commit nothing except the one setup commit in step 9.5.
+- **Write nothing outside the project folder**, and nothing at all until the user approves the file list in step 9. Commit nothing except the one setup commit in Finish.
 - **Interview style:** one step at a time, short questions, a suggested answer where you can make one. "Skip" is always fine: a skipped answer drops its line from the files (template rule "no answer, no line"). Keep notes of the answers as you go; you'll need them for step 9 and the retrospective.
 
 ## The interview
 
 1. **Basics.** What is the project and who is it for (one paragraph)? A name? Code or not code? Solo or shared? Which AI tool(s) will work on it?
    → `project_name`, `project_description`; config `project.kind`, `project.team`, `hosts` (host adapter names under the plugin's `hosts/`; a tool without an adapter still gets `AGENTS.md`).
+   - **Public-facing output?** If the project produces something an audience will see or buy (a blog, newsletter, site, app, course), ask how it reaches people: end format (static site, hosted platform, email, app store…), channels (social, search, communities), and access (free, paid, gated). "Defer" is fine, but record the options still open, so step 6 and the conventions can keep the build from depending on one choice.
+   → `distribution`: one sentence with the choices made and the options still open.
 
 2. **Time pattern.** Steady (most days) or bursty (intense stretches, then weeks away)?
    → bursty: `staleness.recap_after_days: 7`, and if a first milestone doc is written (step 9), note there that PRs stay small. Steady: keep the default.
@@ -26,6 +28,8 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 
 4. **Where wrong answers would hurt.** What mistakes in this project would be costly, embarrassing or hard to spot? (Wrong numbers, leaked data, broken builds for others, factual errors, legal wording…) Turn each into a checkable principle, one bullet each, and read them back.
    → `correctness_principles`. If one would need a repeatable audit, mention the optional `P-domain-audit` pattern as "add later".
+   - **Privacy sub-step.** Run it when anything so far suggests confidential material: a client or employer context, other people's personal data, privileged or embargoed sources, credentials, unpublished business plans. Ask, one at a time: what counts as sensitive here? Where may it live (default: one gitignored folder, e.g. `private/`)? How is it marked where it's referenced? What must never leave it (commits, drafts, published output, feedback)? Then read back the rules.
+   → a correctness principle for it; a convention naming the folder and the marking; the folder's line for `.gitignore`. Also note it for step 8 (propose `private`).
 
 5. **Who is the authority on what.** What does the user decide (taste, priorities, domain rules they know)? What should the agent research and bring sources for?
    → `user_decides`, `agent_researches`.
@@ -55,11 +59,10 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
       - `.setup/config.yml` from [`templates/config.yml`](../../catalog/templates/config.yml): the setup record (`plugin_version` from the plugin's manifest, `patterns`, `hosts`, `project`) plus only the keys whose values differ from the defaults.
       - `{{paths.decisions}}README.md` from [`templates/decisions-README.md`](../../catalog/templates/decisions-README.md).
       - `{{paths.feedback}}` from [`templates/feedback.md`](../../catalog/templates/feedback.md), unless `feedback.mode` is `never`.
-      - If `P-inbox`: the [`inbox.gitignore`](../../catalog/templates/inbox.gitignore) lines appended to `.gitignore` (created if missing).
+      - `.gitignore` (created if missing), appended: the [`inbox.gitignore`](../../catalog/templates/inbox.gitignore) lines if `P-inbox` is on, the private folder from step 4 if any, and each host's local-only files (its adapter's "Local-only files").
       - If `P-milestones` and a first milestone: the milestone doc from [`templates/milestone.md`](../../catalog/templates/milestone.md). In `now.md`, replace "none yet" on the **Milestone** line with a link to it.
       - If `P-milestones` or `P-ideas` is on and its folder would otherwise be empty: the folder with an empty `.gitkeep`, so `start` and `wrap` offer it as a triage home.
    4. On the user's yes, write the files. Then search every written file for `{{`: none may remain. Check `AGENTS.md` is under about 150 lines.
-   5. **Setup commit.** `start` and `wrap` need a main branch with at least one commit. Not a git repository? Offer to initialise one (local only). Then, with the user's yes, make one commit of the setup files on the main branch (`chore: set up project with AIProjectSetup`, or the project's style). This is the only commit made outside a wrap (ADR 0018 in the plugin repo); push nothing. If the user declines, say that the first `start` will see the setup as uncommitted work.
 
 10. **Retrospective.** Ask three short questions: which questions were unclear? What did you override from my suggestions? What was missing? Skip if `feedback.mode` is `never`. Append one entry per point to the feedback log, process only (no names, paths, code or project details):
 
@@ -74,7 +77,8 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 
 ## Finish
 
-Report in a few lines: files written, patterns on, the feedback mode, and the next step from `now.md`. Suggest starting the first real session with the `start` skill.
+1. **Setup commit**, after the retrospective so the feedback log goes in with it. `start` and `wrap` need a main branch with at least one commit. Not a git repository? Offer to initialise one (local only). Then, with the user's yes, make one commit of the setup files on the main branch (`chore: set up project with AIProjectSetup`, or the project's style). This is the only commit made outside a wrap (ADR 0018 in the plugin repo); push nothing. If the user declines, say that the first `start` will see the setup as uncommitted work.
+2. Report in a few lines: files written, patterns on, the feedback mode, and the next step from `now.md`. Suggest starting the first real session with the `start` skill.
 
 ## Never
 

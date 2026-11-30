@@ -1,7 +1,7 @@
 {
   "name": "aips",
-  "version": "0.1.0",
-  "description": "AIProjectSetup: set up and run projects with an AI coding agent. Session start, checkpoint and wrap, decision records, lesson routing.",
+  "version": "0.2.0",
+  "description": "AIProjectSetup: set up and run projects with an AI coding agent. Setup interview for new projects; session start, checkpoint and wrap; decision records; lesson routing.",
   "author": {
     "name": "AIProjectSetup contributors",
     "url": "https://github.com/JonCrenshaw/AIProjectSetup"

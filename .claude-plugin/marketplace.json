@@ -9,7 +9,7 @@
     {
       "name": "aips",
       "source": "./",
-      "description": "Session start, checkpoint and wrap, decision records and lesson routing."
+      "description": "Setup interview, session start, checkpoint and wrap, decision records and lesson routing."
     }
   ]
 }
