@@ -188,7 +188,7 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-lessons` | Lessons go where the mistake would happen | core | Replaces gotchas.md (§6). |
 | `P-context` | Context hygiene | core | §9. |
 | `P-feedback` | Process feedback capture | core | §10. Opt-out at setup. |
-| `P-inbox` | Scratch notes inbox | recommended | `notes.txt`; triaged at start, cleared at wrap. |
+| `P-inbox` | Scratch notes inbox | recommended | `notes.txt`; add by saying "note: …"; triaged at start, cleared at wrap. |
 | `P-milestones` | Milestone planning docs | recommended | Doc before code. PRs sized to finish in one session. |
 | `P-ideas` | Ideas parking lot | recommended | One file per idea; pruned at milestone close. |
 | `P-gates` | Local gates mirrored in CI | recommended | Code projects. |
@@ -303,6 +303,13 @@ The principle: **nothing important exists only in the conversation.** Then compa
 ---
 
 ## 10. Feedback loop
+
+There are two loops, and they stay separate:
+
+- **Project loop** (inside each user project, never leaves it): lessons routed to where the next mistake would happen (§6), ADRs, `now.md`, inbox triage. It improves *that project's* instructions, skills, tests and docs.
+- **Plugin loop** (back to this repo; the rest of this section): process feedback captured in the project, sent upstream with approval, triaged into catalog changes. It improves the plugin for every project. Its other input is the best-practices refresh (§11).
+
+`wrap` feeds both, so it sorts each item: about this project → lesson; about how the plugin's process worked → feedback entry.
 
 **Capture (local, silent):**
 - the `new-project` retrospective

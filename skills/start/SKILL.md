@@ -17,6 +17,7 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 |---|---|
 | `paths.now` | `docs/now.md` |
 | `paths.inbox` | `notes.txt` |
+| `paths.milestones`, `paths.ideas` | `docs/milestones/`, `docs/ideas/` (used only if the folder exists) |
 | `paths.feedback` | `.setup/feedback.md` |
 | `staleness.recap_after_days` | `14` |
 | `feedback.mode` | `threshold` |
@@ -38,7 +39,17 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 
 4. **Feedback.** Unless `feedback.mode` is `never` or `private`, count entries in the feedback log marked `Sent: no`. At the threshold (`feedback.threshold_entries` unsent entries, or the oldest unsent one at least `feedback.threshold_days` old), say so in one line and offer to send (or, if no send skill is installed yet, mention the count only). "Not now" is fine.
 
-5. **Inbox.** If the inbox file exists and has content, propose a home for each item: an ADR, a lesson (route with the `lesson` skill), a line in `now.md`, a task for today, leave it in the inbox for later, or delete. Move nothing until the user agrees.
+5. **Inbox.** If the inbox file exists and has content, propose one home for each item, choosing from those the project has:
+   - **today:** a task for this session (fold it into step 6)
+   - **`now.md`:** a line under in flight, blocked or next
+   - **milestone doc:** a PR row or open question in the active or a later milestone doc
+   - **idea file:** a new file in the ideas folder, for something good but unscheduled
+   - **plan or design doc:** if the project has one and the item changes the design
+   - **ADR:** a decision that was made (the `adr` skill)
+   - **lesson:** route with the `lesson` skill
+   - **leave it:** stays in the inbox for a later session
+   - **drop it:** not worth doing, or no longer true
+   Move nothing until the user agrees. Remove moved items from the inbox.
 
 6. **Confirm the goal.** Propose today's goal from the next step in `now.md` (and anything from steps 2–5) and ask the user to confirm or change it. Don't edit project files until they answer.
 

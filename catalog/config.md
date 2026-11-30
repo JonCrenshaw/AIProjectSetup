@@ -36,8 +36,8 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 | `paths.decisions` | folder | `docs/decisions/` | `adr`, `checkpoint`, `wrap` · `P-adr` |
 | `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap` · `P-start`, `P-inbox` |
 | `paths.feedback` | path | `.setup/feedback.md` | `start`, `wrap` · `P-feedback` |
-| `paths.milestones` | folder | `docs/milestones/` | `P-milestones` |
-| `paths.ideas` | folder | `docs/ideas/` | `P-ideas` |
+| `paths.milestones` | folder | `docs/milestones/` | `start`, `wrap` · `P-milestones`, `P-inbox` |
+| `paths.ideas` | folder | `docs/ideas/` | `start`, `wrap` · `P-ideas`, `P-inbox` |
 
 ### Session start
 

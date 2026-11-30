@@ -21,6 +21,7 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md) and [`P-feedback`](../..
 | Key | Default |
 |---|---|
 | `paths.now`, `paths.decisions`, `paths.inbox`, `paths.feedback` | `docs/now.md`, `docs/decisions/`, `notes.txt`, `.setup/feedback.md` |
+| `paths.milestones`, `paths.ideas` | `docs/milestones/`, `docs/ideas/` (used only if the folder exists) |
 | `gates` | none (a list of commands that must succeed) |
 | `wrap.merge` | `true` |
 | `wrap.merge_method` | `squash` |
@@ -39,10 +40,11 @@ Also follow the project's own conventions from its instructions file: commit mes
    - Is the instructions file still under its size budget (about 150 lines)?
    If the host offers a fresh-context subagent, give it the diff and the list of docs and ask it to find contradictions; it hasn't seen this session, so it reads what's written, not what was meant. Tell it that `now.md` already describes the post-wrap state, so a branch or commit named there that doesn't exist yet is expected. Otherwise do the pass yourself.
    Fix what it finds: a missing decision record → the `adr` skill; a lesson → the `lesson` skill; stale docs → edit them. List anything you can't fix for the user.
+   **Lesson or feedback?** Something learned about *this project* (its code, domain, tools or conventions) is a lesson and stays in the project. Something about *how the plugin's process worked* (a skill step, a default, a pattern) is a feedback entry (step 4). If it's both, record each part where it belongs.
 
-3. **Notes triage.** If the inbox file has content, propose a home for each item (ADR, lesson, `now.md`, delete). Clear what's handled once the user agrees.
+3. **Notes triage.** If the inbox file has content, propose a home for each item, using the same homes as `start` step 5 (today means "before this wrap finishes"). Clear what's handled once the user agrees.
 
-4. **Feedback capture.** Skip if `feedback.mode` is `never`. Look back over the session for friction with the *process* (not the project): an instruction the user had to repeat, a skill step that didn't fit, a default they overrode, a step that confused. Append one entry per item to the feedback log, describing the process only (no names, paths, code or project details):
+4. **Feedback capture** (about the plugin, not the project; see step 2). Skip if `feedback.mode` is `never`. Look back over the session for friction with the *process* (not the project): an instruction the user had to repeat, a skill step that didn't fit, a default they overrode, a step that confused. Append one entry per item to the feedback log, describing the process only (no names, paths, code or project details):
 
    ```markdown
    - YYYY-MM-DD · P-<pattern id> · <plugin version> · <host> · friction|missing|unused|bug
