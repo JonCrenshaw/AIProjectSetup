@@ -29,6 +29,7 @@ Working agreements for AI agent sessions on this repository. Read this at the st
 - A decision is made → write the ADR (or an ADR stub) now, in `docs/decisions/`.
 - A lesson is learned → route it to where the next mistake would happen (test, skill, code comment, this file), not to a lessons file. See plan §6.
 - The project's state changes (next step, blocker, work in flight) → one-line update to `now.md`.
+- Something the user must have installed or set up changes (a new program, account, OS-specific need, or minimum version; or one is dropped) → update the README's **Requirements** list in the same PR. The wrap consistency check confirms it.
 - Heavy reading or research → delegate to a subagent and keep only the summary.
 - At a step boundary in a long session → offer to checkpoint and continue in a fresh session.
 

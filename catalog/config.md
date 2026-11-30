@@ -64,6 +64,12 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 
 The threshold is reached when unsent entries reach `threshold_entries`, or the oldest unsent entry is `threshold_days` old.
 
+### Hooks
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `hooks.enabled` | boolean | `true` | Claude hooks (M3, ADR 0020): `false` makes every hook exit silently |
+
 ### Reserved
 
 | Section | For |
