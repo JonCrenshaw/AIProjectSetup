@@ -24,7 +24,7 @@ It ships as **one GitHub repo** that is three things at once:
 
 ### Non-goals
 
-- Replacing design-stage tooling. The Elephant-Goldfish Model (EGM) plugin already covers idea → spec → fresh-context review well. We recommend and integrate with it instead of rebuilding it (see §12).
+- Replacing design-stage tooling. The Elephant-Goldfish Model (EGM) plugin, an open-source Google project, already covers idea → spec → fresh-context review well. We recommend and integrate with it instead of rebuilding it (see §12).
 - A static template that gets copied once and drifts. The process stays in the plugin and is versioned; only project *facts* are written into the project.
 - Polished support for non-Claude tools in v1. Those adapters start as stubs.
 
