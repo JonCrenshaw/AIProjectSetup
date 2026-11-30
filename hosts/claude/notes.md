@@ -22,6 +22,15 @@ How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). 
 
 `hooks/hooks.json` must wrap the event map in a top-level `"hooks"` key. Commands should use `${CLAUDE_PLUGIN_ROOT}` for plugin paths and `${CLAUDE_PROJECT_DIR}` for the project.
 
+## Install and update (docs checked 2026-11-30)
+
+From the [plugin docs](https://code.claude.com/docs/en/discover-plugins) and [loading docs](https://code.claude.com/docs/en/plugins/loading):
+- Marketplace plugins are copied to `cache/<marketplace>/<plugin>/<version>/` at install. `claude plugin update` and auto-update replace the copy only when the computed version changes, so **a pinned `version` in `plugin.json` keeps users on the old copy until we change it**.
+- Exception: relative-path plugins (`"source": "./"`) in a marketplace added from a *local directory* load in place. Edits take effect at the next session or `/reload-plugins`, with no version bump needed. That's the maintainer's dogfooding setup. Seen working 2026-11-30: a desktop session in a new folder with only `settings.local.json` enabling `aips@aips` listed `new-project`, a skill added after the cached `0.1.0` copy was made.
+- Auto-update is off by default for third-party marketplaces.
+- A plugin enabled only in a project's `.claude/settings.json` doesn't load until it's installed on that machine ("isn't installed here" in `/plugin` Errors). An untracked `.claude/settings.local.json` set to `true` does let Claude Code fetch it.
+- Desktop app: **+** → **Add plugins** installs from known marketplaces. No desktop menu for *adding* a marketplace is documented.
+
 ## Validation
 
 `claude plugin validate .` from the repo root. `--strict` fails on this repo's own `CLAUDE.md` at the plugin root (ADR 0016); use non-strict.
