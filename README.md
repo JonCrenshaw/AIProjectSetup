@@ -2,7 +2,7 @@
 
 A plugin and guide for setting up and running projects with an AI coding agent: how to start, keep context across sessions, record decisions and lessons, finish sessions cleanly, and keep improving the setup over time.
 
-> **Status: early (M2).** The core session skills and the setup interview install in Claude Code; hooks and settings templates are still to come. The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
+> **Status: early (M3).** The core session skills and the setup interview install in Claude Code; hooks and settings templates are still to come. The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
 
 ## What it will be
 
@@ -11,6 +11,23 @@ A plugin and guide for setting up and running projects with an AI coding agent: 
 - **A pattern library and templates** that the setup interview builds from, and that you can copy by hand if your tool doesn't support plugins.
 
 Built for Claude Code first. Skills are tool-neutral, and each tool gets an adapter under [`hosts/`](hosts/), so others (Codex, Gemini and more) can be added.
+
+## Requirements
+
+This is the full list. Installing each one is up to you; follow its own install guide.
+
+**Required**
+
+- **Claude Code** with plugin support: the CLI, the desktop app (Code tab), or an IDE extension.
+- **Git**, and a working understanding of commits, branches, remotes and pull requests. The agent runs the git commands, but you approve every commit, push and merge, so you need to know what you're approving.
+- **On Windows: Git Bash**, which comes with Git for Windows. The plugin's hooks (arriving in M3) are shell scripts that Claude Code runs with Git Bash. Without it, the hooks fail with an error notice; the skills still work. On macOS and Linux, nothing extra: the hooks run with the system `sh`.
+
+**Optional**
+
+- **A remote git host and its command-line tool**, signed in (for example GitHub and the GitHub CLI, `gh`). The wrap uses it to create the remote, open the PR and merge. Without it, the wrap stops after the commit or push and gives you a compare link. A project kept local needs only git.
+- **A GitHub account**, to send process feedback to this repo as issues (always with your approval).
+
+Nothing else: no Node, Python or jq.
 
 ## Install (Claude Code)
 

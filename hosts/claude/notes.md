@@ -6,13 +6,13 @@ How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). 
 |---|---|---|
 | Install / manifest | Root `.claude-plugin/plugin.json` + `marketplace.json`, both named `aips` (ADR 0015, 0016). `claude plugin marketplace add JonCrenshaw/AIProjectSetup`, `claude plugin install aips@aips`. | M1 |
 | Instructions file name | `CLAUDE.md`, which imports `AGENTS.md` with `@AGENTS.md`. Claude Code reads `AGENTS.md` natively only when no `CLAUDE.md` exists. Shim template: [`templates/CLAUDE.md`](templates/CLAUDE.md), written next to `AGENTS.md` by `new-project`. | M1 (written into projects in M2) |
-| Local-only files | `.claude/settings.local.json` (per-user settings; the docs call it untracked). `new-project` adds it to `.gitignore`. | M2 |
+| Local-only files | `.claude/settings.local.json` (per-user settings; the docs call it untracked) and `.setup/local/` (hook state, ADR 0020). `new-project` adds them to `.gitignore`. | M2 (`.setup/local/` from M3 PR 3) |
 | Run a skill | Plugin skills from `skills/`, invoked as `/aips:<skill>` or by the model from the skill description. | M1 |
 | Fresh-context subagent | Plugin agents listed by file in the manifest's `agents` field (files under `hosts/claude/agents/`). Until those exist, the general-purpose subagent. | Agents later |
 | Session-start event | `SessionStart` hook (`startup`, `resume`, `clear`, `compact`, `fork`); stdout is injected as context. | M3 |
-| Session-end event | `SessionEnd` hook → `.setup/breadcrumb.json`. ~1.5 s budget, can't block. | M3 |
-| Pre-compaction event | `PreCompact` hook → checkpoint. | M3 |
-| Post-compaction event | `SessionStart` with `compact` matcher (or `PostCompact`) → reload `now.md`. | M3 |
+| Session-end event | `SessionEnd` hook → `.setup/local/breadcrumb.json`. ~1.5 s budget, can't block. | M3 |
+| Pre-compaction event | `PreCompact` hook; its stdout becomes instructions for the compaction summary. It can't run a skill. | M3 |
+| Post-compaction event | `SessionStart` with `compact` matcher → reload `now.md` (`PostCompact` can't add context). | M3 |
 | Context usage visible | Status line reads `context_window.used_percentage`. Plugins can't ship a status line: it's a template written into the project. | M3 |
 | Transcript access | `~/.claude/projects/<project>/<session-id>.jsonl`; kept `cleanupPeriodDays` (default 30). | M3 (recovery) |
 | Pre-command guard | `PreToolUse` hook on the shell tool; inspects `tool_input.command`, blocks with exit 2. Used for the merge guard. | M3 |
@@ -21,7 +21,7 @@ How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). 
 
 ## Hooks file
 
-`hooks/hooks.json` must wrap the event map in a top-level `"hooks"` key. Commands should use `${CLAUDE_PLUGIN_ROOT}` for plugin paths and `${CLAUDE_PROJECT_DIR}` for the project.
+`hooks/hooks.json` must wrap the event map in a top-level `"hooks"` key. Commands should use `${CLAUDE_PLUGIN_ROOT}` for plugin paths and `${CLAUDE_PROJECT_DIR}` for the project. Scripts are POSIX sh, run as `sh "${CLAUDE_PLUGIN_ROOT}/hosts/claude/hooks/<name>.sh"`; rules in ADR 0020, doc answers in [`verification/m3-hooks.md`](../../docs/verification/m3-hooks.md).
 
 ## Install and update (docs checked 2026-11-30)
 

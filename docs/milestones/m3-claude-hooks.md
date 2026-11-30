@@ -1,6 +1,6 @@
 # M3: Claude hooks
 
-*Status: planned · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
+*Status: in progress (PR 2 done) · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
 
 ## Goal
 
@@ -23,8 +23,8 @@ Each PR is sized for one session and goes through a wrap.
 |---|---|---|---|
 | 1 | `docs/m3-milestone-plan` | This doc. | Merged. |
 | 2 | `feat/m3-hook-design` | Check the current hook and status line docs for the open questions below and record the answers in `docs/verification/m3-hooks.md`. ADR for the hook set: script runtime, files under `.setup/`, quiet-when-not-set-up rule, off switch, what each hook may and may not do. Test approach for hook scripts (fixture stdin JSON, run from the repo). | Every open question answered from the docs or marked "test in PR N"; ADR merged. |
-| 3 | `feat/m3-session-hooks` | `SessionStart` (`startup`, `resume`, `clear`): short status (age of `now.md`, breadcrumb newer than `now.md` → missed wrap, active branch/PR). `SessionEnd`: write `.setup/breadcrumb.json` (time, branch, transcript path, minimal git summary) inside the ~1.5 s budget. `start` skill reads the breadcrumb when present and falls back to git when not. Adapter notes updated. | Both hooks run on Windows and one POSIX shell; status shows up in a new session; breadcrumb written on exit; tests pass. |
-| 4 | `feat/m3-compaction` | `PreCompact`: get current state on disk before summarization (mechanism from PR 2). Post-compaction reload of `now.md` and the active milestone doc (`SessionStart` `compact` or `PostCompact`, from PR 2). | After a manual `/compact`, the session can state the next step from `now.md` without being told. |
+| 3 | `feat/m3-session-hooks` | `SessionStart` (`startup`, `resume`, `clear`): short status (age of `now.md`, breadcrumb newer than `now.md` → missed wrap, active branch/PR). `SessionEnd`: write `.setup/local/breadcrumb.json` (time, branch, transcript path, minimal git summary) inside the ~1.5 s budget. Shared `lib.sh` and the `tests/hooks/` runner (ADR 0020). `start` skill reads the breadcrumb when present and falls back to git when not. `new-project` ignores `.setup/local/`; this repo gets a `.setup/config.yml` so the hooks run here. Adapter notes updated. | Both hooks run on Windows and one POSIX shell; status shows up in a new session; breadcrumb written on exit; tests pass. |
+| 4 | `feat/m3-compaction` | `PreCompact`: print instructions for the compaction summary plus a short git snapshot (ADR 0020). Post-compaction reload of `now.md` and the active milestone doc with `SessionStart` `compact`. | After a manual `/compact`, the session can state the next step from `now.md` without being told. |
 | 5 | `feat/m3-merge-guard` | `PreToolUse` on the shell tool: when the command is a `gh pr merge`, block (exit 2, with a message telling Claude to run the wrap steps) if `now.md` hasn't changed on the branch since it left the base branch. Respects `wrap.merge: false`. Ignores everything else quickly. | Tests: blocks a merge with `now.md` untouched, allows one with it updated, ignores look-alike commands. |
 | 6 | `feat/m3-recovery-wrap` | Recovery reader agent (`hosts/claude/agents/recovery-reader.md`, listed in the manifest `agents` field): given the breadcrumb's transcript path, it summarizes the previous session into decisions, lessons, state changes and loose ends to file. The `start` skill's recovery checkpoint uses it on Claude; other hosts keep the git-only path. | Recovery runs on a real missed wrap and proposes the right items. |
 | 7 | `feat/m3-settings-templates` | `hosts/claude/templates/`: `settings.json` (read-only and gate commands allowlisted; push, merge, issue and repo creation deliberately not; `enabledPlugins` and `extraKnownMarketplaces` for collaborators; `statusLine`) and the status line script showing `context_window.used_percentage`. Define the `permissions` keys in `catalog/config.md` (ADR, extends ADR 0017). `new-project` asks the step 9 questions and writes the files with approval. Fill in `P-permissions`. | A new project from the interview gets working settings; no outward-facing command on the allowlist; schema and pattern agree. |
@@ -35,7 +35,7 @@ Order: 2 → 3 → (4, 5 in either order) → 6 → 7 → 8 → 9. PR 2 settles 
 
 ## Open questions for PR 2
 
-Answer from the docs, not from memory; anything the docs don't settle gets tested in the named PR.
+Answered 2026-11-30 in [`verification/m3-hooks.md`](../verification/m3-hooks.md); decisions in [ADR 0020](../decisions/0020-claude-hook-set.md). The questions stay below for reference.
 
 1. **Script runtime on Windows.** Which shell runs a `command` hook on Windows, and what can a hook rely on being installed (POSIX sh via Git Bash, PowerShell, Node)? The maintainer works on Windows, so every script must run there and on macOS/Linux. Pick one runtime for all hooks.
 2. **PreCompact can't run a skill.** A command hook runs a script, not the model, so it can't run the `checkpoint` skill as plan §8 says. Options to check: write a mechanical snapshot (branch, status, last commits) to `.setup/`; a prompt- or agent-type hook if those exist for `PreCompact`; or rely on the post-compaction reload plus save-as-you-go. Decide and update plan §8.
@@ -53,9 +53,10 @@ Answer from the docs, not from memory; anything the docs don't settle gets teste
 - **Fast and small.** `SessionEnd` has ~1.5 s and can't block; the merge guard runs on every shell command, so it decides "not a merge" before doing any git work. Scripts stay short enough to read in one sitting.
 - **Paths from config.** Hooks read `paths.now`, `paths.milestones` and `wrap.merge` from `.setup/config.yml` with the same defaults as the skills (`catalog/config.md`). Absent config uses the defaults.
 - **Tool-neutral fallback stays.** The `start` skill keeps its git-based missed-wrap check; the breadcrumb and recovery reader make it better on Claude but aren't required.
-- **New `.setup/` files** (breadcrumb, nudge state) are per-user and per-machine: gitignored, written by the template that `new-project` already extends.
+- **New `.setup/` files** (breadcrumb, nudge state) are per-user and per-machine: they live in `.setup/local/`, gitignored as a whole (ADR 0020).
 - **ADRs:** PR 2 (the hook set; AGENTS.md requires one for a new hook) and PR 7 (the `permissions` keys change the config contract).
 
 ## Log
 
 - 2026-11-30: doc written; maintainer chose to include the 60% nudge and only the recovery reader agent.
+- 2026-11-30: PR 2: open questions answered from the docs; ADR 0020 (POSIX sh runtime, maintainer's choice; `.setup/local/`; `hooks.enabled`). Left to test: path quoting (PR 3), large reload (PR 4), chained-command matching (PR 5).

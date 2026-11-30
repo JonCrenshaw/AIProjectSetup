@@ -1,6 +1,6 @@
 # Local scratch / per-machine state
 notes.txt
-.setup/breadcrumb.json
+.setup/local/
 .claude/settings.local.json
 .claude/worktrees/
 scratch/

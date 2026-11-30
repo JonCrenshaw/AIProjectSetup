@@ -114,7 +114,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 └── .setup/
     ├── config.yml              # setup record (plugin version, patterns, remote), feedback preference, thresholds, gates
     ├── feedback.md             # process feedback log (committed; it's about the process, not secrets)
-    └── breadcrumb.json         # last-session marker (gitignored; Claude adapter)
+    └── local/                  # per-machine state, gitignored (Claude adapter): breadcrumb.json, context nudge state
 ```
 
 ---
@@ -276,9 +276,12 @@ Adding a tool means copying `hosts/codex/` as a starting point, filling each row
 |---|---|
 | `SessionStart` (startup/resume) | Injects a short status: how old `now.md` is, whether the breadcrumb is newer than `now.md` (missed wrap → offer recovery), unsent feedback count against the threshold. |
 | `SessionStart` (compact) | Reloads `now.md` and the active milestone doc after compaction. |
-| `PreCompact` | Runs a checkpoint so current state is on disk before summarization. |
-| `SessionEnd` | Writes `.setup/breadcrumb.json`: time, branch, transcript path, and a minimal git summary. Must finish within the ~1.5 s budget. |
+| `PreCompact` | Prints instructions for the compaction summary (keep the current step, unfiled decisions and lessons, files changed) and a short git snapshot. A command hook can't run the `checkpoint` skill (ADR 0020). |
+| `SessionEnd` | Writes `.setup/local/breadcrumb.json`: time, branch, transcript path, and a minimal git summary. Must finish within the ~1.5 s budget. |
 | `PreToolUse` on `gh pr merge` | Blocks the merge if `now.md` hasn't been updated on this branch and tells Claude to run the wrap steps. |
+| `UserPromptSubmit` | Once per session past ~60% context usage (read from a file the status line writes), suggests checkpoint and continue fresh. |
+
+Runtime, files, the quiet-when-not-set-up rule and the off switch: [ADR 0020](decisions/0020-claude-hook-set.md).
 
 **Other pieces:**
 - **Agents:** a fresh-context reviewer (for ADRs, milestone docs, the wrap consistency pass), and a recovery reader that summarizes a previous transcript into things to file.
