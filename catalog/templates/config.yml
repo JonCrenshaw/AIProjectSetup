@@ -3,7 +3,7 @@
 # Every key is optional; a missing key uses the default shown in its comment.
 
 # --- Setup record (written by new-project) ---
-plugin_version: 0.2.0          # plugin version this project was set up with
+plugin_version: 0.3.0          # plugin version this project was set up with
 patterns:                      # enabled pattern IDs; default: core only
   - P-now
   - P-start
@@ -20,6 +20,7 @@ hosts: [claude]                # AI tools in use (host adapter names)
 project:
   kind: code                   # code | non-code (default: code)
   team: solo                   # solo | shared (default: solo)
+  remote: private              # local | private | public (default: not decided; wrap asks)
 
 # --- Paths (relative to the project root; folders end in /) ---
 paths:

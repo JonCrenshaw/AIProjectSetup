@@ -10,4 +10,4 @@ Commit, PR and merge happen only inside the wrap, which first checkpoints, check
 If tidy-up depends on the user saying "wrap", it gets skipped whenever work is merged some other way. Tying it to shipping means every merge made through the agent passes the consistency pass (ADR 0009). Asking before git steps keeps outward-facing actions under the user's control.
 
 ## When you don't need it
-Projects without version control: the wrap shrinks to checkpoint + consistency pass + notes triage. Projects without a remote or PR host stop after the commit.
+Projects without version control: the wrap shrinks to checkpoint + consistency pass + notes triage. Projects without a remote or PR host stop after the commit; `project.remote: local` makes that the expected end.

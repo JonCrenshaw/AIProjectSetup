@@ -1,0 +1,6 @@
+# Store text files with LF line endings on every OS. Git detects binary files and leaves them alone.
+* text=auto eol=lf
+
+# Windows batch files need CRLF to run.
+*.bat text eol=crlf
+*.cmd text eol=crlf

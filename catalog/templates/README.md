@@ -1,6 +1,6 @@
 # catalog/templates/
 
-Files the `new-project` interview builds a project from. Each template belongs to a pattern, and that pattern's file links it (except `config.yml`, the setup record, which [`config.md`](../config.md) links). Templates are tool-neutral: a host-specific file (a shim instructions file, a settings file) lives in the host adapter, not here.
+Files the `new-project` interview builds a project from. Each template belongs to a pattern, and that pattern's file links it (except `config.yml`, the setup record, which [`config.md`](../config.md) links, and `gitattributes`, which belongs to no pattern). Templates are tool-neutral: a host-specific file (a shim instructions file, a settings file) lives in the host adapter, not here.
 
 ## Placeholder syntax
 
@@ -28,6 +28,7 @@ Rules:
 | [`config.yml`](config.yml) | (setup record; [`config.md`](../config.md)) | `.setup/config.yml` | Setup. A commented example rather than placeholders: keep the keys whose values differ from the defaults or that record the setup, delete the rest. |
 | [`decisions-README.md`](decisions-README.md) | [`P-adr`](../patterns/P-adr.md) | `{{paths.decisions}}README.md` | Setup. The `adr` skill reads the format from this README. |
 | [`feedback.md`](feedback.md) | [`P-feedback`](../patterns/P-feedback.md) | `{{paths.feedback}}` | Setup, unless `feedback.mode` is `never` |
+| [`gitattributes`](gitattributes) | (none: repository hygiene) | `.gitattributes` | Setup, if the project has none. Stores text files with LF line endings on every OS; Windows batch files keep CRLF. Named without the dot so it doesn't apply to this folder. |
 | [`inbox.gitignore`](inbox.gitignore) | [`P-inbox`](../patterns/P-inbox.md) | appended to `.gitignore` | Setup, if `P-inbox` is enabled |
 | [`milestone.md`](milestone.md) | [`P-milestones`](../patterns/P-milestones.md) | `{{paths.milestones}}m{{milestone_number}}-{{milestone_slug}}.md` | Setup for the first milestone, if `P-milestones` is enabled; later by the agent when planning one |
 | [`idea.md`](idea.md) | [`P-ideas`](../patterns/P-ideas.md) | `{{paths.ideas}}{{idea_slug}}.md` | By the agent, when an idea is parked. Setup only creates the folder if there's an idea to put in it. |

@@ -1,6 +1,6 @@
 ---
 name: wrap
-description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback, runs the project's gates, then commits, pushes, opens a PR and merges. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes. Commits, PRs and merges happen only through this skill.
+description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes. Commits, PRs and merges happen only through this skill.
 ---
 
 # Wrap
@@ -13,6 +13,7 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md) and [`P-feedback`](../..
 - When asking for the yes for steps 6–10, list the files the commit will include, including any docs steps 1–5 wrote (ADRs, feedback entries).
 - **Don't run steps 6–10 without the user's yes.** A yes covers this wrap only, unless the user explicitly says it covers later wraps too.
 - Steps 1–5 change only docs and are safe to run while you wait.
+- **No remote yet?** Settle step 7 before step 1, so the checkpoint and the commit match what will happen. If `project.remote` isn't set, ask where the repository should live (local only, private or public remote, or decide later) and record the answer with the user's yes ("decide later" leaves the key unset). For `private` or `public`, the offer names the remote that would be created: the project folder's name unless the user picks another, and its visibility. For `public`, say that the whole history becomes public.
 
 ## Project facts to read
 
@@ -23,6 +24,7 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md) and [`P-feedback`](../..
 | `paths.now`, `paths.decisions`, `paths.inbox`, `paths.feedback` | `docs/now.md`, `docs/decisions/`, `notes.txt`, `.setup/feedback.md` |
 | `paths.milestones`, `paths.ideas` | `docs/milestones/`, `docs/ideas/` (used only if the folder exists) |
 | `gates` | none (a list of commands that must succeed) |
+| `project.remote` | none (not decided): `local`, `private` or `public` |
 | `wrap.merge` | `true` |
 | `wrap.merge_method` | `squash` |
 | `feedback.mode` | `threshold` |
@@ -56,16 +58,27 @@ Also follow the project's own conventions from its instructions file: commit mes
    Plugin version: from the plugin's manifest. Host: the agent product's name. Pattern IDs are in the plugin's `catalog/patterns/`. Nothing to log is fine. If unsent entries are at the threshold (see `start` step 4) and `feedback.mode` isn't `private`, offer to send (or, with no send skill installed, mention the count).
 
 5. **Gates.** Run each command in `gates`. If one fails: stop. Record the failure in `now.md`, and if a PR exists or is created, leave it as a draft. Don't merge.
+   **No gates yet?** If `gates` is empty but the project now has an evident check command (a test runner set up with tests in the repo, a `test` or `lint` script, a validator the session ran), offer to add it to `gates` in `.setup/config.yml`, and `P-gates` to `patterns`, so later wraps run it ([`P-gates`](../../catalog/patterns/P-gates.md)). If `patterns` is missing, write the core patterns plus `P-gates`, since a missing key means core only. Write it only with the user's yes; a no stands until the project's checks change. If the project has a CI workflow, say it should run the same command. Either way, run the command this wrap: with a yes it's a gate; with a no, report a failure to the user and let them decide whether to go on.
 
 6. **Commit.** If you're on the main branch, create a branch first, named by the project's convention. Stage only files that belong to this work. Write the message in the project's style (check recent `git log` if unsure). Never skip the project's commit checks.
 
-7. **Push.** No remote? Stop here and tell the user which steps were skipped (push, PR, merge, and the return to the main branch). Stay on the work branch so the user sees the work; merging it locally is their call.
+7. **Push.** No remote? Carry out what was settled under "The yes":
+   - `private` or `public`, and the user said yes to creating it: create the remote with that visibility using the PR host's tool, then push. Creating a repository is outward-facing, so it needs that yes for this wrap. No tool available, or creating or pushing fails: say so and continue as below.
+   - Otherwise (`local`, not decided, a no, or a failure): stop here and tell the user which steps were skipped (push, PR, merge, and the return to the main branch). Stay on the work branch so the user sees the work; merging it locally is their call. For `local` this is the expected end of a wrap, not a problem. End with the next step (below).
+   - A remote that exists with a different visibility from `project.remote`: mention it, change nothing.
 
 8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, and anything the consistency pass left open. No tool available? Give the user the compare link and stop.
 
 9. **Merge.** If `wrap.merge` is true, merge with `wrap.merge_method` and delete the branch. If the PR needs review or checks first, leave it open and say so.
 
-10. **Clean main branch.** Switch to the main branch, pull, confirm the working tree is clean. Report: PR link, merge state, the next step from `now.md`.
+10. **Clean main branch.** Switch to the main branch, pull, confirm the working tree is clean. Report: PR link, merge state, and the next step (below).
+
+## Next step: here or fresh?
+
+Every wrap ends with the next step from `now.md`, including a wrap that stopped early (no remote, no PR tool, a failing gate). Add a recommendation: do it in this session, or start a fresh one, with a one-line reason.
+
+- **Fresh session** when the session has been long or its context is filling up, when the next step is a different area or the next milestone step, or when this wrap changed the instructions file or the plan, so a clean read helps. A fresh session only needs `start`; `now.md` is the handover ([`P-context`](../../catalog/patterns/P-context.md)).
+- **This session** when the next step is small, builds directly on what this session just worked out, and there's room in the context.
 
 ## Never
 

@@ -17,10 +17,11 @@ Gates are the commands that must pass before work merges: tests, lint, type chec
 If the agent only learns about a failure from CI, it finds out after the session has moved on. If CI only runs what the agent runs locally, nothing catches a skipped step. Listing the commands once and running them in both places means a green wrap predicts a green CI, and a red CI points at a real gap rather than a different set of checks.
 
 ## When you don't need it
-Non-code projects, or code projects with no automated checks yet. `gates` defaults to none and the wrap skips the step. Without CI, the local half still works on its own.
+Non-code projects, or code projects with no automated checks yet. `gates` defaults to none and the wrap skips the step, offering to add a check once one appears. Without CI, the local half still works on its own.
 
 ## Implementation
 - `gates`: a list of shell commands, run from the project root, in order. The first failure stops the wrap: the PR stays a draft and the failure goes in `now.md`.
+- When `gates` is empty and a check command appears (tests, a lint script, a validator), the wrap offers to add it, so the pattern can start later than setup.
 - Keep gates fast enough to run every wrap. Slow suites belong in CI only, and are named as CI-only in the instructions file.
 - CI runs the same commands. When a gate is added or changed, change the CI workflow in the same PR.
 - No CI template in M2: the CI workflow depends on the forge, not the AI tool.
