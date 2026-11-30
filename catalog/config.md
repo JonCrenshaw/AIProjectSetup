@@ -16,15 +16,16 @@ Project facts the skills read. It lives in the user's project at `.setup/config.
 
 ### Setup record
 
-Written by `new-project`. No M1 skill changes behavior on them; they record how the project was set up.
+Written by `new-project`. They record how the project was set up; only `project.remote` changes what a skill does, and `wrap` may add `P-gates` to `patterns`.
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
 | `plugin_version` | string (semver) | none: set up before config existed, or by hand | `retrofit` (M6), to suggest upgrades |
-| `patterns` | list of pattern IDs | none: treat as core patterns only | `retrofit` (M6); `new-project` |
+| `patterns` | list of pattern IDs | none: treat as core patterns only | `retrofit` (M6); `new-project`; `wrap` (step 5 adds `P-gates`) |
 | `hosts` | list of host adapter names (`hosts/<name>/`), e.g. `claude` | none: unknown | M3 settings generation; `new-project` |
 | `project.kind` | `code` · `non-code` | `code` | `new-project` (pattern choice); `retrofit` (M6) |
 | `project.team` | `solo` · `shared` | `solo` | `new-project` (pattern choice); `retrofit` (M6) |
+| `project.remote` | `local` · `private` · `public` | none: not decided | `new-project` (step 1 asks it); `wrap` (settled before step 1, carried out in step 7: offers to create a missing remote with this visibility, or stops after the commit for `local`) · `P-wrap` |
 
 A bursty time pattern has no key of its own: `new-project` sets a lower `staleness.recap_after_days` and suggests smaller milestones.
 

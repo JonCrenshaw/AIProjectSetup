@@ -21,7 +21,7 @@ Tools with no permission model, or users who prefer to approve every command. Th
 
 ## Implementation
 - Allow: read-only version-control and file commands; the commands under `gates`.
-- Never allow, in any shipped template: push, merge, release, publishing a package, creating issues or posting comments, sending messages, deleting remote data.
+- Never allow, in any shipped template: push, merge, release, publishing a package, creating issues or posting comments, creating repositories or changing their visibility, sending messages, deleting remote data.
 - Written into the project only with the user's approval, since it changes how the tool behaves for everyone who opens the folder.
 - Config keys: none yet. The `permissions` section of `.setup/config.yml` is reserved; M3 defines its keys and the interview questions (ADR 0017).
 - Template: host-specific, so it lives in the host adapter (`hosts/<tool>/`), not in `catalog/templates/`. Arrives in M3.

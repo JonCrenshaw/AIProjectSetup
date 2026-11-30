@@ -19,6 +19,8 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
    → `project_name`, `project_description`; config `project.kind`, `project.team`, `hosts` (host adapter names under the plugin's `hosts/`; a tool without an adapter still gets `AGENTS.md`).
    - **Public-facing output?** If the project produces something an audience will see or buy (a blog, newsletter, site, app, course), ask how it reaches people: end format (static site, hosted platform, email, app store…), channels (social, search, communities), and access (free, paid, gated). "Defer" is fine, but record the options still open, so step 6 and the conventions can keep the build from depending on one choice.
    → `distribution`: one sentence with the choices made and the options still open.
+   - **Where will the repository live?** Local only, a private remote (e.g. a private GitHub repo), or a public one. "Decide later" is fine. If public, say that everything committed will be public, and carry that into step 4.
+   → config `project.remote`: `local`, `private` or `public` (omit for "decide later"). The first `wrap` reads it: it offers to create a missing remote with that visibility, or stops after the commit for `local`.
 
 2. **Time pattern.** Steady (most days) or bursty (intense stretches, then weeks away)?
    → bursty: `staleness.recap_after_days: 7`, and if a first milestone doc is written (step 9), note there that PRs stay small. Steady: keep the default.
@@ -59,6 +61,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
       - `.setup/config.yml` from [`templates/config.yml`](../../catalog/templates/config.yml): the setup record (`plugin_version` from the plugin's manifest, `patterns`, `hosts`, `project`) plus only the keys whose values differ from the defaults.
       - `{{paths.decisions}}README.md` from [`templates/decisions-README.md`](../../catalog/templates/decisions-README.md).
       - `{{paths.feedback}}` from [`templates/feedback.md`](../../catalog/templates/feedback.md), unless `feedback.mode` is `never`.
+      - `.gitattributes` from [`templates/gitattributes`](../../catalog/templates/gitattributes), only if the project has none: it stores text files with LF line endings on every OS, so edits made on Windows don't rewrite whole files.
       - `.gitignore` (created if missing), appended: the [`inbox.gitignore`](../../catalog/templates/inbox.gitignore) lines if `P-inbox` is on, the private folder from step 4 if any, and each host's local-only files (its adapter's "Local-only files").
       - If `P-milestones` and a first milestone: the milestone doc from [`templates/milestone.md`](../../catalog/templates/milestone.md). In `now.md`, replace "none yet" on the **Milestone** line with a link to it.
       - If `P-milestones` or `P-ideas` is on and its folder would otherwise be empty: the folder with an empty `.gitkeep`, so `start` and `wrap` offer it as a triage home.
@@ -78,7 +81,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 ## Finish
 
 1. **Setup commit**, after the retrospective so the feedback log goes in with it. `start` and `wrap` need a main branch with at least one commit. Not a git repository? Offer to initialise one (local only). Then, with the user's yes, make one commit of the setup files on the main branch (`chore: set up project with AIProjectSetup`, or the project's style). This is the only commit made outside a wrap (ADR 0018 in the plugin repo); push nothing. If the user declines, say that the first `start` will see the setup as uncommitted work.
-2. Report in a few lines: files written, patterns on, the feedback mode, and the next step from `now.md`. Suggest starting the first real session with the `start` skill.
+2. Report in a few lines: files written, patterns on, the feedback mode, where the repository will live (and that the first wrap offers to create a missing remote), and the next step from `now.md`. Suggest starting the first real session with the `start` skill.
 
 ## Never
 

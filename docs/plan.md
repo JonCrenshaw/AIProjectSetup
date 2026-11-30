@@ -112,7 +112,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 ├── docs/ideas/                 # if enabled
 ├── notes.txt                   # scratch inbox (gitignored), if enabled
 └── .setup/
-    ├── config.yml              # plugin version, enabled patterns, feedback preference, thresholds, gates
+    ├── config.yml              # setup record (plugin version, patterns, remote), feedback preference, thresholds, gates
     ├── feedback.md             # process feedback log (committed; it's about the process, not secrets)
     └── breadcrumb.json         # last-session marker (gitignored; Claude adapter)
 ```
@@ -210,7 +210,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 | `new-project` | user | The discovery interview (below), then generates the setup. Ends with a setup retrospective that goes into `.setup/feedback.md`. |
 | `start` | user, or the session-start hook | §4 start steps. Includes **recovery wrap** when the last session ended without one. |
 | `checkpoint` | Claude freely, the pre-compaction hook, inside wrap | Updates `now.md` and files notes. **No git.** Safe and cheap. |
-| `wrap` | offered by Claude; user says yes | checkpoint → consistency pass → notes triage → feedback capture and offer to send → gates → commit → PR → merge → clean `main`. If a gate fails: stop, leave the PR as a draft, record it in `now.md`. |
+| `wrap` | offered by Claude; user says yes | checkpoint → consistency pass → notes triage → feedback capture and offer to send → gates (offers to add a check if none) → commit → push (offers to create a missing remote) → PR → merge → clean `main` → next step, with a recommendation to continue here or in a fresh session. If a gate fails: stop, leave the PR as a draft, record it in `now.md`. |
 | `adr` | Claude while working | Creates a numbered ADR or ADR stub. |
 | `lesson` | Claude while working | Checks a lesson against the bar, then routes it (below) and proposes where it goes. Never writes silently. |
 | `retrofit` | user | Audits an existing project against the catalog and proposes upgrades as a PR. Also converts old `.claude/commands/` to skills. |
@@ -218,7 +218,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 
 ### `new-project` interview
 
-1. **Basics:** what the project is, whether it's code or not, solo or shared, which AI tool(s). For public-facing work: end format, channels and access (deferring is fine; open options are recorded).
+1. **Basics:** what the project is, whether it's code or not, solo or shared, which AI tool(s). For public-facing work: end format, channels and access (deferring is fine; open options are recorded). Where the repository lives (local, private or public remote), which the first wrap uses to offer creating the remote.
 2. **Time pattern:** steady or bursty. Bursty turns on staleness recaps and smaller milestone sizing.
 3. **The user's expertise:** where they're strong, where they're new. This decides where Claude explains as it goes and where it can be brief.
 4. **Where wrong answers would hurt:** drafts `P-domain-audit` and the correctness principles. If the answers suggest confidential material, a privacy sub-step sets where it lives, how it's marked and what must never leave it.
@@ -226,7 +226,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 6. **The load-bearing principle:** "What's the one design rule that, if broken, makes this hard to change later?" Claude suggests candidates if the user isn't sure.
 7. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
 8. **Feedback preference:** ask when it's worth sending (the default), always ask during wrap, or never.
-9. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files, the permission template and auto-enable, arrive in M3, which also asks their questions and defines the `permissions` keys; ADR 0017.)
+9. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, `.gitattributes` (LF line endings), enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files, the permission template and auto-enable, arrive in M3, which also asks their questions and defines the `permissions` keys; ADR 0017.)
 10. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`. Then the one setup commit (ADR 0018), so the log goes in with it.
 
 ### Lesson routing (replaces gotchas.md)
@@ -282,7 +282,7 @@ Adding a tool means copying `hosts/codex/` as a starting point, filling each row
 
 **Other pieces:**
 - **Agents:** a fresh-context reviewer (for ADRs, milestone docs, the wrap consistency pass), and a recovery reader that summarizes a previous transcript into things to file.
-- **Settings templates** (plugins can't ship settings, so `new-project` / `retrofit` write these into the project with approval): allowlists for read-only and gate commands. Outward-facing commands (`gh issue create`, `gh pr merge`) are deliberately *not* allowlisted, so the permission prompt acts as the approval. Project settings also auto-enable the plugin for collaborators (`enabledPlugins`, `extraKnownMarketplaces`; collaborators must trust the folder).
+- **Settings templates** (plugins can't ship settings, so `new-project` / `retrofit` write these into the project with approval): allowlists for read-only and gate commands. Outward-facing commands (`gh issue create`, `gh pr merge`, `gh repo create`) are deliberately *not* allowlisted, so the permission prompt acts as the approval. Project settings also auto-enable the plugin for collaborators (`enabledPlugins`, `extraKnownMarketplaces`; collaborators must trust the folder).
 - **Status line** (also a template): shows `context_window.used_percentage`.
 - ~~Compaction instructions in `CLAUDE.md`~~: not documented as honored (M0 verification). Compaction is handled by the checkpoint-before / reload-after hooks instead.
 
