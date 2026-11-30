@@ -32,6 +32,8 @@ Opt out at setup (`feedback.mode: never`). Confidential or employer projects use
   Sent: no
 ```
 
+Entries from the `new-project` retrospective use `new-project.<step>` (the interview step number) in place of `P-<id>`, or `new-project` for the interview as a whole.
+
 Template (log header): [`templates/feedback.md`](../templates/feedback.md).
 
 Sending is the `send-feedback` skill (M4). Until it exists, the wrap only captures.

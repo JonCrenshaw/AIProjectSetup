@@ -23,7 +23,7 @@ Rules:
 
 | Template | Pattern | Written to | When |
 |---|---|---|---|
-| [`AGENTS.md`](AGENTS.md) | [`P-instructions`](../patterns/P-instructions.md), with [`P-principle`](../patterns/P-principle.md) and [`P-authority`](../patterns/P-authority.md) | `AGENTS.md` (plus the host's shim, from its adapter) | Setup |
+| [`AGENTS.md`](AGENTS.md) | [`P-instructions`](../patterns/P-instructions.md), with [`P-principle`](../patterns/P-principle.md) and [`P-authority`](../patterns/P-authority.md) | `AGENTS.md` (plus each host's shim from its adapter, e.g. [`hosts/claude/templates/CLAUDE.md`](../../hosts/claude/templates/CLAUDE.md)) | Setup |
 | [`now.md`](now.md) | [`P-now`](../patterns/P-now.md) | `{{paths.now}}` | Setup |
 | [`config.yml`](config.yml) | (setup record; [`config.md`](../config.md)) | `.setup/config.yml` | Setup. A commented example rather than placeholders: keep the keys whose values differ from the defaults or that record the setup, delete the rest. |
 | [`decisions-README.md`](decisions-README.md) | [`P-adr`](../patterns/P-adr.md) | `{{paths.decisions}}README.md` | Setup. The `adr` skill reads the format from this README. |
