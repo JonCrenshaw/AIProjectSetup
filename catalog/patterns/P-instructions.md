@@ -24,6 +24,7 @@ Never skip it. A minimal version is five lines: what the project is, the princip
 - Sections, in order: what this project is · load-bearing principle · authority · session start · while working · finishing (wrap) · conventions.
 - A rule that grows into a checklist moves to a skill; the instructions file keeps one line pointing at it.
 - The wrap's consistency pass checks the file is still under budget.
+- Template: [`templates/AGENTS.md`](../templates/AGENTS.md). Enabled patterns' snippets go in at its `{{pattern_sections}}`.
 
 ```markdown
 ## What this project is

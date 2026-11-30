@@ -32,6 +32,8 @@ Opt out at setup (`feedback.mode: never`). Confidential or employer projects use
   Sent: no
 ```
 
+Template (log header): [`templates/feedback.md`](../templates/feedback.md).
+
 Sending is the `send-feedback` skill (M4). Until it exists, the wrap only captures.
 
 ## With host capabilities

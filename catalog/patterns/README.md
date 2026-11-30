@@ -27,7 +27,7 @@ guide: docs/patterns/P-now.md
 | `## What` | What the project has or does, in two or three sentences. |
 | `## Why` | The problem it solves. Cite the ADR if there is one. |
 | `## When you don't need it` | Honest cases where it's overhead. Core patterns say what a minimal version looks like. |
-| `## Implementation` | Tool-neutral: files, instruction-file snippet, defaults. Snippets go in fenced blocks so `new-project` (M2) can copy them. |
+| `## Implementation` | Tool-neutral: files, instruction-file snippet, defaults, and a link to the pattern's template in `catalog/templates/` if it has one. Snippets go in fenced blocks so `new-project` can copy them. |
 | `## With host capabilities` | What gets automated when the host provides a capability, by capability name. Fallback when it doesn't. |
 | `## Signals to add it` | What in a project means it's time. Core patterns: "always". |
 

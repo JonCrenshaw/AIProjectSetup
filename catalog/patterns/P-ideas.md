@@ -23,7 +23,7 @@ Projects with an issue tracker the team already uses for this, or projects with 
 - One file per idea: `<paths.ideas><slug>.md`. A few lines is enough.
 - From the inbox: an item that survives triage but isn't for now becomes an idea file.
 - Prune at milestone close (or, without milestones, whenever `now.md`'s next step changes direction). An idea untouched over several milestones is a candidate for deletion.
-- Template: the idea file in `catalog/templates/` (M2 PR 4).
+- Template: [`templates/idea.md`](../templates/idea.md).
 
 ```markdown
 ## Ideas

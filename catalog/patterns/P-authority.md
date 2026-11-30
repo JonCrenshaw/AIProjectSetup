@@ -22,6 +22,7 @@ Never skip it. Minimal version: "The user approves every change; the agent says 
 ## Implementation
 - The setup interview asks where the user is expert, where they're new, and where wrong answers would hurt.
 - Two or three bullets. Include where the agent should explain as it goes (the user's new areas) and where it can be brief.
+- Lands in [`templates/AGENTS.md`](../templates/AGENTS.md).
 
 ```markdown
 **Who is the authority on what.** The user decides <taste / priorities / ...>. The agent researches <...>, drafts, flags trade-offs, and says how sure it is (check sources; don't state from memory).

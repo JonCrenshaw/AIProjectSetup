@@ -23,7 +23,7 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
 - One file per milestone: `<paths.milestones>m<N>-<slug>.md`.
 - PRs are sized to finish, wrap included, in one session. A bursty time pattern means smaller PRs.
 - The doc changes as the milestone runs: the log records what happened, and scope changes are noted there with the reason.
-- Template: the milestone doc in `catalog/templates/` (M2 PR 4).
+- Template: [`templates/milestone.md`](../templates/milestone.md).
 
 ```markdown
 ## Milestones

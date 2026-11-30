@@ -23,6 +23,7 @@ Never skip it. Minimal version: date plus next step.
 - Default path `docs/now.md`; override with `paths.now` in `.setup/config.yml`.
 - **Replace, don't append.** History lives in git, ADRs and milestone logs.
 - Updated by `checkpoint` (any time) and `wrap`; read by `start`.
+- Template: [`templates/now.md`](../templates/now.md).
 
 ```markdown
 # Now
