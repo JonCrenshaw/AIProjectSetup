@@ -251,7 +251,7 @@ Each adapter documents how it provides each of these capabilities, or what it do
 |---|---|---|
 | Install / manifest | `.claude-plugin/` plugin + marketplace | Copy templates by hand |
 | Instructions file name | `CLAUDE.md` (imports `AGENTS.md` content) | `AGENTS.md` / `GEMINI.md` |
-| Local-only files | `.claude/settings.local.json` | Nothing extra to gitignore |
+| Local-only files | `.claude/settings.local.json`, `.setup/local/` (hook state) | Nothing extra to gitignore |
 | Run a skill | Plugin skills (`/aips:<skill>`) | Paste the skill text as a prompt |
 | Fresh-context subagent | Plugin `agents/` | Ask the user to open a new session with a handover prompt |
 | Session-start event | `SessionStart` hook | `start` skill + instruction to run it |
@@ -274,7 +274,7 @@ Adding a tool means copying `hosts/codex/` as a starting point, filling each row
 
 | Hook | Behavior |
 |---|---|
-| `SessionStart` (startup/resume) | Injects a short status: how old `now.md` is, whether the breadcrumb is newer than `now.md` (missed wrap → offer recovery), unsent feedback count against the threshold. |
+| `SessionStart` (startup/resume/clear) | Injects a short status: how old `now.md` is, whether the last session ended after `now.md` last changed and left uncommitted files or later commits (missed wrap → offer recovery), unsent feedback count against the threshold. |
 | `SessionStart` (compact) | Reloads `now.md` and the active milestone doc after compaction. |
 | `PreCompact` | Prints instructions for the compaction summary (keep the current step, unfiled decisions and lessons, files changed) and a short git snapshot. A command hook can't run the `checkpoint` skill (ADR 0020). |
 | `SessionEnd` | Writes `.setup/local/breadcrumb.json`: time, branch, transcript path, and a minimal git summary. Must finish within the ~1.5 s budget. |
@@ -397,6 +397,7 @@ Sized so each PR can be finished in one session.
 **Still open (other tools and ecosystem):**
 - Who maintains the Agent Plugins spec; what OpenAI's portable format requires (M7).
 - Design of the ~60% context nudge (M3).
+- **When ideas get considered.** `P-ideas` prunes ideas at milestone close, but nothing reviews them when a milestone is planned, or flags one that fits the milestone in progress. Options: a milestone-planning step that reads the ideas folder first; `start` or `wrap` flagging an idea that matches the active milestone. Creating an idea file should also be documented, repeatable and low friction (for example one command, or a "note: idea …" shortcut that files it in the ideas folder). Decide when milestone planning gets a skill of its own.
 
 ---
 

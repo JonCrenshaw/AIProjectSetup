@@ -1,6 +1,6 @@
 # M3: Claude hooks
 
-*Status: in progress (PR 2 done) · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
+*Status: in progress (PR 3 done) · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
 
 ## Goal
 
@@ -23,7 +23,7 @@ Each PR is sized for one session and goes through a wrap.
 |---|---|---|---|
 | 1 | `docs/m3-milestone-plan` | This doc. | Merged. |
 | 2 | `feat/m3-hook-design` | Check the current hook and status line docs for the open questions below and record the answers in `docs/verification/m3-hooks.md`. ADR for the hook set: script runtime, files under `.setup/`, quiet-when-not-set-up rule, off switch, what each hook may and may not do. Test approach for hook scripts (fixture stdin JSON, run from the repo). | Every open question answered from the docs or marked "test in PR N"; ADR merged. |
-| 3 | `feat/m3-session-hooks` | `SessionStart` (`startup`, `resume`, `clear`): short status (age of `now.md`, breadcrumb newer than `now.md` → missed wrap, active branch/PR). `SessionEnd`: write `.setup/local/breadcrumb.json` (time, branch, transcript path, minimal git summary) inside the ~1.5 s budget. Shared `lib.sh` and the `tests/hooks/` runner (ADR 0020). `start` skill reads the breadcrumb when present and falls back to git when not. `new-project` ignores `.setup/local/`; this repo gets a `.setup/config.yml` so the hooks run here. Adapter notes updated. | Both hooks run on Windows and one POSIX shell; status shows up in a new session; breadcrumb written on exit; tests pass. |
+| 3 | `feat/m3-session-hooks` | `SessionStart` (`startup`, `resume`, `clear`): short status (age of `now.md`, breadcrumb newer than `now.md` → missed wrap, active branch; the PR number is left out, since only the merge guard may call `gh`, ADR 0020). `SessionEnd`: write `.setup/local/breadcrumb.json` (time, branch, transcript path, minimal git summary) inside the ~1.5 s budget. Shared `lib.sh` and the `tests/hooks/` runner (ADR 0020). `start` skill reads the breadcrumb when present and falls back to git when not. `new-project` ignores `.setup/local/`; this repo gets a `.setup/config.yml` so the hooks run here. Adapter notes updated. | Both hooks run on Windows and one POSIX shell; status shows up in a new session; breadcrumb written on exit; tests pass. |
 | 4 | `feat/m3-compaction` | `PreCompact`: print instructions for the compaction summary plus a short git snapshot (ADR 0020). Post-compaction reload of `now.md` and the active milestone doc with `SessionStart` `compact`. | After a manual `/compact`, the session can state the next step from `now.md` without being told. |
 | 5 | `feat/m3-merge-guard` | `PreToolUse` on the shell tool: when the command is a `gh pr merge`, block (exit 2, with a message telling Claude to run the wrap steps) if `now.md` hasn't changed on the branch since it left the base branch. Respects `wrap.merge: false`. Ignores everything else quickly. | Tests: blocks a merge with `now.md` untouched, allows one with it updated, ignores look-alike commands. |
 | 6 | `feat/m3-recovery-wrap` | Recovery reader agent (`hosts/claude/agents/recovery-reader.md`, listed in the manifest `agents` field): given the breadcrumb's transcript path, it summarizes the previous session into decisions, lessons, state changes and loose ends to file. The `start` skill's recovery checkpoint uses it on Claude; other hosts keep the git-only path. | Recovery runs on a real missed wrap and proposes the right items. |
@@ -54,9 +54,11 @@ Answered 2026-11-30 in [`verification/m3-hooks.md`](../verification/m3-hooks.md)
 - **Paths from config.** Hooks read `paths.now`, `paths.milestones` and `wrap.merge` from `.setup/config.yml` with the same defaults as the skills (`catalog/config.md`). Absent config uses the defaults.
 - **Tool-neutral fallback stays.** The `start` skill keeps its git-based missed-wrap check; the breadcrumb and recovery reader make it better on Claude but aren't required.
 - **New `.setup/` files** (breadcrumb, nudge state) are per-user and per-machine: they live in `.setup/local/`, gitignored as a whole (ADR 0020).
+- **Silent no-load.** In PR 3's first live check the plugin wasn't enabled for the folder, and a `start` run by hand looked normal, so nothing showed the hooks were missing. Consider having `start` say so when the project has `.setup/` and the host has a session-start event but no status arrived (PR 9 or later).
 - **ADRs:** PR 2 (the hook set; AGENTS.md requires one for a new hook) and PR 7 (the `permissions` keys change the config contract).
 
 ## Log
 
 - 2026-11-30: doc written; maintainer chose to include the 60% nudge and only the recovery reader agent.
 - 2026-11-30: PR 2: open questions answered from the docs; ADR 0020 (POSIX sh runtime, maintainer's choice; `.setup/local/`; `hooks.enabled`). Left to test: path quoting (PR 3), large reload (PR 4), chained-command matching (PR 5).
+- 2026-11-30: PR 3: `SessionStart` status and `SessionEnd` breadcrumb, `lib.sh`, `tests/hooks/run.sh` (16 cases; Git Bash, dash, WSL Ubuntu). Missed wrap = breadcrumb newer than `now.md`'s last commit with uncommitted files or later commits, and `now.md` unchanged since. This repo now has `.setup/config.yml` with the tests as its gate. Path quoting tested. Seen live in the desktop app (Claude Code 2.1.330): the status block reaches the context once `aips@aips` is enabled for the folder (an untracked `.claude/settings.local.json`; registering the marketplace alone loads nothing). `/clear` in that session wrote the breadcrumb (valid JSON, Windows transcript path escaped); its `reason` came through as `other`, not `clear`.

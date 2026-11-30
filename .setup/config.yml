@@ -1,0 +1,9 @@
+# .setup/config.yml for this repo, so the plugin's own hooks run here (dogfooding).
+# Reference: catalog/config.md. Every key left out uses its default.
+hosts: [claude]
+project:
+  kind: code
+  team: solo
+  remote: public
+gates:
+  - sh tests/hooks/run.sh

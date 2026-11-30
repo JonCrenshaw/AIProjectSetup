@@ -35,6 +35,8 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 
 3. **Missed wrap.** Compare when `now.md` was last changed (its date and its last commit) with the latest commits on the current branch and any uncommitted changes.
    - Newer work than `now.md` means the last session probably ended without a checkpoint. Say what you see (commits, changed files) and offer a **recovery checkpoint**: the `checkpoint` skill, using what git shows plus the previous session's transcript if the host provides transcript access. If the user accepts, run it **after step 6**, so its next step matches the confirmed goal.
+   - **Session-end record.** If `.setup/local/breadcrumb.json` exists (written by the host's session-end event, where it has one), read it: when the last session ended, on which branch, how many uncommitted files it left, and its transcript path. A record newer than `now.md`'s last change that shows uncommitted files or commits after it is a stronger sign of a missed wrap than git alone, and its transcript path is the one to give the recovery checkpoint. No record: use git as above.
+   - If a session-start status was already injected into the context, use it rather than repeating the same checks.
    - Don't block on it: if the user declines, carry on.
 
 4. **Feedback.** Unless `feedback.mode` is `never` or `private`, count entries in the feedback log marked `Sent: no`. At the threshold (`feedback.threshold_entries` unsent entries, or the oldest unsent one at least `feedback.threshold_days` old), say so in one line and offer to send (or, if no send skill is installed yet, mention the count only). "Not now" is fine.

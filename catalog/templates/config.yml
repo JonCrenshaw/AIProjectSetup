@@ -47,4 +47,8 @@ feedback:
   threshold_entries: 5         # default 5 unsent entries
   threshold_days: 30           # default 30 days since the oldest unsent entry
 
+# --- Hooks (Claude) ---
+hooks:
+  enabled: true                # default true; false turns every hook off
+
 # permissions: reserved for host settings answers (defined in M3)
