@@ -9,8 +9,8 @@ How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). 
 | Local-only files | `.claude/settings.local.json` (per-user settings; the docs call it untracked) and `.setup/local/` (hook state, ADR 0020). `new-project` adds them to `.gitignore`. | M2 (`.setup/local/` from M3 PR 3) |
 | Run a skill | Plugin skills from `skills/`, invoked as `/aips:<skill>` or by the model from the skill description. | M1 |
 | Fresh-context subagent | Plugin agents listed by file in the manifest's `agents` field (files under `hosts/claude/agents/`). Until those exist, the general-purpose subagent. | Agents later |
-| Session-start event | `SessionStart` hook (`startup`, `resume`, `clear`, `compact`, `fork`); stdout is injected as context. | M3 |
-| Session-end event | `SessionEnd` hook → `.setup/local/breadcrumb.json`. ~1.5 s budget, can't block. | M3 |
+| Session-start event | `SessionStart` hook (`startup`, `resume`, `clear`, `compact`, `fork`); stdout is injected as context. `session-start.sh` prints the status for `startup`, `resume`, `clear`: branch, uncommitted files, age of `now.md`, commits since it changed, and a missed-wrap warning from the breadcrumb. | M3 PR 3 |
+| Session-end event | `SessionEnd` hook → `session-end.sh` writes `.setup/local/breadcrumb.json` (time, epoch, session id, reason, branch, HEAD commit time, uncommitted count, transcript path). ~1.5 s budget, can't block. Missed wrap = breadcrumb newer than `now.md`'s last commit, with uncommitted files or commits after it, and `now.md` not changed since. | M3 PR 3 |
 | Pre-compaction event | `PreCompact` hook; its stdout becomes instructions for the compaction summary. It can't run a skill. | M3 |
 | Post-compaction event | `SessionStart` with `compact` matcher → reload `now.md` (`PostCompact` can't add context). | M3 |
 | Context usage visible | Status line reads `context_window.used_percentage`. Plugins can't ship a status line: it's a template written into the project. | M3 |
@@ -21,7 +21,7 @@ How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). 
 
 ## Hooks file
 
-`hooks/hooks.json` must wrap the event map in a top-level `"hooks"` key. Commands should use `${CLAUDE_PLUGIN_ROOT}` for plugin paths and `${CLAUDE_PROJECT_DIR}` for the project. Scripts are POSIX sh, run as `sh "${CLAUDE_PLUGIN_ROOT}/hosts/claude/hooks/<name>.sh"`; rules in ADR 0020, doc answers in [`verification/m3-hooks.md`](../../docs/verification/m3-hooks.md).
+`hooks/hooks.json` must wrap the event map in a top-level `"hooks"` key. Commands should use `${CLAUDE_PLUGIN_ROOT}` for plugin paths and `${CLAUDE_PROJECT_DIR}` for the project. Scripts are POSIX sh, run as `sh "${CLAUDE_PLUGIN_ROOT}/hosts/claude/hooks/<name>.sh"`; rules in ADR 0020, doc answers in [`verification/m3-hooks.md`](../../docs/verification/m3-hooks.md). Each script finds `lib.sh` next to itself from `$0` (backslashes turned into slashes for Windows paths). Tests: `sh tests/hooks/run.sh` from the repo root (this repo's gate).
 
 ## Install and update (docs checked 2026-11-30)
 

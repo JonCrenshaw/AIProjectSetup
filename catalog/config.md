@@ -33,7 +33,7 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
-| `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap` · `P-now` |
+| `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap`; Claude hooks (ADR 0020) · `P-now` |
 | `paths.decisions` | folder | `docs/decisions/` | `adr`, `checkpoint`, `wrap` · `P-adr` |
 | `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap` · `P-start`, `P-inbox` |
 | `paths.feedback` | path | `.setup/feedback.md` | `start`, `wrap` · `P-feedback` |
