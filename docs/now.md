@@ -2,12 +2,12 @@
 
 *Updated: 2026-11-30 · last-reviewed (best practices): 2026-11-29*
 
-**Active branch / PR:** `main` (M2 PR 4 merged)
+**Active branch / PR:** `main` (inbox/feedback-loop PR merged, between M2 PR 4 and PR 5)
 
 **Milestone:** M2 Setup interview, in progress ([`milestones/m2-setup-interview.md`](milestones/m2-setup-interview.md)). M1 done.
 
 **In flight:**
-- M2 PR 4 merged: `catalog/templates/` (instructions file, `now.md`, decisions README with the ADR format, `feedback.md` header, milestone doc, idea file, inbox `.gitignore` line) plus a README documenting the `{{name}}` placeholder syntax and where each value comes from. Every template is linked from its pattern file.
+- Merged `feat/m2-inbox-routes`: inbox items can be added by saying "note: …"; `start` and `wrap` offer the same triage homes (now, `now.md`, milestone doc, idea file, plan, ADR, lesson, leave, drop); `wrap` sorts project lessons from plugin feedback; plan §10 names the two loops (project loop stays local, plugin loop goes upstream).
 
 **Blocked / waiting on maintainer:**
 - Decide whether to rename the local folder from `ClaudeProjectSetup` to `AIProjectSetup` (cosmetic; the GitHub name is what matters).

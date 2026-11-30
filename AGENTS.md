@@ -21,7 +21,7 @@ Working agreements for AI agent sessions on this repository. Read this at the st
 1. Read this file, `docs/now.md`, and the plan section or milestone relevant to today.
 2. Staleness checks: if `now.md` references a PR, check whether it merged. If `now.md` is more than ~2 weeks old, open with a 3-line recap.
 3. **Best-practices check:** if `last-reviewed` in `now.md` is more than 14 days ago, suggest a practices review before other work (manual until `refresh-practices` exists in M6).
-4. Triage `notes.txt` (gitignored inbox) if present: propose a home for each item.
+4. Triage `notes.txt` (gitignored inbox) if present: propose a home for each item (now, `now.md`, a milestone doc, the plan, an ADR, drop). When the maintainer says "note: …" mid-session, append it to `notes.txt` and carry on.
 5. Confirm the session goal before editing.
 
 ## While working: save as you go
