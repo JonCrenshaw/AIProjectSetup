@@ -22,7 +22,7 @@ Projects where every thought already lands in an issue tracker the agent reads, 
 ## Implementation
 - The file lives at `paths.inbox` (default `notes.txt`) and is listed in `.gitignore`.
 - Nothing is moved out of the inbox without the user's agreement.
-- Template: the inbox `.gitignore` line in `catalog/templates/` (M2 PR 4).
+- Template: [`templates/inbox.gitignore`](../templates/inbox.gitignore), appended to the project's `.gitignore`.
 
 ```markdown
 ## Inbox

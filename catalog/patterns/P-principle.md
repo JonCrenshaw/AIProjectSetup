@@ -24,6 +24,7 @@ Throwaway scripts and one-off documents. Even then, a non-code project often has
 - One sentence, plus one sentence on how to tell when a change breaks it.
 - A change that would break it needs an ADR first.
 - The wrap's consistency pass asks whether the change respects it.
+- Lands in [`templates/AGENTS.md`](../templates/AGENTS.md).
 
 ```markdown
 - **Load-bearing principle:** <rule>. *If a change would <symptom>, it's wrong; stop and discuss.*
