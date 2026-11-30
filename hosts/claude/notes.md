@@ -6,6 +6,7 @@ How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). 
 |---|---|---|
 | Install / manifest | Root `.claude-plugin/plugin.json` + `marketplace.json`, both named `aips` (ADR 0015, 0016). `claude plugin marketplace add JonCrenshaw/AIProjectSetup`, `claude plugin install aips@aips`. | M1 |
 | Instructions file name | `CLAUDE.md`, which imports `AGENTS.md` with `@AGENTS.md`. Claude Code reads `AGENTS.md` natively only when no `CLAUDE.md` exists. Shim template: [`templates/CLAUDE.md`](templates/CLAUDE.md), written next to `AGENTS.md` by `new-project`. | M1 (written into projects in M2) |
+| Local-only files | `.claude/settings.local.json` (per-user settings; the docs call it untracked). `new-project` adds it to `.gitignore`. | M2 |
 | Run a skill | Plugin skills from `skills/`, invoked as `/aips:<skill>` or by the model from the skill description. | M1 |
 | Fresh-context subagent | Plugin agents listed by file in the manifest's `agents` field (files under `hosts/claude/agents/`). Until those exist, the general-purpose subagent. | Agents later |
 | Session-start event | `SessionStart` hook (`startup`, `resume`, `clear`, `compact`, `fork`); stdout is injected as context. | M3 |

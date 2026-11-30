@@ -1,6 +1,6 @@
 # M2: Setup interview
 
-*Status: in progress · started 2026-11-29 · plan: [`plan.md`](../plan.md) §6, §14*
+*Status: done 2026-11-30 · started 2026-11-29 · plan: [`plan.md`](../plan.md) §6, §14*
 
 ## Goal
 
@@ -49,3 +49,4 @@ Order: 2 → 3 → 4 → 5 → 6. Patterns need the schema to name their keys, t
 - 2026-11-30: PR 4 templates in `catalog/templates/` with a README (placeholder syntax `{{name}}`, maintainer's choice; no conditionals, non-core pattern snippets go in at `{{pattern_sections}}`). ADR format and decisions README are one template (`decisions-README.md`), since the `adr` skill reads the format from the folder's README. `config.yml` stays a commented example rather than a placeholder template.
 - 2026-11-30: small PR between 4 and 5 (`feat/m2-inbox-routes`, maintainer's request): inbox capture by saying "note: …"; `start` and `wrap` share one list of triage homes, adding milestone doc, idea file and plan; `wrap` sorts project lessons from plugin feedback; plan §10 names the project loop and the plugin loop.
 - 2026-11-30: PR 5 `skills/new-project/SKILL.md` (10 steps; refuses folders that already have an instructions file or `.setup/`; shows the file list before writing; offers `git init` and, with the user's yes, one setup commit on the main branch so `start` and `wrap` have a base, ADR 0018; creates `.gitkeep` folders for enabled `P-milestones`/`P-ideas`). Retrospective IDs `new-project.<step>`. Claude shim template at `hosts/claude/templates/CLAUDE.md`. Bursty maps to `staleness.recap_after_days: 7`. `P-permissions` can be recorded in `patterns` but writes nothing until M3. Employer or confidential projects default to `feedback.mode: private` (plan §16).
+- 2026-11-30: PR 6 end-to-end run on a real new project ([`m2-end-to-end.md`](../verification/m2-end-to-end.md)). Everything worked; fixes from it: setup commit moved after the retrospective; privacy sub-step in step 4; distribution sub-step in step 1 (`{{distribution}}`); host local-only files go in `.gitignore`. Version `0.2.0` and `CHANGELOG.md`. `start` → `wrap` on the generated project waits for its first real session. M2 done.

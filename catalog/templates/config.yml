@@ -3,7 +3,7 @@
 # Every key is optional; a missing key uses the default shown in its comment.
 
 # --- Setup record (written by new-project) ---
-plugin_version: 0.1.0          # plugin version this project was set up with
+plugin_version: 0.2.0          # plugin version this project was set up with
 patterns:                      # enabled pattern IDs; default: core only
   - P-now
   - P-start

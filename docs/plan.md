@@ -218,16 +218,16 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 
 ### `new-project` interview
 
-1. **Basics:** what the project is, whether it's code or not, solo or shared, which AI tool(s).
+1. **Basics:** what the project is, whether it's code or not, solo or shared, which AI tool(s). For public-facing work: end format, channels and access (deferring is fine; open options are recorded).
 2. **Time pattern:** steady or bursty. Bursty turns on staleness recaps and smaller milestone sizing.
 3. **The user's expertise:** where they're strong, where they're new. This decides where Claude explains as it goes and where it can be brief.
-4. **Where wrong answers would hurt:** drafts `P-domain-audit` and the correctness principles.
+4. **Where wrong answers would hurt:** drafts `P-domain-audit` and the correctness principles. If the answers suggest confidential material, a privacy sub-step sets where it lives, how it's marked and what must never leave it.
 5. **Who is the authority on what:** drafts `P-authority`.
 6. **The load-bearing principle:** "What's the one design rule that, if broken, makes this hard to change later?" Claude suggests candidates if the user isn't sure.
 7. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
 8. **Feedback preference:** ask when it's worth sending (the default), always ask during wrap, or never.
 9. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files, the permission template and auto-enable, arrive in M3, which also asks their questions and defines the `permissions` keys; ADR 0017.)
-10. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`.
+10. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`. Then the one setup commit (ADR 0018), so the log goes in with it.
 
 ### Lesson routing (replaces gotchas.md)
 
@@ -251,6 +251,7 @@ Each adapter documents how it provides each of these capabilities, or what it do
 |---|---|---|
 | Install / manifest | `.claude-plugin/` plugin + marketplace | Copy templates by hand |
 | Instructions file name | `CLAUDE.md` (imports `AGENTS.md` content) | `AGENTS.md` / `GEMINI.md` |
+| Local-only files | `.claude/settings.local.json` | Nothing extra to gitignore |
 | Run a skill | Plugin skills (`/aips:<skill>`) | Paste the skill text as a prompt |
 | Fresh-context subagent | Plugin `agents/` | Ask the user to open a new session with a handover prompt |
 | Session-start event | `SessionStart` hook | `start` skill + instruction to run it |

@@ -38,6 +38,7 @@ Rules:
 |---|---|---|
 | `project_name` | 1 Basics | `AGENTS.md` |
 | `project_description` | 1 Basics: one paragraph on what the project is and who it's for | `AGENTS.md` |
+| `distribution` | 1 Basics, public-facing projects only: end format, channels and access, chosen or still open | `AGENTS.md` |
 | `load_bearing_principle`, `principle_symptom` | 6 Load-bearing principle: the rule, and what a change that breaks it looks like | `AGENTS.md` |
 | `user_decides`, `agent_researches` | 5 Authority | `AGENTS.md` |
 | `user_expert_areas`, `user_new_areas` | 3 Expertise | `AGENTS.md` |

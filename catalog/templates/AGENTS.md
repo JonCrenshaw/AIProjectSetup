@@ -8,6 +8,7 @@ Working agreements for AI agent sessions on this project. Read this at the start
 
 **{{project_name}}**: {{project_description}}
 
+- **How it reaches people:** {{distribution}}
 - Current state: [`{{paths.now}}`]({{paths.now}}). Decisions: [`{{paths.decisions}}`]({{paths.decisions}}).
 - **Load-bearing principle:** {{load_bearing_principle}}. *If a change would {{principle_symptom}}, it's wrong; stop and discuss.* A change that would break it needs a decision record first.
 
