@@ -5,7 +5,7 @@ description: Set up a new project for working with an AI agent. Runs a short dis
 
 # New project
 
-Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patterns/P-instructions.md), [`P-principle`](../../catalog/patterns/P-principle.md), [`P-authority`](../../catalog/patterns/P-authority.md), [`P-now`](../../catalog/patterns/P-now.md), [`P-adr`](../../catalog/patterns/P-adr.md), [`P-feedback`](../../catalog/patterns/P-feedback.md), plus each recommended pattern the user enables. Templates and their placeholder rules: [`catalog/templates/README.md`](../../catalog/templates/README.md). Config keys: [`catalog/config.md`](../../catalog/config.md).
+Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patterns/P-instructions.md), [`P-principle`](../../catalog/patterns/P-principle.md), [`P-authority`](../../catalog/patterns/P-authority.md), [`P-now`](../../catalog/patterns/P-now.md), [`P-adr`](../../catalog/patterns/P-adr.md), [`P-docs`](../../catalog/patterns/P-docs.md), [`P-feedback`](../../catalog/patterns/P-feedback.md), plus each recommended pattern the user enables. Templates and their placeholder rules: [`catalog/templates/README.md`](../../catalog/templates/README.md). Config keys: [`catalog/config.md`](../../catalog/config.md).
 
 ## Before you start
 
@@ -59,6 +59,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
       - Each host's shim instructions file, from that host's adapter ("Instructions file name" in `hosts/<host>/notes.md`).
       - `{{paths.now}}` from [`templates/now.md`](../../catalog/templates/now.md).
       - `.setup/config.yml` from [`templates/config.yml`](../../catalog/templates/config.yml): the setup record (`plugin_version` from the plugin's manifest, `patterns`, `hosts`, `project`) plus only the keys whose values differ from the defaults.
+      - `{{paths.doc_map}}` from [`templates/doc-map.md`](../../catalog/templates/doc-map.md): the four starter rows.
       - `{{paths.decisions}}README.md` from [`templates/decisions-README.md`](../../catalog/templates/decisions-README.md).
       - `{{paths.feedback}}` from [`templates/feedback.md`](../../catalog/templates/feedback.md), unless `feedback.mode` is `never`.
       - `.gitattributes` from [`templates/gitattributes`](../../catalog/templates/gitattributes), only if the project has none: it stores text files with LF line endings on every OS, so edits made on Windows don't rewrite whole files.

@@ -16,6 +16,7 @@ patterns:                      # enabled pattern IDs; default: core only
   - P-principle
   - P-authority
   - P-feedback
+  - P-docs
 hosts: [claude]                # AI tools in use (host adapter names)
 project:
   kind: code                   # code | non-code (default: code)
@@ -30,6 +31,7 @@ paths:
   feedback: .setup/feedback.md # default
   milestones: docs/milestones/ # default
   ideas: docs/ideas/           # default
+  doc_map: docs/doc-map.md     # default
 
 # --- Session start ---
 staleness:

@@ -26,6 +26,7 @@ Never skip it. It's three lines in the instructions file.
 - A decision is made → write the ADR (or an ADR stub) now.
 - A lesson is learned → route it to where the next mistake would happen (the lesson skill).
 - The project's state changes → one-line update to `now.md`.
+- Writing an explanation → put it where the doc map ([`docs/doc-map.md`](docs/doc-map.md)) says; if no row fits, add one.
 ```
 
 Keep the writes short. A stub ADR with context and decision is enough until the wrap.
