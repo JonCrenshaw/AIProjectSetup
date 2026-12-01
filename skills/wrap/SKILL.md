@@ -39,7 +39,7 @@ Also follow the project's own conventions from its instructions file: commit mes
 
 2. **Consistency pass.** Compare the change (the diff against the main branch) with the docs:
    - **Doc map** (if the file at `paths.doc_map` exists): for each changed file, find the rows whose "check when" applies. For each, was that home updated in this change, or is it still true as written? Use the trigger as a guide, not a strict glob match: a change can make a doc wrong without touching any file the row names.
-   - **The map itself:** does every home it names still exist? Did the change add a doc that no row covers?
+   - **The map itself:** does every home it names still exist? (A home that was never written is planned, not missing.) Did the change add a doc that no row covers?
    - Do docs, READMEs and the instructions file still describe what the code or content does? (With no doc map, this question is the whole doc check.)
    - Does the change respect the load-bearing principle? A decision made along the way has an ADR?
    - Is the instructions file still under its size budget (about 150 lines)?

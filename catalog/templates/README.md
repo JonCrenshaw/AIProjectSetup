@@ -27,7 +27,7 @@ Rules:
 | [`now.md`](now.md) | [`P-now`](../patterns/P-now.md) | `{{paths.now}}` | Setup |
 | [`config.yml`](config.yml) | (setup record; [`config.md`](../config.md)) | `.setup/config.yml` | Setup. A commented example rather than placeholders: keep the keys whose values differ from the defaults or that record the setup, delete the rest. |
 | [`decisions-README.md`](decisions-README.md) | [`P-adr`](../patterns/P-adr.md) | `{{paths.decisions}}README.md` | Setup. The `adr` skill reads the format from this README. |
-| [`doc-map.md`](doc-map.md) | [`P-docs`](../patterns/P-docs.md) | `{{paths.doc_map}}` | Setup. The four starter rows; the interview's suggested rows come in a later version (M3.5 PR 4). |
+| [`doc-map.md`](doc-map.md) | [`P-docs`](../patterns/P-docs.md) | `{{paths.doc_map}}` | Setup. The four starter rows, plus the rows the interview's doc-map step kept at `{{doc_map_rows}}`. An optional column the user chose (**Owner**, **Checked by**) is added by hand to the header and every row; an empty cell gets `—`. |
 | [`feedback.md`](feedback.md) | [`P-feedback`](../patterns/P-feedback.md) | `{{paths.feedback}}` | Setup, unless `feedback.mode` is `never` |
 | [`gitattributes`](gitattributes) | (none: repository hygiene) | `.gitattributes` | Setup, if the project has none. Stores text files with LF line endings on every OS; Windows batch files keep CRLF. Named without the dot so it doesn't apply to this folder. |
 | [`inbox.gitignore`](inbox.gitignore) | [`P-inbox`](../patterns/P-inbox.md) | appended to `.gitignore` | Setup, if `P-inbox` is enabled |
@@ -46,7 +46,8 @@ Rules:
 | `user_expert_areas`, `user_new_areas` | 3 Expertise | `AGENTS.md` |
 | `correctness_principles` | 4 Where wrong answers would hurt: one bullet per principle | `AGENTS.md` |
 | `conventions` | Worked out from the project kind and the user's answers: one bullet per convention (commit style, branch names, file layout) | `AGENTS.md` |
-| `pattern_sections` | 7 Patterns: the instructions-file (Markdown) snippet from each enabled non-core pattern that has one, in catalog order. Core patterns' snippets are already in the template. | `AGENTS.md` |
+| `doc_map_rows` | 7 Doc map: one table row per suggested row the user kept (`P-docs`, "Suggested rows by shape"), plus any they added | `doc-map.md` |
+| `pattern_sections` | 8 Patterns: the instructions-file (Markdown) snippet from each enabled non-core pattern that has one, in catalog order. Core patterns' snippets are already in the template. | `AGENTS.md` |
 | `next_step` | The first concrete step, agreed at the end of the interview | `now.md` |
 | `milestone_number`, `milestone_title`, `milestone_slug`, `milestone_goal`, `milestone_done_when` | The first milestone, if the user has one in mind | `milestone.md` |
 | `idea_slug`, `idea_title` | When an idea is parked | `idea.md` |
