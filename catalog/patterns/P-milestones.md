@@ -29,7 +29,7 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
   - **Ideas:** commit each one to a milestone, keep it, or drop it.
   Record the outcome in the doc's first log line ("doc written. Planning review: …"), so a reader can see what was considered.
 - **Milestone close**, in the wrap of the milestone's last PR:
-  - **Docs:** one pass over the whole doc map (`P-docs`), not only the rows that PR touched. Is each home still true? Are any docs dead?
+  - **Docs:** one pass over the whole doc map (`P-docs`), not only the rows that PR touched. Is each home still true? Are any docs dead? Is a planned home that's still unwritten still wanted?
   - **Ideas:** prune the ideas folder, if there is one (`P-ideas`).
   Record the outcome in the doc's last log line.
 - PRs are sized to finish, wrap included, in one session. A bursty time pattern means smaller PRs.

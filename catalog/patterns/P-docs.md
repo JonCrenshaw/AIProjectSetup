@@ -25,9 +25,30 @@ Never skip it. Minimal version: the four starter rows (instructions file, `now.m
 - The rows belong to the project. Add a row when a new kind of explanation turns up; remove one when its home is gone.
 - **At every wrap:** for each changed file, find the rows whose "check when" applies, and ask whether that home was updated or is still true. Judge from the trigger, not a strict glob match: indirect drift is the case path filters miss. Also check the map: a home that no longer exists, or a new doc that no row covers.
 - **Misses are reported, not blocking.** The user fixes the doc or says why it isn't needed. The reason goes in the PR body.
-- **At milestone close:** one pass over the whole map. Is each home still true? Are any docs dead? (`P-milestones`.)
+- **At milestone close:** one pass over the whole map. Is each home still true? Are any docs dead? Is a planned home that's still unwritten still wanted? (`P-milestones`.)
 - **No review dates.** They nag, and a file's last-changed date proves nothing.
 - **Writing for an agent reader:** plain Markdown with headings; one topic per file; link, don't copy; docs next to what they describe; one home per kind; write only what isn't obvious from the code or content; delete dead docs rather than keep them.
+- **Planned homes:** a row may name a home that isn't written yet. That's planned, not missing: the first explanation of that kind creates it. The milestone-close pass asks whether a home still unwritten is still wanted.
+
+### Suggested rows by shape
+`new-project` offers these on top of the four starter rows, picking the ones the interview answers point to. The user keeps, rewrites or drops each. Homes are defaults; use the project's own layout.
+
+| Shape | Kind | Home | Check when |
+|---|---|---|---|
+| Code | How the parts fit together | `docs/architecture.md` | A part is added or removed, or how parts talk to each other changes |
+| Code | How a module or feature works | A README in each module folder | That module's behavior changes |
+| Code | The public interface: commands, options, API, config keys | `docs/reference.md`, or generated from the code | The interface changes |
+| Code | What changed for users, by release | `CHANGELOG.md` | A user-visible change ships |
+| Non-code | Style and voice | `docs/style.md` | A tone, format or naming choice changes |
+| Non-code | Structure: what goes where | `docs/outline.md` | A section is added, moved or cut |
+| Non-code | Sources behind facts and quotes | `docs/sources.md` | A fact, figure or quote is added or changed |
+| Non-code | How it gets published | `docs/publishing.md` | The format, channel or access changes |
+| Data-heavy | The data model: entities and how they relate | `docs/data-model.md` | A table or entity is added, or a relationship changes |
+| Data-heavy | What each table and column means | Next to its definition (a schema or properties file) | A table or column is added or changed |
+| Data-heavy | Metric definitions, one place for each | `docs/metrics.md`, or the project's semantic layer | A metric is added or its logic changes |
+| Data-heavy | Where each source comes from: origin, refresh, known quirks | `docs/data-sources.md` | A source is added, or its feed or quirks change |
+
+Data-heavy is an add-on: a data project also gets the code or non-code rows that fit. Its rows start on day one, because describing tables and metrics later costs far more than describing them as they're made. A row's **Checked by** can name a project's own check (for example, one that fails when a column has no description); writing that check is project work.
 
 ```markdown
 - Writing an explanation → put it where the doc map ([`docs/doc-map.md`](docs/doc-map.md)) says; if no row fits, add one.

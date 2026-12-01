@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Set up a new project for working with an AI agent. Runs a short discovery interview (what the project is, the user's expertise, where wrong answers would hurt, who decides what, the load-bearing principle, which patterns to use), shows the files it will write, writes them from the plugin's templates, and ends with a short retrospective on the interview itself. Use when the user asks to set up, bootstrap or start a new project with this plugin, in an empty or nearly empty folder.
+description: Set up a new project for working with an AI agent. Runs a short discovery interview (what the project is, the user's expertise, where wrong answers would hurt, who decides what, the load-bearing principle, which docs it needs, which patterns to use), shows the files it will write, writes them from the plugin's templates, and ends with a short retrospective on the interview itself. Use when the user asks to set up, bootstrap or start a new project with this plugin, in an empty or nearly empty folder.
 ---
 
 # New project
@@ -10,8 +10,8 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 ## Before you start
 
 - **Check the folder.** If it already has `AGENTS.md`, a host instructions file (see each host adapter's "Instructions file name") or `.setup/`, stop: this skill is for new projects. Say what you found and that the plugin's later `retrofit` skill covers existing setups. A README, licence, `.gitignore` or an empty git repo is fine.
-- **Write nothing outside the project folder**, and nothing at all until the user approves the file list in step 9. Commit nothing except the one setup commit in Finish.
-- **Interview style:** one step at a time, short questions, a suggested answer where you can make one. "Skip" is always fine: a skipped answer drops its line from the files (template rule "no answer, no line"). Keep notes of the answers as you go; you'll need them for step 9 and the retrospective.
+- **Write nothing outside the project folder**, and nothing at all until the user approves the file list in step 10. Commit nothing except the one setup commit in Finish.
+- **Interview style:** one step at a time, short questions, a suggested answer where you can make one. "Skip" is always fine: a skipped answer drops its line from the files (template rule "no answer, no line"). Keep notes of the answers as you go; you'll need them for step 10 and the retrospective.
 
 ## The interview
 
@@ -23,7 +23,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
    → config `project.remote`: `local`, `private` or `public` (omit for "decide later"). The first `wrap` reads it: it offers to create a missing remote with that visibility, or stops after the commit for `local`.
 
 2. **Time pattern.** Steady (most days) or bursty (intense stretches, then weeks away)?
-   → bursty: `staleness.recap_after_days: 7`, and if a first milestone doc is written (step 9), note there that PRs stay small. Steady: keep the default.
+   → bursty: `staleness.recap_after_days: 7`, and if a first milestone doc is written (step 10), note there that PRs stay small. Steady: keep the default.
 
 3. **Expertise.** Where are you strong, and where are you new? (Tools, languages, the domain.)
    → `user_expert_areas`, `user_new_areas`.
@@ -31,7 +31,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 4. **Where wrong answers would hurt.** What mistakes in this project would be costly, embarrassing or hard to spot? (Wrong numbers, leaked data, broken builds for others, factual errors, legal wording…) Turn each into a checkable principle, one bullet each, and read them back.
    → `correctness_principles`. If one would need a repeatable audit, mention the optional `P-domain-audit` pattern as "available later".
    - **Privacy sub-step.** Run it when anything so far suggests confidential material: a client or employer context, other people's personal data, privileged or embargoed sources, credentials, unpublished business plans. Ask, one at a time: what counts as sensitive here? Where may it live (default: one gitignored folder, e.g. `private/`)? How is it marked where it's referenced? What must never leave it (commits, drafts, published output, feedback)? Then read back the rules.
-   → a correctness principle for it; a convention naming the folder and the marking; the folder's line for `.gitignore`. Also note it for step 8 (propose `private`).
+   → a correctness principle for it; a convention naming the folder and the marking; the folder's line for `.gitignore`. Also note it for step 9 (propose `private`).
 
 5. **Who is the authority on what.** What does the user decide (taste, priorities, domain rules they know)? What should the agent research and bring sources for?
    → `user_decides`, `agent_researches`.
@@ -39,19 +39,27 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 6. **The load-bearing principle.** "What's the one design rule that, if broken, makes this hard to change later?" If the user isn't sure, suggest two or three candidates from steps 1–4 (e.g. "content is data, not code"; "the core never knows about the UI") and let them pick or rewrite one. Ask what a change that breaks it would look like.
    → `load_bearing_principle`, `principle_symptom`. See [`P-principle`](../../catalog/patterns/P-principle.md).
 
-7. **Patterns.** Core patterns are always on (the `tier: core` files in `catalog/patterns/`). For each recommended pattern, read its "Signals to add it" and "When you don't need it" against the answers so far, and propose on or off with a one-line reason:
+7. **Doc map.** Ask: "What will someone (you later, a collaborator, or the agent) need explained, and where should it live?" Then:
+   1. Say that every project gets the four starter rows (instructions file, `now.md`, decision records, README) and that they're already in the map.
+   2. Work out the shape: code or non-code from step 1. Add **data-heavy** when the answers mention tables, datasets, metrics, dashboards or reports; if unclear, ask "Will it hold data that people query or report from?"
+   3. Suggest rows from [`P-docs`](../../catalog/patterns/P-docs.md) ("Suggested rows by shape") for that shape, plus data-heavy if it applies: the ones the answers so far point to, each with a one-line reason. Offer the rest of each shape's list in one line. Add any kind the user names that the list lacks. Homes follow any layout the user has described; otherwise use the defaults, and step 10's file list reads them back with the conventions.
+   4. Read the rows back. The user keeps, rewrites or drops each one; dropping all of them leaves the starter map. If a kept row overlaps a starter row (a reference doc and the README's "how to use it"), narrow one so each kind has one home. Homes that don't exist yet are planned: create no files for them.
+   5. Optional columns: if `project.team` isn't `solo`, offer **Owner**: a role ("maintainer", "whoever changes the model"), never a person's name. If the user has a command that checks a row, offer **Checked by**. A chosen column is added to the header and every row, starter rows included; a row with nothing for it gets `—`.
+   → `doc_map_rows`: one table row per kept suggestion.
+
+8. **Patterns.** Core patterns are always on (the `tier: core` files in `catalog/patterns/`). For each recommended pattern, read its "Signals to add it" and "When you don't need it" against the answers so far, and propose on or off with a one-line reason:
    - [`P-inbox`](../../catalog/patterns/P-inbox.md): on unless the user prefers an issue tracker.
    - [`P-milestones`](../../catalog/patterns/P-milestones.md) and [`P-ideas`](../../catalog/patterns/P-ideas.md): on when the work will run to more than a couple of PRs.
    - [`P-gates`](../../catalog/patterns/P-gates.md): code projects with a test, lint or build command. If on, ask for the commands → `gates`.
    - [`P-permissions`](../../catalog/patterns/P-permissions.md): when a host has a permission model. Its file comes from the host adapter in a later plugin version; record it now, write nothing for it, and say so.
    Name the optional patterns in one line as "available later" without generating anything. The user confirms the list → config `patterns` (every enabled ID, core included).
 
-8. **Feedback preference.** Explain in two sentences: the plugin keeps a local log of friction with its *process* (never the project), and can offer to send it upstream as a public issue, which the user previews every time. Then ask:
+9. **Feedback preference.** Explain in two sentences: the plugin keeps a local log of friction with its *process* (never the project), and can offer to send it upstream as a public issue, which the user previews every time. Then ask:
    - Is this an employer or confidential project? If yes, propose `private` (log stays local, nothing is ever sent).
    - Otherwise: offer to send when it's worth it (`threshold`, the default), ask at every wrap (`ask-every-wrap`), or never log at all (`never`).
    → `feedback.mode`.
 
-9. **Generate.**
+10. **Generate.**
    1. Ask for the first concrete step (→ `next_step`) and, if `P-milestones` is on, whether there's a first milestone in mind (→ `milestone_*`; skip the file if not).
    2. Work out `conventions`: for code, commit style (Conventional Commits unless the user has one), branch names (`<type>/m<N>-<slug>` if `P-milestones` is on, else `<type>/<slug>`), and anything the user said about layout; for non-code, file naming and where drafts live. Read them back in the file list.
    3. **Show the file list** before writing anything: each path, the template it comes from, one line on what's in it. Include:
@@ -59,7 +67,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
       - Each host's shim instructions file, from that host's adapter ("Instructions file name" in `hosts/<host>/notes.md`).
       - `{{paths.now}}` from [`templates/now.md`](../../catalog/templates/now.md).
       - `.setup/config.yml` from [`templates/config.yml`](../../catalog/templates/config.yml): the setup record (`plugin_version` from the plugin's manifest, `patterns`, `hosts`, `project`) plus only the keys whose values differ from the defaults.
-      - `{{paths.doc_map}}` from [`templates/doc-map.md`](../../catalog/templates/doc-map.md): the four starter rows.
+      - `{{paths.doc_map}}` from [`templates/doc-map.md`](../../catalog/templates/doc-map.md): the four starter rows plus the rows from step 7, with any optional column it added.
       - `{{paths.decisions}}README.md` from [`templates/decisions-README.md`](../../catalog/templates/decisions-README.md).
       - `{{paths.feedback}}` from [`templates/feedback.md`](../../catalog/templates/feedback.md), unless `feedback.mode` is `never`.
       - `.gitattributes` from [`templates/gitattributes`](../../catalog/templates/gitattributes), only if the project has none: it stores text files with LF line endings on every OS, so edits made on Windows don't rewrite whole files.
@@ -68,7 +76,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
       - If `P-milestones` or `P-ideas` is on and its folder would otherwise be empty: the folder with an empty `.gitkeep`, so `start` and `wrap` offer it as a triage home.
    4. On the user's yes, write the files. Then search every written file for `{{`: none may remain. Check `AGENTS.md` is under about 150 lines.
 
-10. **Retrospective.** Ask three short questions: which questions were unclear? What did you override from my suggestions? What was missing? Skip if `feedback.mode` is `never`. Append one entry per point to the feedback log, process only (no names, paths, code or project details):
+11. **Retrospective.** Ask three short questions: which questions were unclear? What did you override from my suggestions? What was missing? Skip if `feedback.mode` is `never`. Append one entry per point to the feedback log, process only (no names, paths, code or project details):
 
     ```markdown
     - YYYY-MM-DD · new-project.<step> · <plugin version> · <host> · friction|missing|unused|bug
@@ -77,7 +85,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
       Sent: no
     ```
 
-    `<step>` is the interview step number (1–10) the point is about, or `new-project` alone if it's about the whole interview. Nothing to log is fine.
+    `<step>` is the interview step number (1–11) the point is about, or `new-project` alone if it's about the whole interview. Nothing to log is fine.
 
 ## Finish
 
