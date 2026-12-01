@@ -195,7 +195,7 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-permissions` | Permission allowlist template | recommended | Leaves outward-facing commands *off* the list on purpose. |
 | `P-design-review` | EGM design stage | optional | Install EGM; use for features that need a spec. Not built; an idea: [`ideas/pattern-design-review.md`](ideas/pattern-design-review.md). |
 | `P-domain-audit` | Domain correctness audit skill | optional | E.g. a data-leakage check, sourced reference fixtures, a proofreading pass. The interview names it as available later. Not built; an idea: [`ideas/pattern-domain-audit.md`](ideas/pattern-domain-audit.md). |
-| `P-milestone-review` | Milestone-close review | optional | Stale-doc audit, instructions bloat check, unused-skill check, skill candidates. Not built; an idea: [`ideas/pattern-milestone-review.md`](ideas/pattern-milestone-review.md). |
+| `P-milestone-review` | Milestone-close review | optional | Instructions bloat check, unused-skill check, skill candidates. (The stale-doc pass belongs to `P-docs`, ADR 0022.) Not built; an idea: [`ideas/pattern-milestone-review.md`](ideas/pattern-milestone-review.md). |
 | `P-costs` | Cost tracking | optional | Track API and hosting spend. Not built; an idea: [`ideas/pattern-costs.md`](ideas/pattern-costs.md). |
 | `P-worktrees` | Parallel-session hygiene | optional | Clean up leftover worktrees from parallel sessions. Not built; an idea: [`ideas/pattern-worktrees.md`](ideas/pattern-worktrees.md). |
 
