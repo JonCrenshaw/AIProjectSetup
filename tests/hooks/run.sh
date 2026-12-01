@@ -109,6 +109,71 @@ new_repo setup; echo x > a.txt; commit_at $((now_s - day)) "feat: a"
 run session-end session-end-exit.json; run session-start session-start-startup.json
 check "round trip: end then start reports the missed wrap" eval 'ok && has "Possible missed wrap" && has "test-session-2.jsonl"'
 
+# --- PreCompact ---
+new_repo; run pre-compact pre-compact-manual.json
+check "precompact: quiet without .setup/" silent
+
+new_repo setup; printf 'hooks:\n  enabled: false\n' >> .setup/config.yml
+run pre-compact pre-compact-manual.json
+check "precompact: quiet with hooks.enabled false" silent
+
+new_repo setup; echo x > a.txt
+run pre-compact pre-compact-manual.json
+check "precompact: instructions and git snapshot" eval 'ok && has "instructions for this summary" && has "unfiled" &&
+  has "manual trigger" && has "Branch: main" && has "1 uncommitted file" && has "?? a.txt" && has "docs: now" &&
+  [ -z "$(git status --porcelain -- .setup)" ]' # writes nothing
+
+new_repo setup; i=0; while [ $i -lt 25 ]; do echo x > "f$i.txt"; i=$((i + 1)); done
+run pre-compact pre-compact-manual.json
+check "precompact: long status is cut at 20 lines" eval 'ok && has "25 uncommitted" && has "and 5 more" && [ ${#out} -lt 10000 ]'
+
+new_repo setup; printf 'paths:\n  now: notes/state.md\n' >> .setup/config.yml
+run pre-compact pre-compact-manual.json
+check "precompact: names paths.now from config" eval 'ok && has "notes/state.md and the active milestone"'
+
+# --- SessionStart compact (reload) ---
+new_repo; run session-compact session-start-compact.json
+check "reload: quiet without .setup/" silent
+
+new_repo setup; printf 'hooks:\n  enabled: false\n' >> .setup/config.yml
+run session-compact session-start-compact.json
+check "reload: quiet with hooks.enabled false" silent
+
+new_repo setup; mkdir -p docs/milestones
+echo "# M1 old" > docs/milestones/m1-old.md; echo "# M2 current" > docs/milestones/m2-cur.md
+printf '# Now\nNext step: XYZZY\n**Milestone:** M2 ([doc](milestones/m2-cur.md#goal)). M1 done ([doc](milestones/m1-old.md)). See [plan](plan.md), [web](https://e.invalid/x.md).\n' > docs/now.md
+run session-compact session-start-compact.json
+check "reload: prints now.md and the first linked milestone doc" eval 'ok && has "Next step: XYZZY" &&
+  has "===== docs/milestones/m2-cur.md (active milestone)" && has "# M2 current" && hasnt "# M1 old"'
+
+new_repo setup; printf '# Now\nNext step: XYZZY\nSee [plan](plan.md).\n' > docs/now.md
+run session-compact session-start-compact.json
+check "reload: no milestone link → now.md only" eval 'ok && has "XYZZY" && hasnt "active milestone"'
+
+new_repo setup; mkdir -p docs/milestones && echo "# Not here" > docs/milestones/x.md
+printf '# Now\n[x](x.md) [y](milestones/missing.md)\n' > docs/now.md; echo "# Wrong dir" > docs/x.md
+run session-compact session-start-compact.json
+check "reload: ignores links outside paths.milestones and missing files" eval 'ok && hasnt "active milestone"'
+
+new_repo setup; mkdir -p state/ms && echo "# MS custom" > state/ms/m9.md
+printf '# State\n[m9](ms/m9.md)\n' > state/now.md
+printf 'paths:\n  now: state/now.md\n  milestones: state/ms/\n' >> .setup/config.yml
+run session-compact session-start-compact.json
+check "reload: reads paths.now and paths.milestones from config" eval 'ok && has "===== state/now.md" && has "# MS custom"'
+
+new_repo setup; mkdir -p docs/milestones; { echo "# M2"; i=0; while [ $i -lt 300 ]; do echo "- log line $i of the milestone"; i=$((i + 1)); done; echo "LAST-MS-LINE"; } > docs/milestones/m2.md
+printf '# Now\n[m2](milestones/m2.md)\nNext step: XYZZY\n' > docs/now.md
+run session-compact session-start-compact.json
+check "reload: big milestone doc is cut at a line, under 10k, with a pointer" eval 'ok && has "XYZZY" && has "# M2" &&
+  hasnt "LAST-MS-LINE" && has "read the rest of docs/milestones/m2.md" && [ ${#out} -lt 10000 ]'
+
+new_repo setup; { echo "# Now"; i=0; while [ $i -lt 400 ]; do echo "- state line $i of now"; i=$((i + 1)); done; } > docs/now.md
+run session-compact session-start-compact.json
+check "reload: big now.md alone stays under 10k" eval 'ok && has "state line 0 " && has "read the rest of docs/now.md" && [ ${#out} -lt 10000 ]'
+
+new_repo setup; rm docs/now.md; run session-compact session-start-compact.json
+check "reload: no now.md → quiet" silent
+
 # Timing: SessionEnd has a ~1.5 s budget.
 new_repo setup; t0=$(date +%s)
 run session-end session-end-exit.json; t1=$(date +%s)
