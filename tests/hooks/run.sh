@@ -174,6 +174,97 @@ check "reload: big now.md alone stays under 10k" eval 'ok && has "state line 0 "
 new_repo setup; rm docs/now.md; run session-compact session-start-compact.json
 check "reload: no now.md → quiet" silent
 
+# --- PreToolUse merge guard ---
+# A stub gh on PATH: prints $GH_OUT and exits $GH_EXIT, logging its arguments to $work/gh.log.
+mkdir -p "$work/bin"
+printf '#!/bin/sh\necho "$*" >> "%s/gh.log"\n[ -n "$GH_OUT" ] && echo "$GH_OUT"\nexit "${GH_EXIT:-0}"\n' "$work" > "$work/bin/gh"
+chmod +x "$work/bin/gh"
+guard() { # command (shell text) → $out, $code; the input JSON is built like Claude Code's
+  c=$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g' | awk 'NR > 1 { printf "\\n" } { printf "%s", $0 }')
+  printf '{"session_id":"s","cwd":"%s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s","description":"d"}}\n' "$dir" "$c" > "$work/in.json"
+  rm -f "$work/gh.log"
+  out=$(GH_OUT="${GH_OUT-}" GH_EXIT="${GH_EXIT-}" PATH="$work/bin:$PATH" CLAUDE_PROJECT_DIR="$dir" ${AIPS_SH:-sh} "$hooks/merge-guard.sh" < "$work/in.json" 2>&1); code=$?
+  unset GH_OUT GH_EXIT # sh keeps assignments made before a function call
+}
+blocked() { [ "$code" -eq 2 ] && has "merge guard" && has "wrap"; }
+feature() { # [touch]: on branch feat/x with one commit; "touch" also commits a now.md change
+  git checkout -q -b feat/x; echo x > a.txt; [ "$1" = touch ] && echo "Next: y" >> docs/now.md
+  commit_at "$now_s" "feat: x"
+}
+gh_log() { cat "$work/gh.log" 2>/dev/null; }
+
+new_repo; feature; guard "gh pr merge --squash"
+check "guard: quiet without .setup/" silent
+
+new_repo setup; printf 'hooks:\n  enabled: false\n' >> .setup/config.yml; feature; guard "gh pr merge"
+check "guard: off with hooks.enabled false" silent
+
+new_repo setup; printf 'wrap:\n  merge: false\n' >> .setup/config.yml; feature; guard "gh pr merge"
+check "guard: off with wrap.merge false" silent
+
+new_repo setup; feature; guard "gh pr merge --squash --delete-branch"
+check "guard: blocks with now.md untouched on the branch" eval 'blocked && has "docs/now.md has no committed change on .feat/x. since it left .main."'
+
+new_repo setup; feature touch; guard "gh pr merge --squash --delete-branch"
+check "guard: allows with now.md updated on the branch" silent
+
+new_repo setup; feature; echo "Next: y" >> docs/now.md; guard "gh pr merge"
+check "guard: blocks when the now.md change is not committed" blocked
+
+new_repo setup; feature; guard "git push -u origin feat/x && gh pr merge --squash"
+check "guard: blocks a chained merge" blocked
+
+new_repo setup; feature; guard "git status
+gh pr merge"
+check "guard: blocks a merge on a second line" blocked
+
+new_repo setup; feature; guard "GH_PROMPT_DISABLED=1 /usr/bin/gh pr merge 2>&1 | tail -3"
+check "guard: blocks with an env prefix, a path and a pipe" blocked
+
+new_repo setup; feature; bad=
+for c in "gh pr view 5" "echo \"gh pr merge\"" "git commit -m 'run gh pr merge later'" "gh pr mergeable" \
+         "ghx pr merge" "git merge main" "gh pr create --title \"x; gh pr merge\"" "grep -n merge README.md"; do
+  guard "$c"; silent || bad="$bad [$c → $code]"
+done
+out=$bad code=0
+check "guard: ignores look-alike commands" eval '[ -z "$bad" ]'
+
+new_repo setup; feature; guard "git add \"f\" && gh pr merge -t \"a b\""
+check "guard: text between two quoted strings is not taken as quoted" blocked
+
+new_repo setup; feature; guard "git commit -m 'a; b' && gh pr merge --squash"
+check "guard: blocks a merge after a single-quoted message" blocked
+
+new_repo setup; guard "gh pr merge"
+check "guard: blocks on the base branch itself" eval 'blocked && has "not a feature branch"'
+
+new_repo setup; feature touch; GH_OUT="feat/x main" guard "gh pr merge 7 --squash"
+check "guard: PR number for this branch → looks it up and allows" eval 'silent && gh_log | grep -q "^pr view 7 --json headRefName,baseRefName"'
+
+new_repo setup; feature touch; GH_OUT="feat/other main" guard "gh pr merge 7"
+check "guard: PR number for another branch → blocks" eval 'blocked && has "is for branch .feat/other." && has "merge it yourself"'
+
+new_repo setup; feature touch; GH_EXIT=1 guard "gh pr merge 7"
+check "guard: PR lookup fails → blocks" eval 'blocked && has "could not look up PR .7."'
+
+new_repo setup; feature touch; guard "gh pr merge -t \"Big title here\" --body=x -s"
+check "guard: flag values are not taken as the PR" eval 'silent && [ -z "$(gh_log)" ]'
+
+new_repo setup; feature touch; GH_OUT="feat/x main" guard "gh pr merge feat/x -R o/r"
+check "guard: --repo is passed to the lookup" eval 'silent && gh_log | grep -q "pr view feat/x --repo o/r"'
+
+new_repo setup; git branch -q -m main master; feature
+GH_OUT="feat/x master" guard "gh pr merge 3"
+check "guard: base branch from the PR (master)" eval 'blocked && has "since it left .master."'
+
+new_repo setup; mkdir -p notes && git mv docs/now.md notes/state.md && commit_at $((now_s - day)) "docs: move"
+printf 'paths:\n  now: notes/state.md\n' >> .setup/config.yml; git add -A && commit_at $((now_s - day)) "chore: cfg"
+feature touch; guard "gh pr merge"
+check "guard: reads paths.now from config" eval 'blocked && has "notes/state.md has no committed change"'
+
+new_repo setup; git rm -q docs/now.md && commit_at $((now_s - day)) "chore: no now"; feature; guard "gh pr merge"
+check "guard: no now.md → allows" silent
+
 # Timing: SessionEnd has a ~1.5 s budget.
 new_repo setup; t0=$(date +%s)
 run session-end session-end-exit.json; t1=$(date +%s)

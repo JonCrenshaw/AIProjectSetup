@@ -15,7 +15,7 @@ How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). 
 | Post-compaction event | `SessionStart` with `compact` matcher (`PostCompact` can't add context) → `session-compact.sh` prints `now.md` and the active milestone doc: the first link in `now.md` that resolves to a file in `paths.milestones`. Output over 10,000 characters becomes a file plus a ~2 KB preview, so the script stops at 9,000 characters with a pointer to the rest. | M3 PR 4 |
 | Context usage visible | Status line reads `context_window.used_percentage`. Plugins can't ship a status line: it's a template written into the project. | M3 |
 | Transcript access | `~/.claude/projects/<project>/<session-id>.jsonl`; kept `cleanupPeriodDays` (default 30). | M3 (recovery) |
-| Pre-command guard | `PreToolUse` hook on the shell tool; inspects `tool_input.command`, blocks with exit 2. Used for the merge guard. | M3 |
+| Pre-command guard | `PreToolUse` hook on the shell tool: `merge-guard.sh`, `matcher: "Bash"` plus `if: "Bash(gh pr merge *)"` on the handler (best-effort, so the script re-checks the command); git runs in the input's `cwd`; blocks with exit 2. | M3 PR 5 |
 | Permission model | `.claude/settings.json` allowlists, written as templates (plugins can't ship settings). Push, merge and issue creation stay off the list. | M3 |
 | Persistent memory | Auto memory exists. Project facts and decisions belong in project docs, which every tool and collaborator can read; memory is for per-user preferences. | Note only |
 
