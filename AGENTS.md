@@ -12,6 +12,8 @@ Working agreements for AI agent sessions on this repository. Read this at the st
 - **Load-bearing principle:** *the process lives in the plugin; project facts live in the project.* Skills stay generic and read project-specific details from the project's own files. If a change would bake one project's specifics into a shared skill, it's wrong.
 - **Second principle:** *skills are tool-neutral; tool specifics live in `hosts/<tool>/`.* Nothing in `skills/` or `catalog/` names a specific tool's tools. Refer to the capabilities in [`hosts/CONTRACT.md`](hosts/CONTRACT.md).
 
+**Process decisions scale to the plugin.** This repo runs the process it ships. When we decide how this project should work (a step, a home for something, a check), also put that change into the pattern, skill or template that ships it (with an ADR if it changes user projects), not only into this repo's docs. A rule that fits only this repo needs its reason written down.
+
 **Who is the authority on what.** The maintainer decides what goes into the catalog and approves every change. The agent researches current practices, drafts, and flags trade-offs, and must say how sure it is about tool behavior (check docs; don't state it from memory).
 
 ---
@@ -45,7 +47,7 @@ Commits, PRs and merges happen only as part of a wrap.
 
 ## Conventions
 
-- **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`…). Branches: `<type>/m<N>-<slug>`.
+- **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`…). Branches: `<type>/m<N>-<slug>` (N may be a point milestone like `3.5`, inserted without renumbering later ones).
 - **ADRs** are numbered and append-only: supersede, never rewrite. Format in [`docs/decisions/README.md`](docs/decisions/README.md). Needs an ADR: a new pattern tier change, a new host, a new hook, a packaging or distribution change, anything that changes behavior in existing user projects.
 - **Patterns** have stable IDs (`P-…`). Every pattern gets a guide page in `docs/patterns/`.
 - **Don't add** a doc, skill or hook until the need has come up twice.

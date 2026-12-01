@@ -21,13 +21,20 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
 
 ## Implementation
 - One file per milestone: `<paths.milestones>m<N>-<slug>.md`.
+- Later milestones that have no doc yet live as rows in the project's plan or roadmap: goal, rough contents, and any committed items and design questions assigned to them. Committed work always sits in exactly one milestone (`P-ideas` has the three states).
+- **Planning review, before writing the doc.** Read the whole remaining roadmap and the ideas folder, then decide with the user:
+  - **This milestone's row:** is each committed item and design question still wanted here?
+  - **Later rows:** does anything belong in this milestone now, or need to come first? Has what the last milestone taught made a later row wrong, mis-ordered or redundant? Fix those rows now.
+  - **Nothing orphaned:** every committed item is in exactly one milestone, and every design question sits with the work it blocks.
+  - **Ideas:** commit each one to a milestone, keep it, or drop it.
+  Record the outcome in the doc's first log line ("doc written. Planning review: …"), so a reader can see what was considered.
 - PRs are sized to finish, wrap included, in one session. A bursty time pattern means smaller PRs.
 - The doc changes as the milestone runs: the log records what happened, and scope changes are noted there with the reason.
 - Template: [`templates/milestone.md`](../templates/milestone.md).
 
 ```markdown
 ## Milestones
-Each milestone has a doc in `docs/milestones/`, written before the code. `now.md` links the active one. Size each PR to finish in one session.
+Each milestone has a doc in `docs/milestones/`, written before the code, after a review of the remaining roadmap and the ideas folder, if any (still wanted? pull forward? later rows still right? nothing orphaned?). Later milestones are rows in the plan until their doc is written. `now.md` links the active one. Size each PR to finish in one session.
 ```
 
 ## With host capabilities

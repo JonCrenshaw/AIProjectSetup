@@ -2,7 +2,7 @@
 id: P-ideas
 title: Ideas parking lot
 tier: recommended
-summary: One committed file per idea that isn't scheduled yet, pruned when a milestone closes.
+summary: One committed file per idea not yet committed to, reviewed whenever a milestone is planned and pruned when one closes.
 skills: []
 capabilities: []
 requires: []
@@ -11,23 +11,35 @@ guide: docs/patterns/P-ideas.md
 ---
 
 ## What
-Ideas worth keeping but not scheduled go in `paths.ideas` (default `docs/ideas/`), one short file each: the idea, why it might matter, and what would make it worth doing. They're reviewed when a milestone closes: promote into the next milestone, keep, or delete.
+An idea is something worth keeping that the project hasn't committed to doing. Each one goes in `paths.ideas` (default `docs/ideas/`), one short file each: the idea, why it might matter, and what would make it worth doing.
+
+Every item of future work is in exactly one of three states, each with one home:
+
+| State | Home |
+|---|---|
+| **Idea**: not committed | a file in the ideas folder |
+| **Committed**: decided, to be done | a milestone: the active milestone doc if it's for now, else its row in the project's plan or roadmap (`P-milestones`) |
+| **Open design question** | with the work it blocks: that milestone's doc or plan row |
+
+There is no "committed but unscheduled" bucket. If you can't name a milestone for it, it's still an idea. A design question with no work attached is an idea too.
 
 ## Why
-Good ideas that come up mid-task derail the session if acted on and get lost if not. The inbox is for triage within days; ideas need a longer-lived, committed home. One file per idea keeps each one linkable from a milestone doc or ADR and makes deleting one a clean change.
+Good ideas that come up mid-task derail the session if acted on and get lost if not. The inbox is for triage within days; ideas need a longer-lived, committed home. One file per idea keeps each one linkable from a milestone doc or ADR and makes deleting one a clean change. Keeping committed work out of the ideas folder means the folder answers one question: "what haven't we decided yet?"
 
 ## When you don't need it
 Projects with an issue tracker the team already uses for this, or projects with few enough ideas that the inbox and `now.md` cover them.
 
 ## Implementation
 - One file per idea: `<paths.ideas><slug>.md`. A few lines is enough.
-- From the inbox: an item that survives triage but isn't for now becomes an idea file.
-- Prune at milestone close (or, without milestones, whenever `now.md`'s next step changes direction). An idea untouched over several milestones is a candidate for deletion.
+- From the inbox: an item that survives triage but isn't committed becomes an idea file. One that is committed goes to its milestone instead.
+- **Committing to an idea** moves it to a milestone: add it to that milestone's doc or plan row and delete the idea file.
+- Reviewed at milestone planning, with the rest of the plan (`P-milestones`): for each idea, commit it to this or a later milestone, keep it, or drop it.
+- Pruned at milestone close (or, without milestones, whenever `now.md`'s next step changes direction). An idea untouched over several milestones is a candidate for deletion.
 - Template: [`templates/idea.md`](../templates/idea.md).
 
 ```markdown
 ## Ideas
-Unscheduled ideas go in `docs/ideas/`, one file each. Don't act on them mid-task; review them when a milestone closes.
+Ideas not yet committed to go in `docs/ideas/`, one file each. Committed work goes in a milestone, never here. Don't act on ideas mid-task; review them when a milestone is planned, and prune them when one closes.
 ```
 
 ## With host capabilities
@@ -35,5 +47,5 @@ None needed.
 
 ## Signals to add it
 - The inbox keeps holding the same "someday" items across sessions.
-- The user says "we should do X eventually".
-- Usually enabled with `P-milestones`, since milestone close is when ideas get reviewed.
+- The user says "we could do X someday".
+- Usually enabled with `P-milestones`, since ideas are reviewed at milestone planning and pruned at close.
