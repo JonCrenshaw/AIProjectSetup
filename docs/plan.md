@@ -193,11 +193,13 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-ideas` | Ideas parking lot | recommended | One file per idea not yet committed to; committed work goes in a milestone. Reviewed at milestone planning, pruned at close. |
 | `P-gates` | Local gates mirrored in CI | recommended | Code projects. |
 | `P-permissions` | Permission allowlist template | recommended | Leaves outward-facing commands *off* the list on purpose. |
-| `P-design-review` | EGM design stage | optional | Install EGM; use for features that need a spec. |
-| `P-domain-audit` | Domain correctness audit skill | optional | E.g. a data-leakage check, sourced reference fixtures, a proofreading pass. The interview drafts it. |
-| `P-milestone-review` | Milestone-close review | optional | Stale-doc audit, instructions bloat check, unused-skill check, skill candidates. |
-| `P-costs` | Cost tracking | optional | Track API and hosting spend. |
-| `P-worktrees` | Parallel-session hygiene | optional | Clean up leftover worktrees from parallel sessions. |
+| `P-design-review` | EGM design stage | optional | Install EGM; use for features that need a spec. Not built; an idea: [`ideas/pattern-design-review.md`](ideas/pattern-design-review.md). |
+| `P-domain-audit` | Domain correctness audit skill | optional | E.g. a data-leakage check, sourced reference fixtures, a proofreading pass. The interview names it as available later. Not built; an idea: [`ideas/pattern-domain-audit.md`](ideas/pattern-domain-audit.md). |
+| `P-milestone-review` | Milestone-close review | optional | Stale-doc audit, instructions bloat check, unused-skill check, skill candidates. Not built; an idea: [`ideas/pattern-milestone-review.md`](ideas/pattern-milestone-review.md). |
+| `P-costs` | Cost tracking | optional | Track API and hosting spend. Not built; an idea: [`ideas/pattern-costs.md`](ideas/pattern-costs.md). |
+| `P-worktrees` | Parallel-session hygiene | optional | Clean up leftover worktrees from parallel sessions. Not built; an idea: [`ideas/pattern-worktrees.md`](ideas/pattern-worktrees.md). |
+
+The optional patterns keep their IDs (the interview names them as "available later"), but building each one is an idea until a milestone takes it on (M3.5 planning review, ADR 0021).
 
 ---
 
@@ -221,7 +223,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 1. **Basics:** what the project is, whether it's code or not, solo or shared, which AI tool(s). For public-facing work: end format, channels and access (deferring is fine; open options are recorded). Where the repository lives (local, private or public remote), which the first wrap uses to offer creating the remote.
 2. **Time pattern:** steady or bursty. Bursty turns on staleness recaps and smaller milestone sizing.
 3. **The user's expertise:** where they're strong, where they're new. This decides where Claude explains as it goes and where it can be brief.
-4. **Where wrong answers would hurt:** drafts `P-domain-audit` and the correctness principles. If the answers suggest confidential material, a privacy sub-step sets where it lives, how it's marked and what must never leave it.
+4. **Where wrong answers would hurt:** drafts the correctness principles and names `P-domain-audit` as available later. If the answers suggest confidential material, a privacy sub-step sets where it lives, how it's marked and what must never leave it.
 5. **Who is the authority on what:** drafts `P-authority`.
 6. **The load-bearing principle:** "What's the one design rule that, if broken, makes this hard to change later?" Claude suggests candidates if the user isn't sure.
 7. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
@@ -348,7 +350,7 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 
 ## 12. Relationship to EGM
 
-- **Recommended** for the design stage (`P-design-review`). The interview offers to install it for code projects with significant features.
+- **Recommended** for the design stage (`P-design-review`). Once that pattern is built ([`ideas/pattern-design-review.md`](ideas/pattern-design-review.md)), the interview offers to install it for code projects with significant features.
 - Our `adr` and milestone docs **link to** EGM design docs (`docs/designs/`) instead of duplicating them.
 - We adopt EGM's core idea, **fresh-context review**, in our own places: the wrap consistency pass and ADR review.
 - No forking or vendoring. If EGM changes, `refresh-practices` picks it up.
@@ -374,10 +376,10 @@ Sized so each PR can be finished in one session.
 | **M1** | Core skills + Claude manifest | Catalog format, core patterns written, skills `start` / `checkpoint` / `wrap` / `adr` / `lesson`, Claude plugin manifest. | Installs locally; works end-to-end on a throwaway project. |
 | **M2** | Setup interview | `new-project`, templates, `.setup/config.yml`, retrospective capture. | A fresh project generated from the interview, with feedback captured. |
 | **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. Paused after PR 5 for M3.5; resumes with PR 6. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
-| **M3.5** | Documentation standard | Taken up before M3 finishes because it's load-bearing (maintainer, 2026-12-01): documentation as a first-class concern, planned from the start and written so an agent can read it, in this repo and in generated projects. One named home per kind of explanation (how a feature works, why a flow is the way it is) so the wrap's consistency pass checks it against every change. At least one `new-project` interview question about which explanations matter and where they live. For data projects: data models, a semantic layer from day one, and documentation for every table and column. Design questions: one interview question or a pattern (one per project kind?); what this repo's own docs need to change. Named M3.5 so M4–M7 keep their numbers (ADRs refer to them). | Planned in its own milestone doc first; any fundamental problem found is fixed or scheduled before M3 resumes. |
+| **M3.5** | Documentation standard | Taken up before M3 finishes because it's load-bearing (maintainer, 2026-12-01). Documentation is planned from the start, thorough, easy for an agent to read, and checked for staleness, in every project kind (code and non-code) and in this repo. Each project keeps a doc map (kind of explanation → home → when to check it): a new core pattern `P-docs`, filled by a `new-project` question that suggests rows by project shape (data-heavy: data models, a semantic layer from the start, every table and column described), and checked by the wrap's consistency pass. `project.kind` doesn't change. Named M3.5 so M4–M7 keep their numbers (ADRs refer to them). Doc: [`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md). | A generated code and non-code project each have a doc map; a wrap catches a change that skips a mapped home; this repo follows its own map. Any fundamental problem found is fixed or scheduled before M3 resumes. |
 | **M4** | Feedback loop | `send-feedback`, issue form, thresholds/snooze, maintainer `triage-feedback`. | One real feedback issue sent and triaged into a PR. |
-| **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages. | A newcomer can install and set up a project using only the guide. |
-| **M6** | Refresh + retrofit | `refresh-practices` + scheduled routine; `retrofit`; run retrofit on earlier projects built without the plugin. | First refresh PR merged; at least one existing project upgraded. |
+| **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages. Pages follow the M3.5 documentation standard. | A newcomer can install and set up a project using only the guide. |
+| **M6** | Refresh + retrofit | `refresh-practices` + scheduled routine; `retrofit` (including proposing doc homes and a doc map, M3.5); run retrofit on earlier projects built without the plugin. | First refresh PR merged; at least one existing project upgraded. |
 | **M7** | Second host | Codex adapter: fill in the contract, root manifest, install docs. | Core loop works in Codex. |
 
 **Real-world test:** use the plugin on the next new project as soon as M3 lands, and treat that as the first feedback round.
@@ -399,7 +401,7 @@ Sized so each PR can be finished in one session.
 - Who maintains the Agent Plugins spec; what OpenAI's portable format requires (M7).
 - Design of the ~60% context nudge (M3).
 - ~~**When ideas get considered.**~~ → reviewed at every milestone planning, with the whole remaining roadmap, and pruned at close: [ADR 0021](decisions/0021-three-states-for-future-work.md), in `P-milestones` and `P-ideas`. The rest (easier intake, flagging, a planning skill) is parked in [`ideas/idea-intake-and-flagging.md`](ideas/idea-intake-and-flagging.md).
-- ~~**A documentation standard from the interview.**~~ → committed as milestone **M3.5** (§14 table), with the maintainer's broader scope (documentation as a first-class concern, data projects).
+- ~~**A documentation standard from the interview.**~~ → committed as milestone **M3.5** (§14 table): a doc map in every project kind; data projects are an example of project-specific rows ([`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md)).
 
 Nothing is parked here any more (ADR 0021): ideas not yet committed to go in [`ideas/`](ideas/), and committed work and its design questions go in a milestone row or doc.
 

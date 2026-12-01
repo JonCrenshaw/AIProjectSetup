@@ -29,7 +29,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
    → `user_expert_areas`, `user_new_areas`.
 
 4. **Where wrong answers would hurt.** What mistakes in this project would be costly, embarrassing or hard to spot? (Wrong numbers, leaked data, broken builds for others, factual errors, legal wording…) Turn each into a checkable principle, one bullet each, and read them back.
-   → `correctness_principles`. If one would need a repeatable audit, mention the optional `P-domain-audit` pattern as "add later".
+   → `correctness_principles`. If one would need a repeatable audit, mention the optional `P-domain-audit` pattern as "available later".
    - **Privacy sub-step.** Run it when anything so far suggests confidential material: a client or employer context, other people's personal data, privileged or embargoed sources, credentials, unpublished business plans. Ask, one at a time: what counts as sensitive here? Where may it live (default: one gitignored folder, e.g. `private/`)? How is it marked where it's referenced? What must never leave it (commits, drafts, published output, feedback)? Then read back the rules.
    → a correctness principle for it; a convention naming the folder and the marking; the folder's line for `.gitignore`. Also note it for step 8 (propose `private`).
 
