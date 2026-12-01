@@ -1,6 +1,6 @@
 # M3: Claude hooks
 
-*Status: in progress (PR 4 done; PR 5 next) · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
+*Status: in progress (PR 5 done; PR 6 next) · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
 
 ## Goal
 
@@ -50,7 +50,7 @@ Answered 2026-11-30 in [`verification/m3-hooks.md`](../verification/m3-hooks.md)
 
 - **Hooks only remind, check or record** (plan §8). None sends anything outward, and none touches anything outside the project and `.setup/` (AGENTS.md).
 - **Quiet when not set up.** No `.setup/` or `now.md` → the hook prints nothing and exits 0. A plugin hook must never get in the way of a project that doesn't use the plugin.
-- **Fast and small.** `SessionEnd` has ~1.5 s and can't block; the merge guard runs on every shell command, so it decides "not a merge" before doing any git work. Scripts stay short enough to read in one sitting.
+- **Fast and small.** `SessionEnd` has ~1.5 s and can't block; the merge guard starts only for `gh pr merge` (the handler's `if` filter), but that filter is best-effort, so the script still decides "not a merge" before doing any git work. Scripts stay short enough to read in one sitting.
 - **Paths from config.** Hooks read `paths.now`, `paths.milestones` and `wrap.merge` from `.setup/config.yml` with the same defaults as the skills (`catalog/config.md`). Absent config uses the defaults.
 - **Tool-neutral fallback stays.** The `start` skill keeps its git-based missed-wrap check; the breadcrumb and recovery reader make it better on Claude but aren't required.
 - **New `.setup/` files** (breadcrumb, nudge state) are per-user and per-machine: they live in `.setup/local/`, gitignored as a whole (ADR 0020).
@@ -64,3 +64,4 @@ Answered 2026-11-30 in [`verification/m3-hooks.md`](../verification/m3-hooks.md)
 - 2026-11-30: PR 2: open questions answered from the docs; ADR 0020 (POSIX sh runtime, maintainer's choice; `.setup/local/`; `hooks.enabled`). Left to test: path quoting (PR 3), large reload (PR 4), chained-command matching (PR 5).
 - 2026-11-30: PR 3: `SessionStart` status and `SessionEnd` breadcrumb, `lib.sh`, `tests/hooks/run.sh` (16 cases; Git Bash, dash, WSL Ubuntu). Missed wrap = breadcrumb newer than `now.md`'s last commit with uncommitted files or later commits, and `now.md` unchanged since. This repo now has `.setup/config.yml` with the tests as its gate. Path quoting tested. Seen live in the desktop app (Claude Code 2.1.330): the status block reaches the context once `aips@aips` is enabled for the folder (an untracked `.claude/settings.local.json`; registering the marketplace alone loads nothing). `/clear` in that session wrote the breadcrumb (valid JSON, Windows transcript path escaped); its `reason` came through as `other`, not `clear`.
 - 2026-11-30: PR 4: `PreCompact` summary instructions and git snapshot (`pre-compact.sh`), `SessionStart` `compact` reload of `now.md` and the active milestone doc (`session-compact.sh`; first link in `now.md` into `paths.milestones`). Live `/compact` in the desktop app: both hooks fired, but a 12.5 KB reload arrived only as a ~2 KB preview (the rest saved to a file), so the reload now stops at 9,000 characters with a pointer to the rest; a second live `/compact` confirmed the reload arrives inline in full and the next step is stated without being told. Tests now 30 cases (Git Bash, dash, WSL Ubuntu).
+- 2026-12-01: PR 5: `PreToolUse` merge guard (`merge-guard.sh`; `matcher: "Bash"`, `if: "Bash(gh pr merge *)"` on the handler). Blocks with exit 2 when `paths.now` has no committed change between the branch's merge base with the base branch and `HEAD`; also blocks on the base branch itself, and when a named PR is for another branch or `gh pr view` fails. Base: the named PR's base, else `origin/HEAD`, else `main` or `master`. Respects `wrap.merge: false` and `hooks.enabled: false`. The script checks the command itself too, since the `if` filter is best-effort: quoted text doesn't count, chains and newlines are split, env prefixes and paths to `gh` are allowed; known gap: a merge inside `"$(…)"`. Git runs in the input's `cwd` (worktrees). 51 hook tests (Git Bash, dash, WSL Ubuntu). Commands used beyond ADR 0020's list: `tr` and `awk` (POSIX; `lib.sh` already used `cat` and `rm`). Not yet seen live (needs a new session for the hook to load): left for PR 9.
