@@ -190,7 +190,7 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-feedback` | Process feedback capture | core | §10. Opt-out at setup. |
 | `P-inbox` | Scratch notes inbox | recommended | `notes.txt`; add by saying "note: …"; triaged at start, cleared at wrap. |
 | `P-milestones` | Milestone planning docs | recommended | Doc before code. PRs sized to finish in one session. |
-| `P-ideas` | Ideas parking lot | recommended | One file per idea; pruned at milestone close. |
+| `P-ideas` | Ideas parking lot | recommended | One file per idea not yet committed to; committed work goes in a milestone. Reviewed at milestone planning, pruned at close. |
 | `P-gates` | Local gates mirrored in CI | recommended | Code projects. |
 | `P-permissions` | Permission allowlist template | recommended | Leaves outward-facing commands *off* the list on purpose. |
 | `P-design-review` | EGM design stage | optional | Install EGM; use for features that need a spec. |
@@ -239,7 +239,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 3. Is it about one part of the code? → code comment, that folder's README, or a rule scoped to those files
 4. Is it a repeated multi-step instruction? → skill candidate (noted in `now.md`)
 5. Is it a rule for the whole project? → instructions file (rare)
-6. Otherwise → drop it, or park it in the inbox to triage at milestone close
+6. Otherwise → drop it, or park it in the inbox (triaged at start and wrap) or as an idea file
 
 ---
 
@@ -373,7 +373,8 @@ Sized so each PR can be finished in one session.
 | **M0** | Bootstrap | git init, GitHub repo, this repo's own lean `CLAUDE.md` / `now.md`, ADRs 0001–0015 (§2 decisions plus the plugin-root decision from verification), folder layout. Verify the open technical questions (§15) with the docs before building on them. | Repo pushed; verification notes recorded. |
 | **M1** | Core skills + Claude manifest | Catalog format, core patterns written, skills `start` / `checkpoint` / `wrap` / `adr` / `lesson`, Claude plugin manifest. | Installs locally; works end-to-end on a throwaway project. |
 | **M2** | Setup interview | `new-project`, templates, `.setup/config.yml`, retrospective capture. | A fresh project generated from the interview, with feedback captured. |
-| **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
+| **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. Paused after PR 5 for M3.5; resumes with PR 6. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
+| **M3.5** | Documentation standard | Taken up before M3 finishes because it's load-bearing (maintainer, 2026-12-01): documentation as a first-class concern, planned from the start and written so an agent can read it, in this repo and in generated projects. One named home per kind of explanation (how a feature works, why a flow is the way it is) so the wrap's consistency pass checks it against every change. At least one `new-project` interview question about which explanations matter and where they live. For data projects: data models, a semantic layer from day one, and documentation for every table and column. Design questions: one interview question or a pattern (one per project kind?); what this repo's own docs need to change. Named M3.5 so M4–M7 keep their numbers (ADRs refer to them). | Planned in its own milestone doc first; any fundamental problem found is fixed or scheduled before M3 resumes. |
 | **M4** | Feedback loop | `send-feedback`, issue form, thresholds/snooze, maintainer `triage-feedback`. | One real feedback issue sent and triaged into a PR. |
 | **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages. | A newcomer can install and set up a project using only the guide. |
 | **M6** | Refresh + retrofit | `refresh-practices` + scheduled routine; `retrofit`; run retrofit on earlier projects built without the plugin. | First refresh PR merged; at least one existing project upgraded. |
@@ -397,9 +398,10 @@ Sized so each PR can be finished in one session.
 **Still open (other tools and ecosystem):**
 - Who maintains the Agent Plugins spec; what OpenAI's portable format requires (M7).
 - Design of the ~60% context nudge (M3).
-- **When ideas get considered.** `P-ideas` prunes ideas at milestone close, but nothing reviews them when a milestone is planned, or flags one that fits the milestone in progress. Options: a milestone-planning step that reads the ideas folder first; `start` or `wrap` flagging an idea that matches the active milestone. Creating an idea file should also be documented, repeatable and low friction (for example one command, or a "note: idea …" shortcut that files it in the ideas folder). Decide when milestone planning gets a skill of its own.
-- **A documentation standard from the interview.** Anything a person needs explained (how a feature works, why a flow is the way it is) should be written down somewhere, but which explanations matter and where they live (README, guide pages, code comments) is the user's preference. Should `new-project` ask, and record the answer in the instructions file? Main risk: docs that go stale. Guard: give each kind of explanation one named home, so the wrap's consistency pass checks it against every change. Start with one interview question, not a new pattern.
-  - **Broader scope (maintainer, 2026-11-30): documentation as a first-class concern, planned from the start and written so an agent can read it.** This applies to this repo as well as to the projects it sets up. For data projects that means data models, a semantic layer built in from day one, and documentation for every table and column. Open: whether this stays one interview question or grows into a pattern (or a per-kind pattern for data projects), and which milestone takes it. Not scheduled yet.
+- ~~**When ideas get considered.**~~ → reviewed at every milestone planning, with the whole remaining roadmap, and pruned at close: [ADR 0021](decisions/0021-three-states-for-future-work.md), in `P-milestones` and `P-ideas`. The rest (easier intake, flagging, a planning skill) is parked in [`ideas/idea-intake-and-flagging.md`](ideas/idea-intake-and-flagging.md).
+- ~~**A documentation standard from the interview.**~~ → committed as milestone **M3.5** (§14 table), with the maintainer's broader scope (documentation as a first-class concern, data projects).
+
+Nothing is parked here any more (ADR 0021): ideas not yet committed to go in [`ideas/`](ideas/), and committed work and its design questions go in a milestone row or doc.
 
 ---
 

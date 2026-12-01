@@ -22,7 +22,7 @@ Projects where every thought already lands in an issue tracker the agent reads, 
 ## Implementation
 - The file lives at `paths.inbox` (default `notes.txt`) and is listed in `.gitignore`.
 - **Capture by saying it.** When the user says "note: …", "park this", "later: …" or similar, append one line to the inbox, confirm in a few words, and go back to the task. Don't act on the note or start a discussion about it. The agent may add its own loose ends the same way (`checkpoint` does).
-- **Triage homes** (`start`, `wrap`): do it now, `now.md`, the active milestone doc (`P-milestones`), an idea file (`P-ideas`), the project's plan or design doc if it has one, an ADR, a lesson (`lesson` skill), leave it for later, or drop it. Offer only the homes the project has.
+- **Triage homes** (`start`, `wrap`): do it now, `now.md`, a milestone (the active milestone doc, or a later milestone's row in the plan or roadmap; `P-milestones`), an idea file for anything not committed to (`P-ideas`), the project's plan or design doc if it has one, an ADR, a lesson (`lesson` skill), leave it for later, or drop it. Offer only the homes the project has.
 - Nothing is moved out of the inbox without the user's agreement.
 - Template: [`templates/inbox.gitignore`](../templates/inbox.gitignore), appended to the project's `.gitignore`.
 

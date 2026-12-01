@@ -44,8 +44,8 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 5. **Inbox.** If the inbox file exists and has content, propose one home for each item, choosing from those the project has:
    - **today:** a task for this session (fold it into step 6)
    - **`now.md`:** a line under in flight, blocked or next
-   - **milestone doc:** a PR row or open question in the active or a later milestone doc
-   - **idea file:** a new file in the ideas folder, for something good but unscheduled
+   - **milestone:** committed work or a design question, in the active milestone doc, or in a later milestone's row in the project's plan or roadmap (it has no doc yet)
+   - **idea file:** a new file in the ideas folder, for something worth keeping but not committed to
    - **plan or design doc:** if the project has one and the item changes the design
    - **ADR:** a decision that was made (the `adr` skill)
    - **lesson:** route with the `lesson` skill
