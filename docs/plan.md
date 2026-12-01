@@ -188,6 +188,7 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-lessons` | Lessons go where the mistake would happen | core | Replaces gotchas.md (§6). |
 | `P-context` | Context hygiene | core | §9. |
 | `P-feedback` | Process feedback capture | core | §10. Opt-out at setup. |
+| `P-docs` | Documentation standard (doc map) | core | Each kind of explanation has one home and a "check when"; the wrap checks each change against the map, and milestone close checks all of it. [ADR 0022](decisions/0022-doc-map-core-pattern.md). |
 | `P-inbox` | Scratch notes inbox | recommended | `notes.txt`; add by saying "note: …"; triaged at start, cleared at wrap. |
 | `P-milestones` | Milestone planning docs | recommended | Doc before code. PRs sized to finish in one session. |
 | `P-ideas` | Ideas parking lot | recommended | One file per idea not yet committed to; committed work goes in a milestone. Reviewed at milestone planning, pruned at close. |

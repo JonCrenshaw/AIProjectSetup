@@ -5,7 +5,7 @@ description: Finish a piece of work and ship it. Checkpoints, checks docs are co
 
 # Wrap
 
-Implements [`P-wrap`](../../catalog/patterns/P-wrap.md) and [`P-feedback`](../../catalog/patterns/P-feedback.md).
+Implements [`P-wrap`](../../catalog/patterns/P-wrap.md), [`P-feedback`](../../catalog/patterns/P-feedback.md) and the wrap's part of [`P-docs`](../../catalog/patterns/P-docs.md).
 
 ## The yes
 
@@ -23,6 +23,7 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md) and [`P-feedback`](../..
 |---|---|
 | `paths.now`, `paths.decisions`, `paths.inbox`, `paths.feedback` | `docs/now.md`, `docs/decisions/`, `notes.txt`, `.setup/feedback.md` |
 | `paths.milestones`, `paths.ideas` | `docs/milestones/`, `docs/ideas/` (used only if the folder exists) |
+| `paths.doc_map` | `docs/doc-map.md` (used only if the file exists) |
 | `gates` | none (a list of commands that must succeed) |
 | `project.remote` | none (not decided): `local`, `private` or `public` |
 | `wrap.merge` | `true` |
@@ -37,11 +38,14 @@ Also follow the project's own conventions from its instructions file: commit mes
 1. **Checkpoint.** Run the `checkpoint` skill. `now.md` should describe the state *after this wrap finishes*: merged, or committed on a branch if the project has no remote or no PR tool (see steps 7–8). The next step is the next piece of work.
 
 2. **Consistency pass.** Compare the change (the diff against the main branch) with the docs:
-   - Do docs, READMEs and the instructions file still describe what the code or content does?
+   - **Doc map** (if the file at `paths.doc_map` exists): for each changed file, find the rows whose "check when" applies. For each, was that home updated in this change, or is it still true as written? Use the trigger as a guide, not a strict glob match: a change can make a doc wrong without touching any file the row names.
+   - **The map itself:** does every home it names still exist? Did the change add a doc that no row covers?
+   - Do docs, READMEs and the instructions file still describe what the code or content does? (With no doc map, this question is the whole doc check.)
    - Does the change respect the load-bearing principle? A decision made along the way has an ADR?
    - Is the instructions file still under its size budget (about 150 lines)?
-   If the host offers a fresh-context subagent, give it the diff and the list of docs and ask it to find contradictions; it hasn't seen this session, so it reads what's written, not what was meant. Tell it that `now.md` already describes the post-wrap state, so a branch or commit named there that doesn't exist yet is expected. Otherwise do the pass yourself.
-   Fix what it finds: a missing decision record → the `adr` skill; a lesson → the `lesson` skill; stale docs → edit them. List anything you can't fix for the user.
+   If the host offers a fresh-context subagent, give it the diff, the doc map and the list of docs, and ask it to find contradictions and mapped homes the change should have touched; it hasn't seen this session, so it reads what's written, not what was meant. Tell it that `now.md` already describes the post-wrap state, so a branch or commit named there that doesn't exist yet is expected. Otherwise do the pass yourself.
+   Fix what it finds: a missing decision record → the `adr` skill; a lesson → the `lesson` skill; stale docs → edit them; a map row that's wrong or missing → edit the map. **Doc-map misses are reported, not blocking:** list each one (row, home, why it may be stale) and let the user fix it or say why it isn't needed. Put each reason in the PR body (step 8). List anything else you can't fix for the user.
+   **Closing a milestone?** If this wrap finishes the active milestone's last PR, also run the milestone close ([`P-milestones`](../../catalog/patterns/P-milestones.md)): one pass over the whole doc map, not only the rows this change touched. Is each home still true, and are any docs dead? Prune the ideas folder too, if there is one.
    **Lesson or feedback?** Something learned about *this project* (its code, domain, tools or conventions) is a lesson and stays in the project. Something about *how the plugin's process worked* (a skill step, a default, a pattern) is a feedback entry (step 4). If it's both, record each part where it belongs.
 
 3. **Notes triage.** If the inbox file has content, propose a home for each item, using the same homes as `start` step 5 (today means "before this wrap finishes"). Clear what's handled once the user agrees.
@@ -67,7 +71,7 @@ Also follow the project's own conventions from its instructions file: commit mes
    - Otherwise (`local`, not decided, a no, or a failure): stop here and tell the user which steps were skipped (push, PR, merge, and the return to the main branch). Stay on the work branch so the user sees the work; merging it locally is their call. For `local` this is the expected end of a wrap, not a problem. End with the next step (below).
    - A remote that exists with a different visibility from `project.remote`: mention it, change nothing.
 
-8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, and anything the consistency pass left open. No tool available? Give the user the compare link and stop.
+8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, anything the consistency pass left open, and the reason for each doc-map miss the user chose not to fix. No tool available? Give the user the compare link and stop.
 
 9. **Merge.** If `wrap.merge` is true, merge with `wrap.merge_method` and delete the branch. If the PR needs review or checks first, leave it open and say so.
 

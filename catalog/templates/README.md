@@ -27,6 +27,7 @@ Rules:
 | [`now.md`](now.md) | [`P-now`](../patterns/P-now.md) | `{{paths.now}}` | Setup |
 | [`config.yml`](config.yml) | (setup record; [`config.md`](../config.md)) | `.setup/config.yml` | Setup. A commented example rather than placeholders: keep the keys whose values differ from the defaults or that record the setup, delete the rest. |
 | [`decisions-README.md`](decisions-README.md) | [`P-adr`](../patterns/P-adr.md) | `{{paths.decisions}}README.md` | Setup. The `adr` skill reads the format from this README. |
+| [`doc-map.md`](doc-map.md) | [`P-docs`](../patterns/P-docs.md) | `{{paths.doc_map}}` | Setup. The four starter rows; the interview's suggested rows come in a later version (M3.5 PR 4). |
 | [`feedback.md`](feedback.md) | [`P-feedback`](../patterns/P-feedback.md) | `{{paths.feedback}}` | Setup, unless `feedback.mode` is `never` |
 | [`gitattributes`](gitattributes) | (none: repository hygiene) | `.gitattributes` | Setup, if the project has none. Stores text files with LF line endings on every OS; Windows batch files keep CRLF. Named without the dot so it doesn't apply to this folder. |
 | [`inbox.gitignore`](inbox.gitignore) | [`P-inbox`](../patterns/P-inbox.md) | appended to `.gitignore` | Setup, if `P-inbox` is enabled |

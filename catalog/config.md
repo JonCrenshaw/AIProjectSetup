@@ -39,6 +39,7 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 | `paths.feedback` | path | `.setup/feedback.md` | `start`, `wrap` · `P-feedback` |
 | `paths.milestones` | folder | `docs/milestones/` | `start`, `wrap`; Claude hooks (ADR 0020) · `P-milestones`, `P-inbox` |
 | `paths.ideas` | folder | `docs/ideas/` | `start`, `wrap` · `P-ideas`, `P-inbox` |
+| `paths.doc_map` | path | `docs/doc-map.md` | `wrap` (consistency pass; whole-map pass at milestone close) · `P-docs` (ADR 0022), `P-wrap`, `P-milestones` |
 
 ### Session start
 

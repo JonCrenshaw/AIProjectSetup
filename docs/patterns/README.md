@@ -15,6 +15,7 @@ One page per pattern: what it is, why it exists, and when you don't need it. The
 | [`P-lessons`](P-lessons.md) | Lessons go where the mistake would happen | core |
 | [`P-context`](P-context.md) | Context hygiene | core |
 | [`P-feedback`](P-feedback.md) | Process feedback capture | core |
+| [`P-docs`](P-docs.md) | Documentation standard (doc map) | core |
 | [`P-inbox`](P-inbox.md) | Scratch notes inbox | recommended |
 | [`P-milestones`](P-milestones.md) | Milestone planning docs | recommended |
 | [`P-ideas`](P-ideas.md) | Ideas parking lot | recommended |
