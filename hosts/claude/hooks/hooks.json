@@ -7,6 +7,19 @@
         "hooks": [
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hosts/claude/hooks/session-start.sh\"" }
         ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hosts/claude/hooks/session-compact.sh\"" }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hosts/claude/hooks/pre-compact.sh\"" }
+        ]
       }
     ],
     "SessionEnd": [

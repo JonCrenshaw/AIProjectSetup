@@ -142,7 +142,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
             │  • heavy reading → subagents                    │
             │  • step boundary + long session → offer         │
             │    checkpoint + fresh session                   │
-            │  • before compaction → automatic checkpoint     │
+            │  • before compaction → summary instructions     │
             └────────────────────────────────────────────────┘
                                  │
             ┌──────────────── finishing ─────────────────────┐
@@ -209,7 +209,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 |---|---|---|
 | `new-project` | user | The discovery interview (below), then generates the setup. Ends with a setup retrospective that goes into `.setup/feedback.md`. |
 | `start` | user, or the session-start hook | §4 start steps. Includes **recovery wrap** when the last session ended without one. |
-| `checkpoint` | Claude freely, the pre-compaction hook, inside wrap | Updates `now.md` and files notes. **No git.** Safe and cheap. |
+| `checkpoint` | Claude freely, before compaction (by instruction), inside wrap | Updates `now.md` and files notes. **No git.** Safe and cheap. |
 | `wrap` | offered by Claude; user says yes | checkpoint → consistency pass → notes triage → feedback capture and offer to send → gates (offers to add a check if none) → commit → push (offers to create a missing remote) → PR → merge → clean `main` → next step, with a recommendation to continue here or in a fresh session. If a gate fails: stop, leave the PR as a draft, record it in `now.md`. |
 | `adr` | Claude while working | Creates a numbered ADR or ADR stub. |
 | `lesson` | Claude while working | Checks a lesson against the bar, then routes it (below) and proposes where it goes. Never writes silently. |
@@ -256,7 +256,7 @@ Each adapter documents how it provides each of these capabilities, or what it do
 | Fresh-context subagent | Plugin `agents/` | Ask the user to open a new session with a handover prompt |
 | Session-start event | `SessionStart` hook | `start` skill + instruction to run it |
 | Session-end event | `SessionEnd` hook → breadcrumb | Git state only |
-| Pre-compaction event | `PreCompact` hook → checkpoint | Instruction: checkpoint at step boundaries |
+| Pre-compaction event | `PreCompact` hook → summary instructions; `SessionStart` (compact) → reload | Instruction: checkpoint at step boundaries |
 | Post-compaction event | `SessionStart` (compact) → reload state | Instruction: reread `now.md` if context feels thin |
 | Context usage visible | Status line | None; rely on step sizing |
 | Transcript access | Local transcripts (retention-limited) | Recovery from git only |
@@ -287,7 +287,7 @@ Runtime, files, the quiet-when-not-set-up rule and the off switch: [ADR 0020](de
 - **Agents:** a fresh-context reviewer (for ADRs, milestone docs, the wrap consistency pass), and a recovery reader that summarizes a previous transcript into things to file.
 - **Settings templates** (plugins can't ship settings, so `new-project` / `retrofit` write these into the project with approval): allowlists for read-only and gate commands. Outward-facing commands (`gh issue create`, `gh pr merge`, `gh repo create`) are deliberately *not* allowlisted, so the permission prompt acts as the approval. Project settings also auto-enable the plugin for collaborators (`enabledPlugins`, `extraKnownMarketplaces`; collaborators must trust the folder).
 - **Status line** (also a template): shows `context_window.used_percentage`.
-- ~~Compaction instructions in `CLAUDE.md`~~: not documented as honored (M0 verification). Compaction is handled by the checkpoint-before / reload-after hooks instead.
+- ~~Compaction instructions in `CLAUDE.md`~~: not documented as honored (M0 verification). Compaction is handled by the summary-instructions-before / reload-after hooks instead.
 
 **Wrap offer:** the instructions file and the `wrap` skill description tell Claude to *offer* the wrap when work looks finished or the user signals they're done. It never runs git steps without a yes.
 
@@ -301,7 +301,7 @@ The principle: **nothing important exists only in the conversation.** Then compa
 2. **Steps sized for one session** (milestone docs list them).
 3. **Heavy reading goes to subagents**, and only summaries come back.
 4. **Prefer a fresh session to compaction at step boundaries.** Claude offers "checkpoint and continue fresh" when a step finishes in a long session.
-5. **Automation on Claude:** the pre-compaction checkpoint, the post-compaction reload, the status line, and a nudge at around 60% usage. A status line can't inject context, so the nudge needs a workaround (e.g. the status line writes the % to a file that a prompt-submit hook reads); designed in M3.
+5. **Automation on Claude:** the pre-compaction summary instructions, the post-compaction reload, the status line, and a nudge at around 60% usage. A status line can't inject context, so the nudge needs a workaround (e.g. the status line writes the % to a file that a prompt-submit hook reads); designed in M3.
 6. **Other tools:** items 1–4 still work as plain instructions.
 
 ---

@@ -1,6 +1,6 @@
 # M3: Claude hooks
 
-*Status: in progress (PR 3 done) · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
+*Status: in progress (PR 4 done; PR 5 next) · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
 
 ## Goal
 
@@ -55,6 +55,7 @@ Answered 2026-11-30 in [`verification/m3-hooks.md`](../verification/m3-hooks.md)
 - **Tool-neutral fallback stays.** The `start` skill keeps its git-based missed-wrap check; the breadcrumb and recovery reader make it better on Claude but aren't required.
 - **New `.setup/` files** (breadcrumb, nudge state) are per-user and per-machine: they live in `.setup/local/`, gitignored as a whole (ADR 0020).
 - **Silent no-load.** In PR 3's first live check the plugin wasn't enabled for the folder, and a `start` run by hand looked normal, so nothing showed the hooks were missing. Consider having `start` say so when the project has `.setup/` and the host has a session-start event but no status arrived (PR 9 or later).
+- **Reload drops the newest log lines.** The compaction reload cuts the milestone doc from the end, which is where the newest log lines sit. If that bites, show the PR table and newest log lines first (PR 9 or later).
 - **ADRs:** PR 2 (the hook set; AGENTS.md requires one for a new hook) and PR 7 (the `permissions` keys change the config contract).
 
 ## Log
@@ -62,3 +63,4 @@ Answered 2026-11-30 in [`verification/m3-hooks.md`](../verification/m3-hooks.md)
 - 2026-11-30: doc written; maintainer chose to include the 60% nudge and only the recovery reader agent.
 - 2026-11-30: PR 2: open questions answered from the docs; ADR 0020 (POSIX sh runtime, maintainer's choice; `.setup/local/`; `hooks.enabled`). Left to test: path quoting (PR 3), large reload (PR 4), chained-command matching (PR 5).
 - 2026-11-30: PR 3: `SessionStart` status and `SessionEnd` breadcrumb, `lib.sh`, `tests/hooks/run.sh` (16 cases; Git Bash, dash, WSL Ubuntu). Missed wrap = breadcrumb newer than `now.md`'s last commit with uncommitted files or later commits, and `now.md` unchanged since. This repo now has `.setup/config.yml` with the tests as its gate. Path quoting tested. Seen live in the desktop app (Claude Code 2.1.330): the status block reaches the context once `aips@aips` is enabled for the folder (an untracked `.claude/settings.local.json`; registering the marketplace alone loads nothing). `/clear` in that session wrote the breadcrumb (valid JSON, Windows transcript path escaped); its `reason` came through as `other`, not `clear`.
+- 2026-11-30: PR 4: `PreCompact` summary instructions and git snapshot (`pre-compact.sh`), `SessionStart` `compact` reload of `now.md` and the active milestone doc (`session-compact.sh`; first link in `now.md` into `paths.milestones`). Live `/compact` in the desktop app: both hooks fired, but a 12.5 KB reload arrived only as a ~2 KB preview (the rest saved to a file), so the reload now stops at 9,000 characters with a pointer to the rest; a second live `/compact` confirmed the reload arrives inline in full and the next step is stated without being told. Tests now 30 cases (Git Bash, dash, WSL Ubuntu).
