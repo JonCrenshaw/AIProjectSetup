@@ -35,7 +35,7 @@ This is the full list. Installing each one is up to you; follow its own install 
 
 - **Claude Code** with plugin support: the CLI, the desktop app (Code tab), or an IDE extension.
 - **Git**, and a working understanding of commits, branches, remotes and pull requests. The agent runs the git commands, but you approve every commit, push and merge, so you need to know what you're approving.
-- **On Windows: Git Bash**, which comes with Git for Windows. The plugin's hooks (added during M3, released in 0.4.0) are shell scripts that Claude Code runs with Git Bash. The recovery agent also runs shell commands (`grep`, `sed`) through Claude Code's shell tool. Without Git Bash, the hooks fail with an error notice; the skills still work. On macOS and Linux, nothing extra: the hooks run with the system `sh`.
+- **On Windows: Git Bash**, which comes with Git for Windows. The plugin's hooks (added during M3, released in 0.4.0) and the status line script the setup interview can add to your project are shell scripts that Claude Code runs with Git Bash. The recovery agent also runs shell commands (`grep`, `sed`) through Claude Code's shell tool. Without Git Bash, the hooks fail with an error notice; the skills still work. On macOS and Linux, nothing extra: the hooks run with the system `sh`.
 
 **Optional**
 

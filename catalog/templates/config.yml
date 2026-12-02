@@ -53,4 +53,7 @@ feedback:
 hooks:
   enabled: true                # default true; false turns every hook off
 
-# permissions: reserved for host settings answers (defined in M3)
+# --- Permissions (host settings answers; the host adapter writes its own file from them) ---
+permissions:
+  allow: []                    # extra commands to allow besides read-only and gates, e.g. ["npm run lint *"]
+  auto_enable: false           # default false; true turns the plugin on for everyone who opens the folder
