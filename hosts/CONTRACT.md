@@ -16,7 +16,7 @@ Shared skills refer to these capabilities by name. Adding a tool means filling i
 | Pre-compaction event | Something that runs before the conversation is summarized |
 | Post-compaction event | Something that runs after summarization, to reload state |
 | Context usage visible | Whether the user or agent can see how full the context window is |
-| Transcript access | Whether earlier session transcripts can be read, and for how long |
+| Transcript access | Whether earlier session transcripts can be read, for how long, and whether the adapter provides a reader that summarizes them in a fresh context |
 | Pre-command guard | Whether a command (e.g. a merge) can be checked and blocked before it runs |
 | Permission model | How allowed and approval-required commands are configured |
 | Persistent memory | Any built-in memory, and what belongs there vs in project docs |

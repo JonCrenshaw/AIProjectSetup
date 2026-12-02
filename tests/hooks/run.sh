@@ -49,7 +49,9 @@ run session-start session-start-startup.json
 check "start: quiet with hooks.enabled false" silent
 
 new_repo setup; run session-start session-start-startup.json
-check "start: status shows branch and now.md age" eval 'ok && has "Branch: main" && has "docs/now.md: last committed 3 day" && hasnt "missed wrap"'
+check "start: status shows branch and now.md age" eval 'ok && has "Branch: main" && has "docs/now.md: last committed 3 day" && has "transcript: /home/u/.claude/projects/p/test-session-1.jsonl" && hasnt "missed wrap"'
+new_repo setup; run session-start session-start-windows.json
+check "start: Windows transcript path printed unescaped" eval 'ok && printf "%s" "$out" | grep -qF "transcript: C:\Users\u\.claude\projects\D--p\w1.jsonl"'
 
 new_repo setup; echo x > a.txt; commit_at $((now_s - day)) "feat: a"; echo y > b.txt
 run session-start session-start-startup.json

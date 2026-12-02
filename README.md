@@ -20,7 +20,7 @@ What using it looks like, from the start of a project to a typical day.
 2. **The plan.** For anything bigger than a few sessions, write down the design and split it into milestones with the agent: what you're building, in what order, and what "done" means for each milestone. Decisions made along the way become numbered decision records (`/aips:adr`).
 3. **Plan each milestone before coding it.** The first session of a milestone is a planning session. It starts with a review: the remaining milestones in the plan (is everything still wanted, in the right milestone, in the right order?) and the parked ideas in `docs/ideas/` (commit, keep or drop). Then it produces a short milestone doc in `docs/milestones/` with the goal, what's out of scope, and a table of PRs, each sized to finish in one session. `now.md` links the active milestone.
 4. **One PR per session.** Every session after that does one PR from the table:
-   - **Start** (`/aips:start`, or just "start"): the agent reads `now.md` and the milestone doc, checks for stale state and for a previous session that ended without a wrap, sorts the notes inbox, and confirms the goal with you before editing anything. On Claude Code (from 0.4.0), a hook adds a short status at session start, so this begins with the facts already in front of it.
+   - **Start** (`/aips:start`, or just "start"): the agent reads `now.md` and the milestone doc, checks for stale state and for a previous session that ended without a wrap, sorts the notes inbox, and confirms the goal with you before editing anything. On Claude Code (from 0.4.0), a hook adds a short status at session start, so this begins with the facts already in front of it, and after a missed wrap an agent reads the previous session's transcript and proposes what to file.
    - **Work.** Decisions, lessons and state changes are saved as they happen, not at the end. `/aips:checkpoint` saves the current state to disk at any time without touching git.
    - **Wrap** (`/aips:wrap`): update `now.md` to exactly one next step, check the docs still match the change, sort the notes, run the project's checks, then commit, push, open the PR and merge. The agent does nothing in git without your yes.
    - The next session picks up from `now.md`, so nothing depends on the agent remembering the last conversation.
@@ -35,7 +35,7 @@ This is the full list. Installing each one is up to you; follow its own install 
 
 - **Claude Code** with plugin support: the CLI, the desktop app (Code tab), or an IDE extension.
 - **Git**, and a working understanding of commits, branches, remotes and pull requests. The agent runs the git commands, but you approve every commit, push and merge, so you need to know what you're approving.
-- **On Windows: Git Bash**, which comes with Git for Windows. The plugin's hooks (added during M3, released in 0.4.0) are shell scripts that Claude Code runs with Git Bash. Without it, the hooks fail with an error notice; the skills still work. On macOS and Linux, nothing extra: the hooks run with the system `sh`.
+- **On Windows: Git Bash**, which comes with Git for Windows. The plugin's hooks (added during M3, released in 0.4.0) are shell scripts that Claude Code runs with Git Bash. The recovery agent also runs shell commands (`grep`, `sed`) through Claude Code's shell tool. Without Git Bash, the hooks fail with an error notice; the skills still work. On macOS and Linux, nothing extra: the hooks run with the system `sh`.
 
 **Optional**
 
