@@ -1,6 +1,6 @@
 # M3: Claude hooks
 
-*Status: paused after PR 5 for M3.5 (documentation standard); resumes with PR 6 · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
+*Status: in progress (paused after PR 5 for M3.5, done 2026-12-02); next is PR 6 · started 2026-11-30 · plan: [`plan.md`](../plan.md) §4, §8, §9, §14*
 
 ## Goal
 

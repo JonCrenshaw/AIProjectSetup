@@ -196,7 +196,7 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-feedback` | Process feedback capture | core | §10. Opt-out at setup. |
 | `P-docs` | Documentation standard (doc map) | core | Each kind of explanation has one home and a "check when"; the wrap checks each change against the map, and milestone close checks all of it. [ADR 0022](decisions/0022-doc-map-core-pattern.md). |
 | `P-inbox` | Scratch notes inbox | recommended | `notes.txt`; add by saying "note: …"; triaged at start, cleared at wrap. |
-| `P-milestones` | Milestone planning docs | recommended | Doc before code. PRs sized to finish in one session. |
+| `P-milestones` | Milestone planning docs | recommended | Doc before the work starts. PRs sized to finish in one session. |
 | `P-ideas` | Ideas parking lot | recommended | One file per idea not yet committed to; committed work goes in a milestone. Reviewed at milestone planning, pruned at close. |
 | `P-gates` | Local gates mirrored in CI | recommended | Code projects. |
 | `P-permissions` | Permission allowlist template | recommended | Leaves outward-facing commands *off* the list on purpose. |
@@ -236,7 +236,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 7. **Doc map:** "what will need explaining later, and where should it live?" Suggests rows by project shape (code, non-code, data-heavy) on top of the four starter rows; the user decides ([ADR 0022](decisions/0022-doc-map-core-pattern.md)).
 8. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
 9. **Feedback preference:** ask when it's worth sending (the default), always ask during wrap, or never.
-10. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, `.gitattributes` (LF line endings), enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files, the permission template and auto-enable, arrive in M3, which also asks their questions and defines the `permissions` keys; ADR 0017.)
+10. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, the doc map, the decisions README, the first milestone doc if any, `.gitattributes` (LF line endings), enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files, the permission template and auto-enable, arrive in M3, which also asks their questions and defines the `permissions` keys; ADR 0017.)
 11. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`. Then the one setup commit (ADR 0018), so the log goes in with it.
 
 ### Lesson routing (replaces gotchas.md)
@@ -383,7 +383,7 @@ Sized so each PR can be finished in one session.
 | **M0** | Bootstrap | git init, GitHub repo, this repo's own lean `CLAUDE.md` / `now.md`, ADRs 0001–0015 (§2 decisions plus the plugin-root decision from verification), folder layout. Verify the open technical questions (§15) with the docs before building on them. | Repo pushed; verification notes recorded. |
 | **M1** | Core skills + Claude manifest | Catalog format, core patterns written, skills `start` / `checkpoint` / `wrap` / `adr` / `lesson`, Claude plugin manifest. | Installs locally; works end-to-end on a throwaway project. |
 | **M2** | Setup interview | `new-project`, templates, `.setup/config.yml`, retrospective capture. | A fresh project generated from the interview, with feedback captured. |
-| **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. Paused after PR 5 for M3.5; resumes with PR 6. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
+| **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. Paused after PR 5 for M3.5 (done 2026-12-02); resumes with PR 6. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
 | **M3.5** | Documentation standard | Taken up before M3 finishes because it's load-bearing (maintainer, 2026-12-01). Documentation is planned from the start, thorough, easy for an agent to read, and checked for staleness, in every project kind (code and non-code) and in this repo. Each project keeps a doc map (kind of explanation → home → when to check it): a new core pattern `P-docs`, filled by a `new-project` question that suggests rows by project shape (data-heavy: data models, a semantic layer from the start, every table and column described), and checked by the wrap's consistency pass. `project.kind` doesn't change. Named M3.5 so M4–M7 keep their numbers (ADRs refer to them). Doc: [`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md). | A generated code and non-code project each have a doc map; a wrap catches a change that skips a mapped home; this repo follows its own map. Any fundamental problem found is fixed or scheduled before M3 resumes. |
 | **M4** | Feedback loop | `send-feedback`, issue form, thresholds/snooze, maintainer `triage-feedback`. | One real feedback issue sent and triaged into a PR. |
 | **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages. Pages follow the M3.5 documentation standard. | A newcomer can install and set up a project using only the guide. |

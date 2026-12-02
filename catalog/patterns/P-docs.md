@@ -50,6 +50,15 @@ Never skip it. Minimal version: the four starter rows (instructions file, `now.m
 
 Data-heavy is an add-on: a data project also gets the code or non-code rows that fit. Its rows start on day one, because describing tables and metrics later costs far more than describing them as they're made. A row's **Checked by** can name a project's own check (for example, one that fails when a column has no description); writing that check is project work.
 
+### Rows by pattern
+Some recommended patterns create a home of their own. When the pattern is on, `new-project` adds its row next to the starter rows without asking (the user can still drop it). Paths follow `paths.*`.
+
+| Pattern | Kind | Home | Check when |
+|---|---|---|---|
+| `P-milestones` | A milestone's goal, scope and PR table | `docs/milestones/`, one file per milestone | A PR in its table finishes or changes scope |
+| `P-ideas` | Ideas worth keeping but not committed to | `docs/ideas/`, one file per idea | An idea is committed to a milestone (delete its file) or dropped |
+
+### Instructions-file line
 ```markdown
 - Writing an explanation → put it where the doc map ([`docs/doc-map.md`](docs/doc-map.md)) says; if no row fits, add one.
 ```
