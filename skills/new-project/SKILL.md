@@ -51,7 +51,10 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
    - [`P-inbox`](../../catalog/patterns/P-inbox.md): on unless the user prefers an issue tracker.
    - [`P-milestones`](../../catalog/patterns/P-milestones.md) and [`P-ideas`](../../catalog/patterns/P-ideas.md): on when the work will run to more than a couple of PRs.
    - [`P-gates`](../../catalog/patterns/P-gates.md): code projects with a test, lint or build command. If on, ask for the commands → `gates`.
-   - [`P-permissions`](../../catalog/patterns/P-permissions.md): when a host has a permission model. Its file comes from the host adapter in a later plugin version; record it now, write nothing for it, and say so.
+   - [`P-permissions`](../../catalog/patterns/P-permissions.md): on when a host in `hosts` has a settings template in its adapter (its notes' "Permission model" row). If on, ask, each with a suggested answer:
+     - Besides read-only commands and the gates, any command you'd like to run without a prompt (a dev server, a formatter)? Don't add an outward-facing command (push, merge, release, publish, creating issues, comments or repositories, sending messages, deleting remote data) or a local commit, and say why: the prompt is the approval, and commits happen only in a wrap. A user who still wants one can add it to their own settings by hand. → `permissions.allow`.
+     - Turn the plugin on for everyone who opens the folder? Suggest yes if `project.team` is `shared` or `project.remote` is `public`. Say that collaborators still trust the folder and install the plugin themselves. → `permissions.auto_enable`.
+     - For each host whose adapter has a status line template: show context usage in the status line? Suggest yes. (No config key: it's recorded only by the file being there.)
    Name the optional patterns in one line as "available later" without generating anything. The user confirms the list → config `patterns` (every enabled ID, core included).
 
 9. **Feedback preference.** Explain in two sentences: the plugin keeps a local log of friction with its *process* (never the project), and can offer to send it upstream as a public issue, which the user previews every time. Then ask:
@@ -74,7 +77,8 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
       - `.gitignore` (created if missing), appended: the [`inbox.gitignore`](../../catalog/templates/inbox.gitignore) lines if `P-inbox` is on, the private folder from step 4 if any, and each host's local-only files (its adapter's "Local-only files").
       - If `P-milestones` and a first milestone: the milestone doc from [`templates/milestone.md`](../../catalog/templates/milestone.md). In `now.md`, replace "none yet" on the **Milestone** line with a link to it.
       - If `P-milestones` or `P-ideas` is on and its folder would otherwise be empty: the folder with an empty `.gitkeep`, so `start` and `wrap` offer it as a triage home.
-   4. On the user's yes, write the files. Then search every written file for `{{`: none may remain. Check `AGENTS.md` is under about 150 lines.
+      - If `P-permissions` is on: each host's settings files, built as its adapter's notes say ("Permission model" row) from the adapter's templates, `gates`, `permissions.allow`, `permissions.auto_enable` and the status line answer. In the file list, show every allow rule, say that nothing outward-facing is on it, and say that the rules apply only once each person trusts the folder.
+   4. On the user's yes, write the files. Then search every written file for `{{`: none may remain. Check `AGENTS.md` is under about 150 lines. Check any JSON file written parses.
 
 11. **Retrospective.** Ask three short questions: which questions were unclear? What did you override from my suggestions? What was missing? Skip if `feedback.mode` is `never`. Append one entry per point to the feedback log, process only (no names, paths, code or project details):
 
@@ -95,5 +99,5 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 ## Never
 
 - Overwrite an existing file, except appending to `.gitignore`.
-- Write host settings files (permission allowlists, plugin auto-enable, status line): those come from the host adapter in a later version.
+- Write host settings files (permission allowlists, plugin auto-enable, status line) unless `P-permissions` is on and the user approved them in the file list. Never put an outward-facing command on an allowlist yourself; never add `deny` rules (they would block the action even after approval).
 - Put a keyed fact a skill reads (paths, gates, modes, patterns) anywhere but `config.yml`, or a prose answer (principle, authority, expertise, correctness, conventions) anywhere but `AGENTS.md`.

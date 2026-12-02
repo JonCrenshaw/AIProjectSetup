@@ -22,7 +22,7 @@ Written by `new-project`. They record how the project was set up; only `project.
 |---|---|---|---|
 | `plugin_version` | string (semver) | none: set up before config existed, or by hand | `retrofit` (M6), to suggest upgrades |
 | `patterns` | list of pattern IDs | none: treat as core patterns only | `retrofit` (M6); `new-project`; `wrap` (step 5 adds `P-gates`) |
-| `hosts` | list of host adapter names (`hosts/<name>/`), e.g. `claude` | none: unknown | M3 settings generation; `new-project` |
+| `hosts` | list of host adapter names (`hosts/<name>/`), e.g. `claude` | none: unknown | `new-project` (step 10: shim instructions file and, with `P-permissions`, host settings files from each adapter) |
 | `project.kind` | `code` · `non-code` | `code` | `new-project` (pattern choice); `retrofit` (M6) |
 | `project.team` | `solo` · `shared` | `solo` | `new-project` (pattern choice); `retrofit` (M6) |
 | `project.remote` | `local` · `private` · `public` | none: not decided | `new-project` (step 1 asks it); `wrap` (settled before step 1, carried out in step 7: offers to create a missing remote with this visibility, or stops after the commit for `local`) · `P-wrap` |
@@ -51,7 +51,7 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
-| `gates` | list of shell commands, run from the project root | `[]` (none) | `wrap` · `P-wrap`, `P-gates` |
+| `gates` | list of shell commands, run from the project root | `[]` (none) | `wrap`; `new-project` (step 10: one allowlist rule each, with `P-permissions`) · `P-wrap`, `P-gates`, `P-permissions` |
 | `wrap.merge` | boolean | `true` | `wrap` · `P-wrap` |
 | `wrap.merge_method` | `squash` · `merge` · `rebase` | `squash` | `wrap` · `P-wrap` |
 
@@ -71,11 +71,16 @@ The threshold is reached when unsent entries reach `threshold_entries`, or the o
 |---|---|---|---|
 | `hooks.enabled` | boolean | `true` | Claude hooks (M3, ADR 0020): `false` makes every hook exit silently |
 
-### Reserved
+### Permissions
 
-| Section | For |
-|---|---|
-| `permissions` | Answers for host settings files (permission allowlist, plugin auto-enable). Used by `P-permissions`. Keys defined in M3; until then `new-project` doesn't write it. |
+Tool-neutral answers for host settings files (ADR 0024, filling the section ADR 0017 reserved). Each host adapter turns them into its own format, for example the Claude adapter's project settings file.
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `permissions.allow` | list of commands, run from the project root; a trailing ` *` means "with any arguments" | `[]` (none) | `new-project` (step 10 writes the host allowlist: the adapter's read-only set, one rule per `gates` command, and these); `retrofit` (M6) · `P-permissions` |
+| `permissions.auto_enable` | boolean | `false` | `new-project` (step 10: host settings turn the plugin on for everyone who opens the folder); `retrofit` (M6) · `P-permissions` |
+
+Never put an outward-facing command (push, merge, release, publish, creating issues, comments or repositories, sending messages, deleting remote data) or a local commit in `permissions.allow`; `new-project` doesn't write one (commits happen only in a wrap, with a yes).
 
 ## Adding a key
 

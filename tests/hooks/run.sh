@@ -1,4 +1,5 @@
-# Hook tests (ADR 0020). Run from the repo root: sh tests/hooks/run.sh
+# Hook tests (ADR 0020), plus the Claude settings templates (ADR 0024).
+# Run from the repo root: sh tests/hooks/run.sh
 # Each case builds a throwaway git repo, runs a hook with a fixture on stdin and
 # CLAUDE_PROJECT_DIR set, and checks the exit code, output and files written.
 # Set AIPS_SH to run the hooks with another shell (default sh), e.g. AIPS_SH=dash.
@@ -266,6 +267,26 @@ check "guard: reads paths.now from config" eval 'blocked && has "notes/state.md 
 
 new_repo setup; git rm -q docs/now.md && commit_at $((now_s - day)) "chore: no now"; feature; guard "gh pr merge"
 check "guard: no now.md → allows" silent
+
+# --- Settings templates (ADR 0024) ---
+tpl="$root/hosts/claude/templates"
+sl() { out=$(printf '%s' "$1" | ${AIPS_SH:-sh} "$tpl/statusline.sh" 2>&1); code=$?; }
+sl '{"model":{"id":"m","display_name":"Opus 5.5"},"context_window":{"used_percentage":42.7,"remaining_percentage":57.3}}'
+check "statusline: model and whole-number context %" eval 'ok && [ "$out" = "Opus 5.5 · context 42%" ]'
+sl '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":null,"remaining_percentage":null}}'
+check "statusline: null % early in a session" eval 'ok && [ "$out" = "Opus · context --" ]'
+sl '{
+  "model": { "display_name": "Sonnet" },
+  "context_window": { "used_percentage": 7 }
+}'
+check "statusline: pretty-printed input" eval 'ok && [ "$out" = "Sonnet · context 7%" ]'
+sl ''
+check "statusline: empty input still prints a line" eval 'ok && [ "$out" = "context --" ]'
+
+out=$(sed -n '/"allow"/,/\]/p' "$tpl/settings.json"); code=0
+check "settings: allowlist has nothing outward-facing or committing" eval '[ -n "$out" ] && ! printf "%s" "$out" | grep -Eq " push|git merge[ )]|pr (merge|create|comment|review|close|edit)|release|publish|issue|repo (create|edit|delete)|commit|checkout|reset|rebase|delete|gh api|\((git|gh) \*|Bash\(\*|Bash\)"'
+out=$(cat "$tpl/settings.json"); code=0
+check "settings: no deny rules; status line runs the copied script" eval 'hasnt "\"deny\"" && has ".claude/statusline.sh"'
 
 # Timing: SessionEnd has a ~1.5 s budget.
 new_repo setup; t0=$(date +%s)
