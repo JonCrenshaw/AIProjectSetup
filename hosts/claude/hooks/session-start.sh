@@ -1,5 +1,9 @@
 # SessionStart (startup, resume, clear): print a short status for the start steps (ADR 0020).
 # Stdout is added to Claude's context. Writes nothing; no network. Exit 0 always.
+# Prints: branch and uncommitted count; when paths.now was last committed and commits since;
+# and a missed-wrap warning when .setup/local/breadcrumb.json (session-end.sh) is newer than
+# now.md's last commit and shows uncommitted files or commits after it, and now.md isn't
+# changed in the working tree. (now.md = the file at paths.now.)
 d=$(printf '%s' "$0" | sed 's|\\|/|g')
 case $d in */*) ;; *) d=./$d ;; esac
 . "${d%/*}/lib.sh"

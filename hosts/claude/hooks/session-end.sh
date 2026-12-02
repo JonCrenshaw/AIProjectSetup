@@ -1,5 +1,7 @@
 # SessionEnd: write .setup/local/breadcrumb.json for the next session's missed-wrap check
 # (ADR 0020). Must finish inside the ~1.5 s budget: no network, three quick git calls.
+# Fields: time, epoch, session_id, reason, branch, head_epoch (HEAD commit time),
+# uncommitted (count), transcript_path. Written to a temp file, then moved into place.
 d=$(printf '%s' "$0" | sed 's|\\|/|g')
 case $d in */*) ;; *) d=./$d ;; esac
 . "${d%/*}/lib.sh"

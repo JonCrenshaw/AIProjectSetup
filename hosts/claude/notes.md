@@ -1,6 +1,6 @@
 # Claude Code adapter notes
 
-How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). Claude-specific behavior is checked in [`docs/verification/`](../../docs/verification/); don't extend this from memory.
+How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md): the Claude feature used and which file provides it. Claude-specific behavior is checked in [`docs/verification/`](../../docs/verification/); don't extend this from memory. What each hook script does is in its header comment ([doc map](../../docs/doc-map.md)), not here.
 
 | Capability | Claude Code | Status |
 |---|---|---|
@@ -9,13 +9,13 @@ How Claude Code provides each capability in [`../CONTRACT.md`](../CONTRACT.md). 
 | Local-only files | `.claude/settings.local.json` (per-user settings; the docs call it untracked) and `.setup/local/` (hook state, ADR 0020). `new-project` adds them to `.gitignore`. | M2 (`.setup/local/` from M3 PR 3) |
 | Run a skill | Plugin skills from `skills/`, invoked as `/aips:<skill>` or by the model from the skill description. | M1 |
 | Fresh-context subagent | Plugin agents listed by file in the manifest's `agents` field (files under `hosts/claude/agents/`). Until those exist, the general-purpose subagent. | Agents later |
-| Session-start event | `SessionStart` hook (`startup`, `resume`, `clear`, `compact`, `fork`); stdout is injected as context. `session-start.sh` prints the status for `startup`, `resume`, `clear`: branch, uncommitted files, age of `now.md`, commits since it changed, and a missed-wrap warning from the breadcrumb. | M3 PR 3 |
-| Session-end event | `SessionEnd` hook → `session-end.sh` writes `.setup/local/breadcrumb.json` (time, epoch, session id, reason, branch, HEAD commit time, uncommitted count, transcript path). ~1.5 s budget, can't block. Missed wrap = breadcrumb newer than `now.md`'s last commit, with uncommitted files or commits after it, and `now.md` not changed since. | M3 PR 3 |
-| Pre-compaction event | `PreCompact` hook; its stdout becomes instructions for the compaction summary. It can't run a skill. `pre-compact.sh` asks the summary to keep the current step, unfiled decisions and lessons, changed files and relevant results, and adds a git snapshot (branch, up to 20 status lines, last 3 commits). Writes nothing, never blocks. | M3 PR 4 |
-| Post-compaction event | `SessionStart` with `compact` matcher (`PostCompact` can't add context) → `session-compact.sh` prints `now.md` and the active milestone doc: the first link in `now.md` that resolves to a file in `paths.milestones`. Output over 10,000 characters becomes a file plus a ~2 KB preview, so the script stops at 9,000 characters with a pointer to the rest. | M3 PR 4 |
+| Session-start event | `SessionStart` hook (`startup`, `resume`, `clear`, `compact`, `fork`); stdout is injected as context. `session-start.sh` handles `startup`, `resume`, `clear`. | M3 PR 3 |
+| Session-end event | `SessionEnd` hook, ~1.5 s budget, can't block → `session-end.sh` writes `.setup/local/breadcrumb.json`. | M3 PR 3 |
+| Pre-compaction event | `PreCompact` hook; its stdout becomes instructions for the compaction summary. It can't run a skill. → `pre-compact.sh`. | M3 PR 4 |
+| Post-compaction event | `SessionStart` with `compact` matcher (`PostCompact` can't add context) → `session-compact.sh`. Output over 10,000 characters becomes a file plus a ~2 KB preview. | M3 PR 4 |
 | Context usage visible | Status line reads `context_window.used_percentage`. Plugins can't ship a status line: it's a template written into the project. | M3 |
 | Transcript access | `~/.claude/projects/<project>/<session-id>.jsonl`; kept `cleanupPeriodDays` (default 30). | M3 (recovery) |
-| Pre-command guard | `PreToolUse` hook on the shell tool: `merge-guard.sh`, `matcher: "Bash"` plus `if: "Bash(gh pr merge *)"` on the handler (best-effort, so the script re-checks the command); git runs in the input's `cwd`; blocks with exit 2. | M3 PR 5 |
+| Pre-command guard | `PreToolUse` hook on the shell tool, `matcher: "Bash"` plus `if: "Bash(gh pr merge *)"` on the handler (best-effort); blocks with exit 2 → `merge-guard.sh`. | M3 PR 5 |
 | Permission model | `.claude/settings.json` allowlists, written as templates (plugins can't ship settings). Push, merge and issue creation stay off the list. | M3 |
 | Persistent memory | Auto memory exists. Project facts and decisions belong in project docs, which every tool and collaborator can read; memory is for per-user preferences. | Note only |
 
