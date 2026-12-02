@@ -2,7 +2,7 @@
 
 A plugin and guide for setting up and running projects with an AI coding agent: how to start, keep context across sessions, record decisions and lessons, finish sessions cleanly, and keep improving the setup over time.
 
-> **Status: early (M3.5; M3 paused).** The core session skills and the setup interview install in Claude Code; hooks and settings templates are still to come. The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
+> **Status: early (M3; M3.5 done).** The core session skills and the setup interview install in Claude Code; hooks and settings templates are still to come. The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
 
 ## What it will be
 

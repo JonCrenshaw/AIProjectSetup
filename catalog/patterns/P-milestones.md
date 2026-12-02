@@ -2,7 +2,7 @@
 id: P-milestones
 title: Milestone planning docs
 tier: recommended
-summary: A short doc per milestone, written before the code, that splits the work into PRs sized to finish in one session.
+summary: A short doc per milestone, written before the work starts, that splits the work into PRs sized to finish in one session.
 skills: [start, checkpoint, wrap]
 capabilities: [Fresh-context subagent]
 requires: [P-now]
@@ -38,7 +38,7 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
 
 ```markdown
 ## Milestones
-Each milestone has a doc in `docs/milestones/`, written before the code, after a review of the remaining roadmap and the ideas folder, if any (still wanted? pull forward? later rows still right? nothing orphaned?). When one closes, check the whole doc map and prune the ideas. Later milestones are rows in the plan until their doc is written. `now.md` links the active one. Size each PR to finish in one session.
+Each milestone has a doc in `docs/milestones/`, written before the work starts, after a review of the remaining roadmap and the ideas folder, if any (still wanted? pull forward? later rows still right? nothing orphaned?). When one closes, check the whole doc map and prune the ideas. Later milestones are rows in the plan until their doc is written. `now.md` links the active one. Size each PR to finish in one session.
 ```
 
 ## With host capabilities

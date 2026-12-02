@@ -30,8 +30,8 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 
 4. **Where wrong answers would hurt.** What mistakes in this project would be costly, embarrassing or hard to spot? (Wrong numbers, leaked data, broken builds for others, factual errors, legal wording…) Turn each into a checkable principle, one bullet each, and read them back.
    → `correctness_principles`. If one would need a repeatable audit, mention the optional `P-domain-audit` pattern as "available later".
-   - **Privacy sub-step.** Run it when anything so far suggests confidential material: a client or employer context, other people's personal data, privileged or embargoed sources, credentials, unpublished business plans. Ask, one at a time: what counts as sensitive here? Where may it live (default: one gitignored folder, e.g. `private/`)? How is it marked where it's referenced? What must never leave it (commits, drafts, published output, feedback)? Then read back the rules.
-   → a correctness principle for it; a convention naming the folder and the marking; the folder's line for `.gitignore`. Also note it for step 9 (propose `private`).
+   - **Privacy sub-step.** Run it when anything so far suggests confidential material: a client or employer context, other people's personal data, privileged or embargoed sources, credentials, unpublished business plans. Ask these four together, each with a suggested answer, and let the user change any: what counts as sensitive here? Where may it live (default: one gitignored folder, e.g. `private/`)? How is it marked where it's referenced? What must never leave it (commits, drafts, published output, feedback)? Then read back the rules.
+   → a correctness principle for it; a convention naming the folder and the marking; the folder's line for `.gitignore`. Also note it for step 9.
 
 5. **Who is the authority on what.** What does the user decide (taste, priorities, domain rules they know)? What should the agent research and bring sources for?
    → `user_decides`, `agent_researches`.
@@ -40,12 +40,12 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
    → `load_bearing_principle`, `principle_symptom`. See [`P-principle`](../../catalog/patterns/P-principle.md).
 
 7. **Doc map.** Ask: "What will someone (you later, a collaborator, or the agent) need explained, and where should it live?" Then:
-   1. Say that every project gets the four starter rows (instructions file, `now.md`, decision records, README) and that they're already in the map.
+   1. Say that every project gets the four starter rows (instructions file, `now.md`, decision records, README) and that they're already in the map. Rows for pattern homes (milestones, ideas) are added in step 10 if step 8 turns those patterns on.
    2. Work out the shape: code or non-code from step 1. Add **data-heavy** when the answers mention tables, datasets, metrics, dashboards or reports; if unclear, ask "Will it hold data that people query or report from?"
    3. Suggest rows from [`P-docs`](../../catalog/patterns/P-docs.md) ("Suggested rows by shape") for that shape, plus data-heavy if it applies: the ones the answers so far point to, each with a one-line reason. Offer the rest of each shape's list in one line. Add any kind the user names that the list lacks. Homes follow any layout the user has described; otherwise use the defaults, and step 10's file list reads them back with the conventions.
    4. Read the rows back. The user keeps, rewrites or drops each one; dropping all of them leaves the starter map. If a kept row overlaps a starter row (a reference doc and the README's "how to use it"), narrow one so each kind has one home. Homes that don't exist yet are planned: create no files for them.
-   5. Optional columns: if `project.team` isn't `solo`, offer **Owner**: a role ("maintainer", "whoever changes the model"), never a person's name. If the user has a command that checks a row, offer **Checked by**. A chosen column is added to the header and every row, starter rows included; a row with nothing for it gets `—`.
-   → `doc_map_rows`: one table row per kept suggestion.
+   5. Optional columns: if `project.team` isn't `solo`, offer **Owner**: a role ("maintainer", "whoever changes the model"), never a person's name. Starter-row defaults: instructions file and README → maintainer; `now.md` → whoever runs the session; decision records → whoever makes the decision. If the user has a command that checks a row, offer **Checked by**. A chosen column is added to the header and every row, starter rows included; a row with nothing for it gets `—`.
+   → `doc_map_rows`: one table row per kept suggestion (step 10 adds the rows by pattern).
 
 8. **Patterns.** Core patterns are always on (the `tier: core` files in `catalog/patterns/`). For each recommended pattern, read its "Signals to add it" and "When you don't need it" against the answers so far, and propose on or off with a one-line reason:
    - [`P-inbox`](../../catalog/patterns/P-inbox.md): on unless the user prefers an issue tracker.
@@ -55,19 +55,19 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
    Name the optional patterns in one line as "available later" without generating anything. The user confirms the list → config `patterns` (every enabled ID, core included).
 
 9. **Feedback preference.** Explain in two sentences: the plugin keeps a local log of friction with its *process* (never the project), and can offer to send it upstream as a public issue, which the user previews every time. Then ask:
-   - Is this an employer or confidential project? If yes, propose `private` (log stays local, nothing is ever sent).
+   - Is this an employer or confidential project? If yes, propose `private` (log stays local, nothing is ever sent). If only some material is sensitive (step 4's privacy sub-step ran but the project itself isn't confidential), say that the log never holds project data, so `threshold` is still reasonable, and let the user pick.
    - Otherwise: offer to send when it's worth it (`threshold`, the default), ask at every wrap (`ask-every-wrap`), or never log at all (`never`).
    → `feedback.mode`.
 
 10. **Generate.**
-   1. Ask for the first concrete step (→ `next_step`) and, if `P-milestones` is on, whether there's a first milestone in mind (→ `milestone_*`; skip the file if not).
-   2. Work out `conventions`: for code, commit style (Conventional Commits unless the user has one), branch names (`<type>/m<N>-<slug>` if `P-milestones` is on, else `<type>/<slug>`), and anything the user said about layout; for non-code, file naming and where drafts live. Read them back in the file list.
+   1. Ask for the first concrete step (→ `next_step`) and, if `P-milestones` is on, whether there's a first milestone in mind (→ `milestone_*`; skip the file if not). For a milestone, also ask for its first PR or two (contents and done-when) and put them in the doc's PR table in place of the hint row. If the user has none yet, keep the hint row, and don't name PRs in `now.md`.
+   2. Work out `conventions`: for any project in git, commit style (Conventional Commits unless the user has one; a non-code project may use its own types, such as `content:`) and branch names (`<type>/m<N>-<slug>` if `P-milestones` is on, else `<type>/<slug>`), since the wrap names branches by them. Then, for code, anything the user said about layout; for non-code, file naming and where drafts live. Read them back in the file list.
    3. **Show the file list** before writing anything: each path, the template it comes from, one line on what's in it. Include:
       - `AGENTS.md` from [`templates/AGENTS.md`](../../catalog/templates/AGENTS.md), with each enabled non-core pattern's Markdown snippet (from its `## Implementation`) at `{{pattern_sections}}`, in catalog order, with paths changed to this project's.
       - Each host's shim instructions file, from that host's adapter ("Instructions file name" in `hosts/<host>/notes.md`).
       - `{{paths.now}}` from [`templates/now.md`](../../catalog/templates/now.md).
       - `.setup/config.yml` from [`templates/config.yml`](../../catalog/templates/config.yml): the setup record (`plugin_version` from the plugin's manifest, `patterns`, `hosts`, `project`) plus only the keys whose values differ from the defaults.
-      - `{{paths.doc_map}}` from [`templates/doc-map.md`](../../catalog/templates/doc-map.md): the four starter rows plus the rows from step 7, with any optional column it added.
+      - `{{paths.doc_map}}` from [`templates/doc-map.md`](../../catalog/templates/doc-map.md): the four starter rows, a row for each enabled pattern listed in `P-docs` "Rows by pattern", and the rows from step 7, with any optional column it added.
       - `{{paths.decisions}}README.md` from [`templates/decisions-README.md`](../../catalog/templates/decisions-README.md).
       - `{{paths.feedback}}` from [`templates/feedback.md`](../../catalog/templates/feedback.md), unless `feedback.mode` is `never`.
       - `.gitattributes` from [`templates/gitattributes`](../../catalog/templates/gitattributes), only if the project has none: it stores text files with LF line endings on every OS, so edits made on Windows don't rewrite whole files.
