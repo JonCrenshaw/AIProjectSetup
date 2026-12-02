@@ -3,7 +3,8 @@
 # Prints: branch and uncommitted count; when paths.now was last committed and commits since;
 # and a missed-wrap warning when .setup/local/breadcrumb.json (session-end.sh) is newer than
 # now.md's last commit and shows uncommitted files or commits after it, and now.md isn't
-# changed in the working tree. (now.md = the file at paths.now.)
+# changed in the working tree. (now.md = the file at paths.now.) Last, this session's
+# transcript path: the recovery reader finds earlier transcripts next to it and skips it (ADR 0023).
 d=$(printf '%s' "$0" | sed 's|\\|/|g')
 case $d in */*) ;; *) d=./$d ;; esac
 . "${d%/*}/lib.sh"
@@ -60,10 +61,13 @@ if [ -f "$bc" ] && [ -f "$now" ] && [ -z "$now_dirty" ]; then
   if [ "${b_epoch:-0}" -gt "$now_epoch" ] &&
      { [ "${b_dirty:-0}" -gt 0 ] || [ "${b_head:-0}" -gt "$now_epoch" ]; }; then
     echo "- Possible missed wrap: the last session (ended $(aips_json_str time "$b") on $(aips_json_str branch "$b")) left work newer than $now: ${b_dirty:-0} uncommitted file(s) at exit$( [ "${b_head:-0}" -gt "$now_epoch" ] && echo ', commits after the last now.md change')."
-    echo "  Its transcript: $(aips_json_str transcript_path "$b")"
+    echo "  Its transcript: $(aips_json_unescape "$(aips_json_str transcript_path "$b")")"
     echo "  Offer a recovery checkpoint (start step 3)."
   fi
 fi
 
 # Slot for the unsent-feedback count (M4).
+
+tp=$(aips_json_unescape "$(aips_json_str transcript_path)")
+[ -n "$tp" ] && echo "- This session's transcript: $tp"
 exit 0

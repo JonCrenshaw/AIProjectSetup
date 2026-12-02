@@ -284,7 +284,7 @@ Adding a tool means copying `hosts/codex/` as a starting point, filling each row
 
 | Hook | Behavior |
 |---|---|
-| `SessionStart` (startup/resume/clear) | Injects a short status: how old `now.md` is, whether the last session ended after `now.md` last changed and left uncommitted files or later commits (missed wrap → offer recovery), unsent feedback count against the threshold. |
+| `SessionStart` (startup/resume/clear) | Injects a short status: how old `now.md` is, whether the last session ended after `now.md` last changed and left uncommitted files or later commits (missed wrap → offer recovery), unsent feedback count against the threshold, and this session's transcript path for the recovery reader ([ADR 0023](decisions/0023-recovery-reader.md)). |
 | `SessionStart` (compact) | Reloads `now.md` and the active milestone doc after compaction. |
 | `PreCompact` | Prints instructions for the compaction summary (keep the current step, unfiled decisions and lessons, files changed) and a short git snapshot. A command hook can't run the `checkpoint` skill (ADR 0020). |
 | `SessionEnd` | Writes `.setup/local/breadcrumb.json`: time, branch, transcript path, and a minimal git summary. Must finish within the ~1.5 s budget. |
@@ -294,7 +294,7 @@ Adding a tool means copying `hosts/codex/` as a starting point, filling each row
 Runtime, files, the quiet-when-not-set-up rule and the off switch: [ADR 0020](decisions/0020-claude-hook-set.md).
 
 **Other pieces:**
-- **Agents:** a fresh-context reviewer (for ADRs, milestone docs, the wrap consistency pass), and a recovery reader that summarizes a previous transcript into things to file.
+- **Agents:** a fresh-context reviewer (for ADRs, milestone docs, the wrap consistency pass), and a recovery reader that summarizes a previous transcript into things to file (`aips:recovery-reader`, M3 PR 6; it picks transcripts by time, [ADR 0023](decisions/0023-recovery-reader.md)).
 - **Settings templates** (plugins can't ship settings, so `new-project` / `retrofit` write these into the project with approval): allowlists for read-only and gate commands. Outward-facing commands (`gh issue create`, `gh pr merge`, `gh repo create`) are deliberately *not* allowlisted, so the permission prompt acts as the approval. Project settings also auto-enable the plugin for collaborators (`enabledPlugins`, `extraKnownMarketplaces`; collaborators must trust the folder).
 - **Status line** (also a template): shows `context_window.used_percentage`.
 - ~~Compaction instructions in `CLAUDE.md`~~: not documented as honored (M0 verification). Compaction is handled by the summary-instructions-before / reload-after hooks instead.
@@ -383,7 +383,7 @@ Sized so each PR can be finished in one session.
 | **M0** | Bootstrap | git init, GitHub repo, this repo's own lean `CLAUDE.md` / `now.md`, ADRs 0001–0015 (§2 decisions plus the plugin-root decision from verification), folder layout. Verify the open technical questions (§15) with the docs before building on them. | Repo pushed; verification notes recorded. |
 | **M1** | Core skills + Claude manifest | Catalog format, core patterns written, skills `start` / `checkpoint` / `wrap` / `adr` / `lesson`, Claude plugin manifest. | Installs locally; works end-to-end on a throwaway project. |
 | **M2** | Setup interview | `new-project`, templates, `.setup/config.yml`, retrospective capture. | A fresh project generated from the interview, with feedback captured. |
-| **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. Paused after PR 5 for M3.5 (done 2026-12-02); resumes with PR 6. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
+| **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. Paused after PR 5 for M3.5 (done 2026-12-02); PR 6 done 2026-12-02, next PR 7. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
 | **M3.5** | Documentation standard | Taken up before M3 finishes because it's load-bearing (maintainer, 2026-12-01). Documentation is planned from the start, thorough, easy for an agent to read, and checked for staleness, in every project kind (code and non-code) and in this repo. Each project keeps a doc map (kind of explanation → home → when to check it): a new core pattern `P-docs`, filled by a `new-project` question that suggests rows by project shape (data-heavy: data models, a semantic layer from the start, every table and column described), and checked by the wrap's consistency pass. `project.kind` doesn't change. Named M3.5 so M4–M7 keep their numbers (ADRs refer to them). Doc: [`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md). | A generated code and non-code project each have a doc map; a wrap catches a change that skips a mapped home; this repo follows its own map. Any fundamental problem found is fixed or scheduled before M3 resumes. |
 | **M4** | Feedback loop | `send-feedback`, issue form, thresholds/snooze, maintainer `triage-feedback`. | One real feedback issue sent and triaged into a PR. |
 | **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages. Pages follow the M3.5 documentation standard. | A newcomer can install and set up a project using only the guide. |

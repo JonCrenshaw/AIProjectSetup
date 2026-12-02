@@ -20,6 +20,11 @@ aips_json_num() {
     sed -nE 's/.*"'"$1"'"[[:space:]]*:[[:space:]]*(-?[0-9]+).*/\1/p' | sed -n '1p'
 }
 
+# aips_json_unescape TEXT: undo \\ and \" for display (paths). Other escapes are left as-is.
+aips_json_unescape() {
+  printf '%s' "$1" | sed 's/\\\\/\\/g; s/\\"/"/g'
+}
+
 # aips_json_escape TEXT: escape a value for writing inside a JSON string.
 aips_json_escape() {
   printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'

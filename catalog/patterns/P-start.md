@@ -26,7 +26,7 @@ Very short sessions that only answer a question. The goal check is still worth i
 
 ## With host capabilities
 - **Session-start event:** runs the cheap checks automatically and injects a short status, so nobody has to ask.
-- **Transcript access:** lets a recovery checkpoint read the previous session instead of guessing from git.
+- **Transcript access:** lets a recovery checkpoint read the previous session instead of guessing from git. A read-only reader in a fresh context lists what it left unfiled, picking transcripts by time rather than trusting the last session-end record; the user approves each item.
 - Fallback: the instructions file tells the agent to run `start` first.
 
 ## Signals to add it

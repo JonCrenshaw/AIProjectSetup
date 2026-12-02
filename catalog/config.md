@@ -33,9 +33,9 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
-| `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap`; Claude hooks (ADR 0020) · `P-now` |
-| `paths.decisions` | folder | `docs/decisions/` | `adr`, `checkpoint`, `wrap` · `P-adr` |
-| `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap` · `P-start`, `P-inbox` |
+| `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap`; Claude hooks (ADR 0020); Claude recovery reader (ADR 0023) · `P-now` |
+| `paths.decisions` | folder | `docs/decisions/` | `adr`, `checkpoint`, `wrap`; Claude recovery reader (ADR 0023) · `P-adr` |
+| `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap`; Claude recovery reader (ADR 0023) · `P-start`, `P-inbox` |
 | `paths.feedback` | path | `.setup/feedback.md` | `start`, `wrap` · `P-feedback` |
 | `paths.milestones` | folder | `docs/milestones/` | `start`, `wrap`; Claude hooks (ADR 0020) · `P-milestones`, `P-inbox` |
 | `paths.ideas` | folder | `docs/ideas/` | `start`, `wrap` · `P-ideas`, `P-inbox` |

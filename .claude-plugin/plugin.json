@@ -10,5 +10,6 @@
   "repository": "https://github.com/JonCrenshaw/AIProjectSetup",
   "license": "Apache-2.0",
   "keywords": ["workflow", "sessions", "adr", "project-setup"],
-  "hooks": "./hosts/claude/hooks/hooks.json"
+  "hooks": "./hosts/claude/hooks/hooks.json",
+  "agents": ["./hosts/claude/agents/recovery-reader.md"]
 }
