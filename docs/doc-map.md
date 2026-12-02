@@ -1,0 +1,37 @@
+# Doc map
+
+For each kind of explanation this project needs: the one place it lives, and which changes mean it needs checking. The wrap checks every change against this table and reports a home that should have changed but didn't. Pattern: [`P-docs`](patterns/P-docs.md).
+
+- Writing an explanation? Put it in its home here. If no row fits, add one.
+- One home per kind, so docs don't contradict each other. Link, don't copy.
+- **Checked by** names a command or test that enforces the row. It's information only; gates still run from `.setup/config.yml`.
+
+## Running the project
+
+| Kind | Home | Check when | Checked by |
+|---|---|---|---|
+| Working agreements: how sessions run, conventions, the load-bearing principles | `AGENTS.md` (tool-neutral); `CLAUDE.md` imports it and adds Claude-only notes | A process, convention or principle changes. Keep `AGENTS.md` under ~150 lines | |
+| Current state: in flight, blocked, the one next step | [`docs/now.md`](now.md) | Every checkpoint and wrap | Merge guard hook: blocks `gh pr merge` until `now.md` changed on the branch |
+| Why things are the way they are | [`docs/decisions/`](decisions/), one ADR per decision; format in its README | A non-trivial decision is made or reversed. Always for: a pattern tier change, a new host, a new hook, a packaging or distribution change, a change in behavior for existing user projects | |
+| Design and roadmap: goals, layout, catalog, milestones | [`docs/plan.md`](plan.md) (§3 is the planned layout; §14 the milestone list) | Scope, a milestone row, the planned layout or a design choice changes. An ADR that changes the design updates the plan to match | |
+| A milestone's goal, scope and PR table | [`docs/milestones/`](milestones/), one file per milestone | A PR in its table finishes or changes scope | |
+| Ideas worth keeping but not committed to | [`docs/ideas/`](ideas/), one file per idea | An idea is committed to a milestone (delete its file) or dropped | |
+| What users need installed or set up | `README.md` → **Requirements** | A program, account, OS-specific need or minimum version is added or dropped. Same PR | |
+| What the project is, how to install it, how it works day to day, the skill list | `README.md` | Install steps, a skill's name or purpose, the session flow, or the milestone in the status line change | |
+| What changed for users, by release | [`CHANGELOG.md`](../CHANGELOG.md) | A release: `version` changes in `.claude-plugin/plugin.json` | |
+
+## The plugin
+
+| Kind | Home | Check when | Checked by |
+|---|---|---|---|
+| What a pattern does, for the skills and the interview | `catalog/patterns/<ID>.md`; format in [`catalog/patterns/README.md`](../catalog/patterns/README.md) | A pattern's behavior changes, or a skill that implements it changes what it does | |
+| Why a pattern exists and when you don't need it | `docs/patterns/<ID>.md`, listed in [`docs/patterns/README.md`](patterns/README.md) | A pattern is added, removed or changes tier, or its why or when changes. Also update the tables in plan §5 and [`catalog/README.md`](../catalog/README.md) if they list it | |
+| Each step a skill takes | `skills/<name>/SKILL.md` | The process changes. A skill names no tool's tools: capabilities only | |
+| Every `.setup/config.yml` key: type, default, reader | [`catalog/config.md`](../catalog/config.md) | A skill or hook reads a new key, a default changes, or a key is dropped. Update [`catalog/templates/config.yml`](../catalog/templates/config.yml) to match | |
+| Templates and the placeholder syntax | [`catalog/templates/README.md`](../catalog/templates/README.md); host-specific templates (`hosts/<tool>/templates/`) are listed in that host's README | A template or placeholder is added, renamed or removed | |
+| The capabilities every host adapter must provide | [`hosts/CONTRACT.md`](../hosts/CONTRACT.md) | A skill or pattern needs a capability not listed | |
+| How Claude Code provides each capability | [`hosts/claude/notes.md`](../hosts/claude/notes.md): the Claude feature used and which file provides it | A file under `hosts/claude/` is added or removed, or changes which Claude Code feature it uses | |
+| How a hook works: what it reads, prints and writes, and its limits | The header comment of its script in `hosts/claude/hooks/` | The script changes | `sh tests/hooks/run.sh` |
+| Claude Code behavior we rely on, with sources and the date checked | [`docs/verification/`](verification/), one file per check | We rely on a Claude Code behavior not yet checked, or a doc page we cite changes. Never from memory | |
+| What a folder holds now | A `README.md` in that folder (`catalog/`, `hosts/claude/`, `hosts/codex/`, `maintainer/`, `scripts/`…) | The folder gains or loses a kind of file | |
+| This repo's setup record and process feedback log | `.setup/config.yml` (keys in `catalog/config.md`); `.setup/feedback.md` | A gate, pattern or setting changes; the wrap logs process friction | |

@@ -17,3 +17,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): The planning review's orphan check looked only at milestone rows and open questions, and missed planned work listed elsewhere in the plan (a table of patterns not yet built), which no milestone owned. It was found later by chance.
   Suggestion: Make the orphan check name every place in the plan or roadmap that lists future work (catalog tables, open questions, risks with mitigations to build), not only milestone rows.
   Sent: no
+
+- 2026-12-01 · P-docs · 0.3.0 · Claude Code · friction
+  What happened (process only): Adopting the doc map on an existing project, the starter README row (what it is, what you need installed, how to run it) was too broad. The "what users need installed" part has its own trigger and urgency (same change, every time a requirement is added or dropped), so it had to be split into its own row. The single table also didn't scale past ~10 rows without grouping.
+  Suggestion: Make "requirements: what users need installed or set up" its own starter row with a same-change trigger, and say in the template that rows may be grouped under headings.
+  Sent: no

@@ -8,7 +8,7 @@ Working agreements for AI agent sessions on this repository. Read this at the st
 
 **AIProjectSetup**: a plugin, guide and pattern library for setting up and running projects with an AI coding agent. Public repo, Apache-2.0.
 
-- Design: [`docs/plan.md`](docs/plan.md). Decisions: [`docs/decisions/`](docs/decisions/). Current state: [`docs/now.md`](docs/now.md).
+- Design: [`docs/plan.md`](docs/plan.md). Decisions: [`docs/decisions/`](docs/decisions/). Current state: [`docs/now.md`](docs/now.md). Where each kind of explanation lives: [`docs/doc-map.md`](docs/doc-map.md).
 - **Load-bearing principle:** *the process lives in the plugin; project facts live in the project.* Skills stay generic and read project-specific details from the project's own files. If a change would bake one project's specifics into a shared skill, it's wrong.
 - **Second principle:** *skills are tool-neutral; tool specifics live in `hosts/<tool>/`.* Nothing in `skills/` or `catalog/` names a specific tool's tools. Refer to the capabilities in [`hosts/CONTRACT.md`](hosts/CONTRACT.md).
 
@@ -31,7 +31,7 @@ Working agreements for AI agent sessions on this repository. Read this at the st
 - A decision is made → write the ADR (or an ADR stub) now, in `docs/decisions/`.
 - A lesson is learned → route it to where the next mistake would happen (test, skill, code comment, this file), not to a lessons file. See plan §6.
 - The project's state changes (next step, blocker, work in flight) → one-line update to `now.md`.
-- Something the user must have installed or set up changes (a new program, account, OS-specific need, or minimum version; or one is dropped) → update the README's **Requirements** list in the same PR. The wrap consistency check confirms it.
+- Writing an explanation → put it where the doc map ([`docs/doc-map.md`](docs/doc-map.md)) says; if no row fits, add one. The map also says which homes a change must keep true (for example, the README **Requirements** list); the wrap checks it.
 - Heavy reading or research → delegate to a subagent and keep only the summary.
 - At a step boundary in a long session → offer to checkpoint and continue in a fresh session.
 
@@ -48,8 +48,8 @@ Commits, PRs and merges happen only as part of a wrap.
 ## Conventions
 
 - **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`…). Branches: `<type>/m<N>-<slug>` (N may be a point milestone like `3.5`, inserted without renumbering later ones).
-- **ADRs** are numbered and append-only: supersede, never rewrite. Format in [`docs/decisions/README.md`](docs/decisions/README.md). Needs an ADR: a new pattern tier change, a new host, a new hook, a packaging or distribution change, anything that changes behavior in existing user projects.
-- **Patterns** have stable IDs (`P-…`). Every pattern gets a guide page in `docs/patterns/`.
+- **ADRs** are numbered and append-only: supersede, never rewrite. What needs one: the doc map's "why" row.
+- **Patterns** have stable IDs (`P-…`). Each has a catalog file and a guide page (doc map).
 - **Don't add** a doc, skill or hook until the need has come up twice.
 - Keep this file under ~150 lines. Checklists that grow belong in skills.
 

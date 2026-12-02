@@ -81,7 +81,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   │   ├── hooks/              # hooks.json + scripts, see §8 (manifest "hooks" field points here)
 │   │   ├── agents/             # subagent definitions (manifest "agents" field lists each file; ADR 0016)
 │   │   ├── settings-templates/ # permission allowlists, plugin auto-enable, status line: written INTO projects by skills (plugins can't ship settings)
-│   │   └── notes.md            # Claude-specific behavior (CLAUDE.md vs AGENTS.md, memory, compaction)
+│   │   └── notes.md            # how Claude Code provides each CONTRACT.md capability (feature + file)
 │   └── codex/                  # STUB in v1: manifest + list of gaps against CONTRACT.md
 ├── maintainer/                 # NOT shipped in the plugin: used only in this repo
 │   └── skills/
@@ -93,9 +93,14 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── patterns/               # one "why" page per pattern (mirrors catalog/patterns)
 │   ├── hosts/                  # per-tool notes: what works where
 │   ├── decisions/              # this repo's own ADRs
+│   ├── milestones/             # one doc per milestone: goal, scope, PR table
+│   ├── ideas/                  # parked ideas, one file each
+│   ├── verification/           # tool behavior checked against docs, with dates
+│   ├── doc-map.md              # this repo's own doc map (P-docs)
 │   ├── now.md                  # this repo's own current state
 │   └── plan.md                 # this file
 ├── scripts/                    # manifest version sync check, packaging
+├── tests/                      # hook tests (tests/hooks/run.sh, this repo's gate)
 └── .github/
     ├── ISSUE_TEMPLATE/process-feedback.yml
     └── workflows/              # CI: manifest sync, link check, skill lint
@@ -107,6 +112,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 <project>/
 ├── CLAUDE.md / AGENTS.md       # generated from interview; lean (~150 lines target)
 ├── docs/now.md                 # current state snapshot
+├── docs/doc-map.md             # where each kind of explanation lives (P-docs)
 ├── docs/decisions/             # ADRs
 ├── docs/milestones/            # if the milestone pattern is enabled
 ├── docs/ideas/                 # if enabled

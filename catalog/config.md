@@ -81,4 +81,4 @@ The threshold is reached when unsent entries reach `threshold_entries`, or the o
 
 1. Add it here: type, default, who reads it. The default must keep existing projects working unchanged.
 2. Add it to the reading skill's table and the pattern's `config:` list, with the same default.
-3. Renaming or removing a key, or changing a default, changes behavior in existing projects: it needs an ADR (`AGENTS.md`).
+3. Renaming or removing a key, or changing a default, changes behavior in existing projects: it needs an ADR ([`docs/decisions/`](../docs/decisions/)).
