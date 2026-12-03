@@ -289,14 +289,14 @@ Adding a tool means copying `hosts/codex/` as a starting point, filling each row
 | `PreCompact` | Prints instructions for the compaction summary (keep the current step, unfiled decisions and lessons, files changed) and a short git snapshot. A command hook can't run the `checkpoint` skill (ADR 0020). |
 | `SessionEnd` | Writes `.setup/local/breadcrumb.json`: time, branch, transcript path, and a minimal git summary. Must finish within the ~1.5 s budget. |
 | `PreToolUse` on `gh pr merge` | Blocks the merge if `now.md` hasn't been updated on this branch and tells Claude to run the wrap steps. |
-| `UserPromptSubmit` | Once per session past ~60% context usage (read from a file the status line writes), suggests checkpoint and continue fresh. |
+| `UserPromptSubmit` | Two flags on context usage (read from a file the status line writes): past 60% suggests checkpoint and continue fresh at the next step boundary; past 90% suggests it now. Each speaks once per climb; thresholds in `context.*` ([ADR 0025](decisions/0025-two-level-context-nudge.md)). |
 
 Runtime, files, the quiet-when-not-set-up rule and the off switch: [ADR 0020](decisions/0020-claude-hook-set.md).
 
 **Other pieces:**
 - **Agents:** a fresh-context reviewer (for ADRs, milestone docs, the wrap consistency pass), and a recovery reader that summarizes a previous transcript into things to file (`aips:recovery-reader`, M3 PR 6; it picks transcripts by time, [ADR 0023](decisions/0023-recovery-reader.md)).
 - **Settings templates** (plugins can't ship settings, so `new-project` / `retrofit` write these into the project with approval): allowlists for read-only and gate commands, plus `permissions.allow` (ADR 0024); no deny rules, and no local commits. Outward-facing commands (`gh issue create`, `gh pr merge`, `gh repo create`) are deliberately *not* allowlisted, so the permission prompt acts as the approval. Project settings also auto-enable the plugin for collaborators (`enabledPlugins`, `extraKnownMarketplaces`; collaborators must trust the folder).
-- **Status line** (also a template): shows `context_window.used_percentage`.
+- **Status line** (also a template, offered with core `P-context`, ADR 0025): shows `context_window.used_percentage` and records it for the nudge.
 - ~~Compaction instructions in `CLAUDE.md`~~: not documented as honored (M0 verification). Compaction is handled by the summary-instructions-before / reload-after hooks instead.
 
 **Wrap offer:** the instructions file and the `wrap` skill description tell Claude to *offer* the wrap when work looks finished or the user signals they're done. It never runs git steps without a yes.
@@ -407,7 +407,7 @@ Sized so each PR can be finished in one session.
 
 **Still open (other tools and ecosystem):**
 - Who maintains the Agent Plugins spec; what OpenAI's portable format requires (M7).
-- Design of the ~60% context nudge (M3).
+- ~~Design of the ~60% context nudge (M3).~~ Two flags, 60% and 90% (ADR 0025).
 - ~~**When ideas get considered.**~~ → reviewed at every milestone planning, with the whole remaining roadmap, and pruned at close: [ADR 0021](decisions/0021-three-states-for-future-work.md), in `P-milestones` and `P-ideas`. The rest (easier intake, flagging, a planning skill) is parked in [`ideas/idea-intake-and-flagging.md`](ideas/idea-intake-and-flagging.md).
 - ~~**A documentation standard from the interview.**~~ → committed as milestone **M3.5** (§14 table): a doc map in every project kind; data projects are an example of project-specific rows ([`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md)).
 
@@ -419,7 +419,7 @@ Nothing is parked here any more (ADR 0021): ideas not yet committed to go in [`i
 
 | Risk | Mitigation |
 |---|---|
-| Hooks and reminders become nagging | Thresholds, snooze, "never" settings; no hook on every turn; feedback on the plugin itself catches this. |
+| Hooks and reminders become nagging | Thresholds, snooze, "never" settings; hooks that run every turn stay silent except at thresholds (the context nudge speaks once per climb, ADR 0025); feedback on the plugin itself catches this. |
 | Plugin updates change behavior in existing projects | Semantic versioning, changelog, version recorded per project, `retrofit` proposes changes instead of applying them. |
 | Instruction files bloat again | Checklists live in skills; size budget enforced by the milestone-close review. |
 | Feedback leaks project details | Stripping step plus the user previewing the text before every send. |

@@ -1,0 +1,8 @@
+{
+  "session_id": "nudge-1",
+  "transcript_path": "/home/u/.claude/projects/p/nudge-1.jsonl",
+  "cwd": "/home/u/p",
+  "permission_mode": "default",
+  "hook_event_name": "UserPromptSubmit",
+  "prompt": "keep going; the \"used_percentage\": 99 here is just text"
+}

@@ -53,6 +53,11 @@ feedback:
 hooks:
   enabled: true                # default true; false turns every hook off
 
+# --- Context nudge (needs the host's status line) ---
+context:
+  nudge_at: 60                 # default 60 (% used): offer checkpoint + fresh session at the next step boundary; off to disable
+  urgent_at: 90                # default 90: offer it now; off to disable
+
 # --- Permissions (host settings answers; the host adapter writes its own file from them) ---
 permissions:
   allow: []                    # extra commands to allow besides read-only and gates, e.g. ["npm run lint *"]

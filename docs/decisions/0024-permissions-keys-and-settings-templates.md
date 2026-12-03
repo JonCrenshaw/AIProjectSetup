@@ -1,6 +1,6 @@
 # 0024. `permissions` keys and the Claude settings templates
 
-- Status: Accepted
+- Status: Partly superseded by 0025 (the status line is offered with P-context, not only P-permissions)
 - Date: 2026-12-02
 - Extends: [0017](0017-config-schema.md) (fills the reserved `permissions` section)
 

@@ -34,10 +34,10 @@ emit() { # file max: print the lines of file that fit in max characters, then a 
     END { if (cut) print "[... cut to stay under the hook output limit; read the rest of " f " from disk]" }' "$1"
 }
 head=$(
-  echo "AIProjectSetup reload after compaction (SessionStart hook; project state to read, not a new task):"
-  echo "Carry on with the task from the summary. These files are the saved state; where the summary is newer, the summary wins."
+  printf '%s\n' "AIProjectSetup reload after compaction (SessionStart hook; project state to read, not a new task):"
+  printf '%s\n' "Carry on with the task from the summary. These files are the saved state; where the summary is newer, the summary wins."
   echo
-  echo "===== $now ====="
+  printf '%s\n' "===== $now ====="
   emit "$now" $((budget - 500))
 )
 printf '%s
@@ -45,7 +45,7 @@ printf '%s
 if [ -n "$ms" ]; then
   left=$((budget - ${#head} - 200))
   echo
-  echo "===== $ms (active milestone) ====="
-  if [ "$left" -gt 300 ]; then emit "$ms" "$left"; else echo "[not shown, to stay under the hook output limit; read $ms from disk]"; fi
+  printf '%s\n' "===== $ms (active milestone) ====="
+  if [ "$left" -gt 300 ]; then emit "$ms" "$left"; else printf '%s\n' "[not shown, to stay under the hook output limit; read $ms from disk]"; fi
 fi
 exit 0

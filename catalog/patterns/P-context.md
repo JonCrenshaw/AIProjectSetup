@@ -6,7 +6,7 @@ summary: Nothing important exists only in the conversation; heavy reading goes t
 skills: [checkpoint]
 capabilities: [Fresh-context subagent, Pre-compaction event, Post-compaction event, Context usage visible]
 requires: [P-capture, P-now]
-config: []
+config: [context.nudge_at, context.urgent_at]
 guide: docs/patterns/P-context.md
 ---
 
@@ -31,7 +31,7 @@ Milestone docs size steps so each fits one session.
 ## With host capabilities
 - **Fresh-context subagent:** where heavy reading goes.
 - **Pre-compaction event:** checkpoint before summarization. **Post-compaction event:** reload `now.md` and the milestone doc after.
-- **Context usage visible:** show usage, and nudge before quality drops.
+- **Context usage visible:** show usage, and nudge before quality drops: at `context.nudge_at` (default 60%) offer to checkpoint and continue fresh at the next step boundary; at `context.urgent_at` (default 90%) offer it now. Each flag speaks once per climb ([`config.md`](../config.md), ADR 0025). Where the host shows usage through a project settings file (a status line), `new-project` offers it for every project, since this pattern is core.
 - Fallback: the instructions above, plus step sizing.
 
 ## Signals to add it

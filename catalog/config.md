@@ -22,7 +22,7 @@ Written by `new-project`. They record how the project was set up; only `project.
 |---|---|---|---|
 | `plugin_version` | string (semver) | none: set up before config existed, or by hand | `retrofit` (M6), to suggest upgrades |
 | `patterns` | list of pattern IDs | none: treat as core patterns only | `retrofit` (M6); `new-project`; `wrap` (step 5 adds `P-gates`) |
-| `hosts` | list of host adapter names (`hosts/<name>/`), e.g. `claude` | none: unknown | `new-project` (step 10: shim instructions file and, with `P-permissions`, host settings files from each adapter) |
+| `hosts` | list of host adapter names (`hosts/<name>/`), e.g. `claude` | none: unknown | `new-project` (step 10: shim instructions file and, with `P-permissions`, host settings files from each adapter, or a status-line-only settings file with `P-context`) |
 | `project.kind` | `code` · `non-code` | `code` | `new-project` (pattern choice); `retrofit` (M6) |
 | `project.team` | `solo` · `shared` | `solo` | `new-project` (pattern choice); `retrofit` (M6) |
 | `project.remote` | `local` · `private` · `public` | none: not decided | `new-project` (step 1 asks it); `wrap` (settled before step 1, carried out in step 7: offers to create a missing remote with this visibility, or stops after the commit for `local`) · `P-wrap` |
@@ -70,6 +70,15 @@ The threshold is reached when unsent entries reach `threshold_entries`, or the o
 | Key | Type | Default | Read by |
 |---|---|---|---|
 | `hooks.enabled` | boolean | `true` | Claude hooks (M3, ADR 0020): `false` makes every hook exit silently |
+
+### Context
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `context.nudge_at` | integer 1–100, or `off` | `60` | Claude context nudge hook (ADR 0025): past this % of context used, offer to checkpoint and continue fresh at the next step boundary · `P-context` |
+| `context.urgent_at` | integer 1–100, or `off` | `90` | Claude context nudge hook (ADR 0025): past this %, offer to checkpoint now · `P-context` |
+
+Each flag speaks once as usage climbs past it, and again after usage falls back (compaction) and climbs again. An unreadable value turns that flag off. The nudge needs a host that shows context usage (on Claude, the project's status line script).
 
 ### Permissions
 
