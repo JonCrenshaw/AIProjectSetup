@@ -77,8 +77,9 @@ The threshold is reached when unsent entries reach `threshold_entries`, or the o
 |---|---|---|---|
 | `context.nudge_at` | integer 1–100, or `off` | `60` | Claude context nudge hook (ADR 0025): past this % of context used, offer to checkpoint and continue fresh at the next step boundary · `P-context` |
 | `context.urgent_at` | integer 1–100, or `off` | `90` | Claude context nudge hook (ADR 0025): past this %, offer to checkpoint now · `P-context` |
+| `context.window` | integer (tokens) | `200000`, or `1000000` once usage passes 200000 | Claude context nudge hook (ADR 0026): the window size used to turn the transcript's token count into a %, where no status line runs (the desktop app). Set `1000000` for 1M-token models · `P-context` |
 
-Each flag speaks once as usage climbs past it, and again after usage falls back (compaction) and climbs again. An unreadable value turns that flag off. The nudge needs a host that shows context usage (on Claude, the project's status line script).
+Each flag speaks once as usage climbs past it, and again after usage falls back (compaction) and climbs again. An unreadable value turns that flag off. On Claude the nudge reads the project's status line record, or the session transcript where no status line runs (ADR 0026).
 
 ### Permissions
 

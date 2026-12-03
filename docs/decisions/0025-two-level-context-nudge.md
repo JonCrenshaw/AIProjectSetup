@@ -1,6 +1,6 @@
 # 0025. Two-level context nudge, and the status line with `P-context`
 
-- Status: Accepted
+- Status: Partly superseded by 0026 (the nudge also reads the transcript where no status line runs)
 - Date: 2026-12-02
 - Partly supersedes: [0020](0020-claude-hook-set.md) (the `UserPromptSubmit` row: "once per `session_id`, past the threshold") and [0024](0024-permissions-keys-and-settings-templates.md) (the status line offered only with `P-permissions`)
 

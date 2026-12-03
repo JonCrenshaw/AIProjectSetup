@@ -1,4 +1,4 @@
-# PreToolUse (Bash) merge guard (ADR 0020): block `gh pr merge` until the wrap has updated
+# PreToolUse (Bash or PowerShell tool) merge guard (ADR 0020): block `gh pr merge` until the wrap has updated
 # paths.now on the branch. Exit 2 blocks, with the reason on stderr for Claude; exit 0 allows.
 # hooks.json only starts it for `gh pr merge` (`if`), but it checks the command itself too.
 # Runs git at the top level of the input's cwd (a worktree session's checkout).
