@@ -283,6 +283,59 @@ check "statusline: pretty-printed input" eval 'ok && [ "$out" = "Sonnet · conte
 sl ''
 check "statusline: empty input still prints a line" eval 'ok && [ "$out" = "context --" ]'
 
+
+# Status line record for the nudge (ADR 0025): the script copied into a project's .claude/.
+slp() { # json → runs the project's copy; $out, $code; $rec = what it recorded
+  out=$(printf '%s' "$1" | ${AIPS_SH:-sh} "$dir/.claude/statusline.sh" 2>&1); code=$?
+  rec=$(cat "$dir/.setup/local/context.json" 2>/dev/null)
+}
+sljson() { printf '{"session_id":"%s","model":{"display_name":"M"},"context_window":{"used_percentage":%s}}' "$1" "$2"; }
+copy_sl() { mkdir -p .claude && cp "$tpl/statusline.sh" .claude/statusline.sh; }
+
+new_repo; copy_sl; slp "$(sljson s1 61.5)"
+check "statusline: no .setup/ → prints, records nothing" eval 'ok && [ "$out" = "M · context 61%" ] && [ ! -e .setup ]'
+new_repo setup; copy_sl; slp "$(sljson s1 61.5)"
+check "statusline: records session and whole %" eval 'ok && [ "$out" = "M · context 61%" ] && [ "$rec" = "{\"session_id\":\"s1\",\"used_percentage\":61}" ] && [ -z "$(ls .setup/local | grep -v "^context.json$")" ]'
+new_repo setup; copy_sl; slp "$(sljson s1 61)"; slp '{"session_id":"s1","context_window":{"used_percentage":null}}'
+check "statusline: null % keeps the last record" eval 'ok && [ "$out" = "context --" ] && printf "%s" "$rec" | grep -q "\"used_percentage\":61"'
+
+# --- UserPromptSubmit context nudge (ADR 0025) ---
+ctx() { mkdir -p .setup/local; printf '{"session_id":"%s","used_percentage":%s}\n' "$1" "$2" > .setup/local/context.json; }
+nudge() { run context-nudge user-prompt-submit.json; }
+
+new_repo; nudge
+check "nudge: quiet without .setup/" silent
+new_repo setup; nudge
+check "nudge: quiet with no record" eval 'silent && [ ! -e .setup/local/nudge.json ]'
+new_repo setup; ctx nudge-1 59; nudge
+check "nudge: quiet below 60%" silent
+new_repo setup; ctx other 75; nudge
+check "nudge: ignores another session's record" silent
+new_repo setup; ctx nudge-1 63; nudge; first=$out; nudge
+check "nudge: once at 60%, not again at the same level" eval 'ok && [ -z "$out" ] && printf "%s" "$first" | grep -q "63% full (past the 60% mark)" && printf "%s" "$first" | grep -q "Finish the current step"'
+new_repo setup; ctx nudge-1 63; nudge; ctx nudge-1 75; nudge; second=$out; ctx nudge-1 91; nudge; third=$out; ctx nudge-1 97; nudge
+check "nudge: second flag at 90%, then quiet" eval 'ok && [ -z "$second" ] && [ -z "$out" ] && printf "%s" "$third" | grep -q "91% full (past the 90% mark)" && printf "%s" "$third" | grep -q "checkpoint now"'
+new_repo setup; ctx nudge-1 95; nudge
+check "nudge: jumping past 90% gives only the urgent message" eval 'ok && has "past the 90% mark" && hasnt "60% mark"'
+new_repo setup; ctx nudge-1 92; nudge; ctx nudge-1 20; nudge; low=$out; ctx nudge-1 65; nudge
+check "nudge: falls back after compaction, nudges again on the next climb" eval 'ok && [ -z "$low" ] && has "past the 60% mark"'
+new_repo setup; ctx nudge-1 92; nudge; ctx nudge-1 70; nudge; mid=$out; ctx nudge-1 90; nudge
+check "nudge: drop from 90s to 70s re-arms only the urgent flag" eval 'ok && [ -z "$mid" ] && has "past the 90% mark"'
+new_repo setup; printf 'context:\n  nudge_at: 40\n  urgent_at: 75  # earlier\n' >> .setup/config.yml; ctx nudge-1 45; nudge
+check "nudge: reads context.nudge_at" eval 'ok && has "past the 40% mark"'
+new_repo setup; printf 'context:\n  nudge_at: off\n' >> .setup/config.yml; ctx nudge-1 70; nudge; quiet=$out; ctx nudge-1 93; nudge
+check "nudge: nudge_at off → only the 90% flag" eval 'ok && [ -z "$quiet" ] && has "past the 90% mark"'
+new_repo setup; printf 'context:\n  nudge_at: off\n  urgent_at: off\n' >> .setup/config.yml; ctx nudge-1 99; nudge
+check "nudge: both off → silent" silent
+new_repo setup; printf 'context:\n  nudge_at: lots\n' >> .setup/config.yml; ctx nudge-1 70; nudge
+check "nudge: unreadable value turns that flag off, no error" silent
+new_repo setup; printf 'hooks:\n  enabled: false\n' >> .setup/config.yml; ctx nudge-1 95; nudge
+check "nudge: hooks.enabled false → silent" silent
+
+# Round trip: status line records, hook nudges.
+new_repo setup; copy_sl; slp "$(sljson nudge-1 66.2)"; nudge
+check "round trip: status line record → nudge" eval 'ok && has "66% full"'
+
 out=$(sed -n '/"allow"/,/\]/p' "$tpl/settings.json"); code=0
 check "settings: allowlist has nothing outward-facing or committing" eval '[ -n "$out" ] && ! printf "%s" "$out" | grep -Eq " push|git merge[ )]|pr (merge|create|comment|review|close|edit)|release|publish|issue|repo (create|edit|delete)|commit|checkout|reset|rebase|delete|gh api|\((git|gh) \*|Bash\(\*|Bash\)"'
 out=$(cat "$tpl/settings.json"); code=0

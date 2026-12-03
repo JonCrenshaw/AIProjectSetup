@@ -27,15 +27,15 @@ status=$(git status --short 2>/dev/null)
 n=$(printf '%s' "$status" | grep -c .)
 
 echo
-echo "Git snapshot at compaction (${trigger:-unknown} trigger):"
-echo "- Branch: ${branch:-unknown}"
+printf '%s\n' "Git snapshot at compaction (${trigger:-unknown} trigger):"
+printf '%s\n' "- Branch: ${branch:-unknown}"
 if [ "$n" -eq 0 ]; then
-  echo "- Working tree clean"
+  printf '%s\n' "- Working tree clean"
 else
-  echo "- $n uncommitted file(s):"
+  printf '%s\n' "- $n uncommitted file(s):"
   printf '%s\n' "$status" | sed -n '1,20s/^/    /p'
-  [ "$n" -gt 20 ] && echo "    … and $((n - 20)) more"
+  [ "$n" -gt 20 ] && printf '%s\n' "    … and $((n - 20)) more"
 fi
 log=$(git log -3 --format='    %h %s' 2>/dev/null)
-[ -n "$log" ] && { echo "- Last commits:"; printf '%s\n' "$log"; }
+[ -n "$log" ] && { printf '%s\n' "- Last commits:"; printf '%s\n' "$log"; }
 exit 0

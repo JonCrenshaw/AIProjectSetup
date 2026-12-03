@@ -22,3 +22,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): Adopting the doc map on an existing project, the starter README row (what it is, what you need installed, how to run it) was too broad. The "what users need installed" part has its own trigger and urgency (same change, every time a requirement is added or dropped), so it had to be split into its own row. The single table also didn't scale past ~10 rows without grouping.
   Suggestion: Make "requirements: what users need installed or set up" its own starter row with a same-change trigger, and say in the template that rows may be grouped under headings.
   Sent: no
+
+- 2026-12-02 · P-start · 0.3.0 · Claude Code · bug
+  What happened (process only): A session was paused and resumed in the desktop app with its work still uncommitted (the user was about to approve a wrap). The resume ran the session-start status, which found a session-end record newer than the state file with uncommitted files and reported a "possible missed wrap", pointing at a transcript with a different session id. Nothing had been missed; the session doing the work was the one reading the warning.
+  Suggestion: On a resume, don't call it a missed wrap when the uncommitted work is on the current branch and the session is resuming (or word it as "uncommitted work from before the pause"); check whether a resumed session keeps its session id so the record can be matched.
+  Sent: no

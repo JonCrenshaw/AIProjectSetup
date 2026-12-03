@@ -4,7 +4,7 @@ title: Permission allowlist template
 tier: recommended
 summary: Read-only and gate commands run without a prompt; outward-facing commands are left off the allowlist on purpose, so the prompt is the approval.
 skills: [new-project]
-capabilities: [Permission model, Context usage visible]
+capabilities: [Permission model]
 requires: []
 config: [permissions.allow, permissions.auto_enable, gates]
 guide: docs/patterns/P-permissions.md
@@ -30,7 +30,6 @@ Tools with no permission model, or users who prefer to approve every command. Th
 
 ## With host capabilities
 - **Permission model:** the host adapter supplies the allowlist file in the tool's own format and says where it goes and how to build it.
-- **Context usage visible:** where the host shows context usage through a project settings file (a status line), the adapter's settings template carries it too, offered in the same interview step.
 - Fallback: none. Without a permission model the tool either asks for everything or nothing, and the instructions file carries the rule alone.
 
 ## Signals to add it

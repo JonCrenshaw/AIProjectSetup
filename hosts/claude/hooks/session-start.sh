@@ -21,11 +21,11 @@ if [ -n "$in_git" ]; then
   uncommitted=$(git status --porcelain 2>/dev/null | grep -c .)
 fi
 
-echo "AIProjectSetup status (SessionStart hook; input for the start steps, not a task):"
+printf '%s\n' "AIProjectSetup status (SessionStart hook; input for the start steps, not a task):"
 if [ -n "$in_git" ]; then
   line="- Branch: ${branch:-unknown}"
   [ "$uncommitted" -gt 0 ] && line="$line · $uncommitted uncommitted file(s)"
-  echo "$line"
+  printf '%s\n' "$line"
 fi
 
 # now.md: when it last changed, and work since then.
@@ -38,15 +38,15 @@ if [ -f "$now" ]; then
     [ -n "$now_commit" ] && now_epoch=$(git log -1 --format=%ct "$now_commit")
   fi
   if [ -n "$now_dirty" ]; then
-    echo "- $now: changed and not yet committed"
+    printf '%s\n' "- $now: changed and not yet committed"
   elif [ "$now_epoch" -gt 0 ]; then
     days=$(( ( $(date +%s) - now_epoch ) / 86400 ))
     since=$(git rev-list --count "$now_commit..HEAD" 2>/dev/null || echo 0)
     line="- $now: last committed $days day(s) ago"
     [ "$since" -gt 0 ] && line="$line; $since commit(s) on this branch since then"
-    echo "$line"
+    printf '%s\n' "$line"
   else
-    echo "- $now: never committed"
+    printf '%s\n' "- $now: never committed"
   fi
 fi
 
@@ -60,14 +60,14 @@ if [ -f "$bc" ] && [ -f "$now" ] && [ -z "$now_dirty" ]; then
   b_dirty=$(aips_json_num uncommitted "$b")
   if [ "${b_epoch:-0}" -gt "$now_epoch" ] &&
      { [ "${b_dirty:-0}" -gt 0 ] || [ "${b_head:-0}" -gt "$now_epoch" ]; }; then
-    echo "- Possible missed wrap: the last session (ended $(aips_json_str time "$b") on $(aips_json_str branch "$b")) left work newer than $now: ${b_dirty:-0} uncommitted file(s) at exit$( [ "${b_head:-0}" -gt "$now_epoch" ] && echo ', commits after the last now.md change')."
-    echo "  Its transcript: $(aips_json_unescape "$(aips_json_str transcript_path "$b")")"
-    echo "  Offer a recovery checkpoint (start step 3)."
+    printf '%s\n' "- Possible missed wrap: the last session (ended $(aips_json_str time "$b") on $(aips_json_str branch "$b")) left work newer than $now: ${b_dirty:-0} uncommitted file(s) at exit$( [ "${b_head:-0}" -gt "$now_epoch" ] && echo ', commits after the last now.md change')."
+    printf '%s\n' "  Its transcript: $(aips_json_unescape "$(aips_json_str transcript_path "$b")")"
+    printf '%s\n' "  Offer a recovery checkpoint (start step 3)."
   fi
 fi
 
 # Slot for the unsent-feedback count (M4).
 
 tp=$(aips_json_unescape "$(aips_json_str transcript_path)")
-[ -n "$tp" ] && echo "- This session's transcript: $tp"
+[ -n "$tp" ] && printf '%s\n' "- This session's transcript: $tp"
 exit 0
