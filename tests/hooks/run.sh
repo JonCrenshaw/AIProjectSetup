@@ -182,12 +182,12 @@ check "reload: no now.md → quiet" silent
 mkdir -p "$work/bin"
 printf '#!/bin/sh\necho "$*" >> "%s/gh.log"\n[ -n "$GH_OUT" ] && echo "$GH_OUT"\nexit "${GH_EXIT:-0}"\n' "$work" > "$work/bin/gh"
 chmod +x "$work/bin/gh"
-guard() { # command (shell text) → $out, $code; the input JSON is built like Claude Code's
+guard() { # command (shell text) → $out, $code; the input JSON is built like Claude Code's ($TOOL, default Bash)
   c=$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g' | awk 'NR > 1 { printf "\\n" } { printf "%s", $0 }')
-  printf '{"session_id":"s","cwd":"%s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s","description":"d"}}\n' "$dir" "$c" > "$work/in.json"
+  printf '{"session_id":"s","cwd":"%s","hook_event_name":"PreToolUse","tool_name":"%s","tool_input":{"command":"%s","description":"d"}}\n' "$dir" "${TOOL:-Bash}" "$c" > "$work/in.json"
   rm -f "$work/gh.log"
   out=$(GH_OUT="${GH_OUT-}" GH_EXIT="${GH_EXIT-}" PATH="$work/bin:$PATH" CLAUDE_PROJECT_DIR="$dir" ${AIPS_SH:-sh} "$hooks/merge-guard.sh" < "$work/in.json" 2>&1); code=$?
-  unset GH_OUT GH_EXIT # sh keeps assignments made before a function call
+  unset GH_OUT GH_EXIT TOOL # sh keeps assignments made before a function call
 }
 blocked() { [ "$code" -eq 2 ] && has "merge guard" && has "wrap"; }
 feature() { # [touch]: on branch feat/x with one commit; "touch" also commits a now.md change
@@ -231,6 +231,11 @@ for c in "gh pr view 5" "echo \"gh pr merge\"" "git commit -m 'run gh pr merge l
 done
 out=$bad code=0
 check "guard: ignores look-alike commands" eval '[ -z "$bad" ]'
+
+new_repo setup; feature; TOOL=PowerShell guard "Set-Location \$env:TEMP; & gh.exe pr merge --squash"
+check "guard: blocks a PowerShell-tool merge (call operator, gh.exe)" blocked
+out=$(cat "$hooks/hooks.json"); code=0
+check "guard: hooks.json runs it for both the Bash and PowerShell tools" eval 'has "\"matcher\": \"Bash|PowerShell\"" && has "Bash(gh pr merge \*)" && has "PowerShell(gh pr merge \*)"'
 
 new_repo setup; feature; guard "git add \"f\" && gh pr merge -t \"a b\""
 check "guard: text between two quoted strings is not taken as quoted" blocked
@@ -332,6 +337,27 @@ check "nudge: unreadable value turns that flag off, no error" silent
 new_repo setup; printf 'hooks:\n  enabled: false\n' >> .setup/config.yml; ctx nudge-1 95; nudge
 check "nudge: hooks.enabled false → silent" silent
 
+# No status line (desktop app): the % comes from the transcript's last usage block (ADR 0026).
+tnudge() { # input tokens (input + cache read) [config lines]: transcript of two assistant turns
+  printf '{"type":"assistant","message":{"usage":{"input_tokens":5,"cache_read_input_tokens":1000,"output_tokens":9}}}\n' > "$work/t.jsonl"
+  printf '{"type":"assistant","message":{"usage":{"input_tokens":2,"cache_creation_input_tokens":%s,"cache_read_input_tokens":%s,"output_tokens":7}}}\n' "$1" "$2" >> "$work/t.jsonl"
+  printf '{"session_id":"nudge-1","transcript_path":"%s","hook_event_name":"UserPromptSubmit","prompt":"go"}\n' "$work/t.jsonl" > "$work/in.json"
+  out=$(CLAUDE_PROJECT_DIR="$dir" ${AIPS_SH:-sh} "$hooks/context-nudge.sh" < "$work/in.json" 2>&1); code=$?
+}
+new_repo setup; tnudge 1000 120000
+check "transcript: 121,002 of 200k → 60% flag" eval 'ok && has "60% full (past the 60% mark)"'
+new_repo setup; tnudge 1000 100000
+check "transcript: below 60% → silent" silent
+new_repo setup; tnudge 0 450000
+check "transcript: past 200k with no window key → reads it as 1M (45%, silent)" silent
+new_repo setup; printf 'context:\n  window: 1000000\n' >> .setup/config.yml; tnudge 0 650000
+check "transcript: reads context.window" eval 'ok && has "65% full"'
+new_repo setup; ctx nudge-1 30; tnudge 0 190000
+check "transcript: a status line record for this session wins" silent
+new_repo setup; printf '{"session_id":"nudge-1","transcript_path":"%s/none.jsonl"}\n' "$work" > "$work/in.json"
+out=$(CLAUDE_PROJECT_DIR="$dir" ${AIPS_SH:-sh} "$hooks/context-nudge.sh" < "$work/in.json" 2>&1); code=$?
+check "transcript: missing file → silent" silent
+
 # Round trip: status line records, hook nudges.
 new_repo setup; copy_sl; slp "$(sljson nudge-1 66.2)"; nudge
 check "round trip: status line record → nudge" eval 'ok && has "66% full"'
@@ -340,6 +366,11 @@ out=$(sed -n '/"allow"/,/\]/p' "$tpl/settings.json"); code=0
 check "settings: allowlist has nothing outward-facing or committing" eval '[ -n "$out" ] && ! printf "%s" "$out" | grep -Eq " push|git merge[ )]|pr (merge|create|comment|review|close|edit)|release|publish|issue|repo (create|edit|delete)|commit|checkout|reset|rebase|delete|gh api|\((git|gh) \*|Bash\(\*|Bash\)"'
 out=$(cat "$tpl/settings.json"); code=0
 check "settings: no deny rules; status line runs the copied script" eval 'hasnt "\"deny\"" && has ".claude/statusline.sh"'
+
+# Line endings: a CRLF script fails under dash ("word unexpected"). Windows editors and Python's
+# open(..., 'w') write CRLF, and .gitattributes only fixes it at commit, not in the working copy.
+out=$(grep -l "$(printf '\r')" "$hooks"/* "$tpl"/* "$root"/tests/hooks/*.sh "$root"/tests/hooks/fixtures/* 2>/dev/null); code=0
+check "line endings: hook, template and test files are LF" eval '[ -z "$out" ]'
 
 # Timing: SessionEnd has a ~1.5 s budget.
 new_repo setup; t0=$(date +%s)

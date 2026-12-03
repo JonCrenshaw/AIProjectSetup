@@ -2,6 +2,15 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.4.0 (2026-12-03)
+
+- **Claude hooks** (ADR 0020; quiet in projects without `.setup/config.yml`): a short status at session start; a session-end record in `.setup/local/breadcrumb.json`; summary instructions and a git snapshot before compaction, and `now.md` plus the active milestone reloaded after it; a merge guard that blocks `gh pr merge` (from the Bash or PowerShell tool) until `now.md` has changed on the branch.
+- **Missed-wrap recovery:** the `aips:recovery-reader` agent reads the transcripts written since `now.md` last changed and proposes what to file; `start` uses it on Claude (ADR 0023).
+- **Context nudge:** offers a checkpoint and a fresh session at `context.nudge_at` (60%) and `context.urgent_at` (90%), from the status line's record or, where no status line runs (the desktop app), the session transcript over `context.window` (ADR 0025, 0026).
+- **Claude settings templates:** `new-project` writes `.claude/settings.json` (allowlist without outward-facing commands, plugin auto-enable, status line) and `statusline.sh`; `permissions` keys in `.setup/config.yml` (ADR 0024).
+- Documentation standard: a doc map, as core pattern `P-docs` (ADR 0022), and three states for future work (ADR 0021).
+- From the live end-to-end run (`docs/verification/m3-end-to-end.md`): the merge guard's PowerShell coverage, the nudge's transcript fallback, and a line-ending check in the hook tests.
+
 ## 0.3.0 (2026-11-30)
 
 - **`new-project`** asks where the repository will live (`project.remote`: local, private or public) and writes a `.gitattributes` that keeps LF line endings on every OS.

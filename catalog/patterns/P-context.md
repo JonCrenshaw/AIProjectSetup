@@ -6,7 +6,7 @@ summary: Nothing important exists only in the conversation; heavy reading goes t
 skills: [checkpoint]
 capabilities: [Fresh-context subagent, Pre-compaction event, Post-compaction event, Context usage visible]
 requires: [P-capture, P-now]
-config: [context.nudge_at, context.urgent_at]
+config: [context.nudge_at, context.urgent_at, context.window]
 guide: docs/patterns/P-context.md
 ---
 

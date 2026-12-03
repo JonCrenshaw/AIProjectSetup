@@ -53,10 +53,11 @@ feedback:
 hooks:
   enabled: true                # default true; false turns every hook off
 
-# --- Context nudge (needs the host's status line) ---
+# --- Context nudge ---
 context:
   nudge_at: 60                 # default 60 (% used): offer checkpoint + fresh session at the next step boundary; off to disable
   urgent_at: 90                # default 90: offer it now; off to disable
+  # window: 1000000            # context window in tokens, used where no status line runs; default 200000 (1000000 once usage passes it); set 1000000 for 1M models
 
 # --- Permissions (host settings answers; the host adapter writes its own file from them) ---
 permissions:
