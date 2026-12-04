@@ -2,6 +2,10 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.4.1 (2026-12-03)
+
+- **Context nudge measures against where compaction starts**, not a fixed 200k window: the model recorded at session start (near 400k for models with a native 1M window, else 200k), or `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; `context.window` still overrides. Flags read "N% of the way to automatic compaction" (ADR 0027). In a 1M session the 60% flag no longer comes at about 120k.
+
 ## 0.4.0 (2026-12-03)
 
 - **Claude hooks** (ADR 0020; quiet in projects without `.setup/config.yml`): a short status at session start; a session-end record in `.setup/local/breadcrumb.json`; summary instructions and a git snapshot before compaction, and `now.md` plus the active milestone reloaded after it; a merge guard that blocks `gh pr merge` (from the Bash or PowerShell tool) until `now.md` has changed on the branch.

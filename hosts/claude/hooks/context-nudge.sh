@@ -1,9 +1,10 @@
-# UserPromptSubmit: context nudge (ADR 0020, 0025, 0026). Reads the context used % that the
+# UserPromptSubmit: context nudge (ADR 0020, 0025, 0026, 0027). Reads the context used % that the
 # project's status line records in .setup/local/context.json, or, where no status line runs (the
 # desktop app), works it out from the session transcript: the last assistant message's input
-# tokens (input + cache creation + cache read) over context.window (default 200000, raised to
-# 1000000 once usage passes it while the key is unset). At two levels it tells Claude to offer
-# a checkpoint and a fresh session: context.nudge_at (default 60: at the next step boundary)
+# tokens (input + cache creation + cache read) over where compaction starts: context.window,
+# else CLAUDE_CODE_AUTO_COMPACT_WINDOW, else by the model session-start.sh recorded (near 400k
+# for models with a native 1M window, else 200k), raised to 1000000 once usage passes it.
+# At two levels it tells Claude to offer a checkpoint and a fresh session: context.nudge_at (default 60: at the next step boundary)
 # and context.urgent_at (default 90: now). Each level speaks once as usage climbs past it;
 # the level reached is kept per session_id in .setup/local/nudge.json. When usage falls back
 # (after compaction), the stored level falls with it, so a later climb nudges again.
@@ -17,6 +18,26 @@ aips_start
 
 sid=$(aips_json_str session_id)
 [ -n "$sid" ] || exit 0
+# tokens_of VALUE: a token count from digits or digits with a K/M suffix; empty otherwise.
+tokens_of() {
+  case $1 in
+    ''|*[!0-9kKmM]*|[!0-9]*) ;;
+    *[kK]) n=${1%?}; case $n in *[!0-9]*) ;; *) printf '%s' $((n * 1000)) ;; esac ;;
+    *[mM]) n=${1%?}; case $n in *[!0-9]*) ;; *) printf '%s' $((n * 1000000)) ;; esac ;;
+    *[!0-9]*) ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
+# compact_for MODEL: where Claude Code compacts by default for this model (model-config
+# docs, 2026-12-03): near 400k for the families with a native 1M window, else 200k.
+compact_for() {
+  case $1 in
+    *fable*|*claude-sonnet-[5-9]*|*claude-haiku-5-[5-9]*|*claude-haiku-[6-9]*|\
+    *claude-opus-4-[7-9]*|*claude-opus-[5-9]*) printf '400000' ;;
+    *) printf '200000' ;;
+  esac
+}
+
 pct=
 if [ -f .setup/local/context.json ]; then
   rec=$(cat .setup/local/context.json)
@@ -32,9 +53,14 @@ if [ -z "$pct" ]; then
   tokens=$(( tokens + $(aips_json_num cache_creation_input_tokens "$u") + 0 ))
   tokens=$(( tokens + $(aips_json_num cache_read_input_tokens "$u") + 0 ))
   [ "$tokens" -gt 0 ] || exit 0
+  # 100% = where compaction starts (ADR 0027): context.window, else the user's compaction
+  # window, else by model (last one session-start.sh recorded), else 200000.
   window=$(aips_config context window '')
-  case $window in
-    ''|*[!0-9]*) window=200000; [ "$tokens" -gt "$window" ] && window=1000000 ;;
+  case $window in ''|*[!0-9]*)
+    window=$(tokens_of "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-}")
+    [ -n "$window" ] || window=$(compact_for "$(aips_json_str model "$(cat .setup/local/model.json 2>/dev/null)")")
+    # Past it: the compaction point was raised some other way (/autocompact).
+    [ "$tokens" -gt "$window" ] && [ "$window" -lt 1000000 ] && window=1000000 ;;
   esac
   [ "$window" -gt 0 ] || exit 0
   pct=$(( tokens * 100 / window ))
@@ -72,8 +98,8 @@ printf '{"session_id":"%s","level":%s}\n' "$sid" "$level" > "$tmp" &&
 
 [ "$level" -gt "$prev" ] || exit 0
 if [ "$level" -eq 2 ]; then
-  printf '%s\n' "AIProjectSetup context nudge: context is ${pct}% full (past the ${urgent_at}% mark), so automatic compaction may come soon. Before more work, tell the user and offer to checkpoint now (the checkpoint skill) and continue in a fresh session; carry on with their message unless they choose to checkpoint."
+  printf '%s\n' "AIProjectSetup context nudge: context is ${pct}% of the way to automatic compaction (past the ${urgent_at}% mark), so automatic compaction may come soon. Before more work, tell the user and offer to checkpoint now (the checkpoint skill) and continue in a fresh session; carry on with their message unless they choose to checkpoint."
 else
-  printf '%s\n' "AIProjectSetup context nudge: context is ${pct}% full (past the ${nudge_at}% mark). Finish the current step, then tell the user and offer to checkpoint and continue in a fresh session. Mention it once; don't interrupt the step."
+  printf '%s\n' "AIProjectSetup context nudge: context is ${pct}% of the way to automatic compaction (past the ${nudge_at}% mark). Finish the current step, then tell the user and offer to checkpoint and continue in a fresh session. Mention it once; don't interrupt the step."
 fi
 exit 0
