@@ -3,7 +3,7 @@ id: P-feedback
 title: Process feedback capture
 tier: core
 summary: Friction with the process is logged locally and silently, tagged by pattern ID, and offered for sending (with preview and approval) when a threshold is reached.
-skills: [wrap]
+skills: [start, wrap, send-feedback]
 capabilities: [Session-start event]
 requires: []
 config: [feedback.mode, feedback.threshold_entries, feedback.threshold_days, paths.feedback]
@@ -17,11 +17,11 @@ guide: docs/patterns/P-feedback.md
 The plugin should improve from real use, but a feedback command nobody remembers never runs (ADR 0011). Feedback is public, so it describes the process, never the project (ADR 0014).
 
 ## When you don't need it
-Opt out at setup (`feedback.mode: never`). Confidential or employer projects use `private`: entries stay local and are never sent.
+Opt out at setup (`feedback.mode: never`: nothing is logged). Confidential or employer projects use `private`: entries are logged but never offered or sent.
 
 ## Implementation
 - Default path `.setup/feedback.md`, committed (it's about the process).
-- `feedback.mode`: `threshold` (default) · `ask-every-wrap` · `private` · `never`.
+- `feedback.mode`: `threshold` (default) · `ask-every-wrap` (wrap also offers whenever there's at least one unsent entry) · `private` (logged, never sent) · `never` (not logged).
 - Threshold: `feedback.threshold_entries` (default 5) unsent entries, or `feedback.threshold_days` (default 30) since the oldest.
 - Entry format:
 
@@ -36,7 +36,16 @@ Entries from the `new-project` retrospective use `new-project.<step>` (the inter
 
 Template (log header): [`templates/feedback.md`](../templates/feedback.md).
 
-Sending is the `send-feedback` skill (M4). Until it exists, the wrap only captures.
+### Counting (ADR 0029)
+An unsent entry is a line that is exactly `  Sent: no` (two-space indent, nothing after it) **after the `## Entries` heading**. The format example in the log's header sits above that heading, and an entry's text can only quote the phrase inline, so neither counts. The oldest unsent entry's date is on the `- YYYY-MM-DD ·` line that opens it. `start`, `wrap` and the session-start event all use this rule.
+
+### Offer and snooze
+- `start` and the session-start event offer to send at the threshold. `wrap` offers at the threshold, or in `ask-every-wrap` mode whenever there's at least one unsent entry. Never in `private` or `never` mode, and not while snoozed.
+- **"Not now"** writes `.setup/local/feedback.json` (per machine, gitignored): `{"snoozed": "YYYY-MM-DD", "unsent": <count now>}`. The snooze ends when the unsent count rises above `unsent` (a new entry), or `feedback.threshold_days` after `snoozed`.
+- **"Never"** offers to set `feedback.mode: private`, with the user's yes: entries are still logged, never offered. `never` is for not logging at all.
+
+### Sending
+The `send-feedback` skill: rewrites project details into generic wording, shows the exact final text, and creates one public issue in the plugin manifest's `repository`, laid out like the `process-feedback` issue form renders, with no label. Without the PR host's tool it gives a prefilled form link (or the form link and text to paste, past 6,000 characters). Sent entries are marked in place: `  Sent: yes · <issue link> · YYYY-MM-DD`. A send deletes the snooze file.
 
 ## With host capabilities
 - **Session-start event:** raise the send offer at the threshold, covering sessions that never wrap.

@@ -79,6 +79,7 @@ In the desktop app, use **+** → **Plugins** → **Manage plugins**.
 - `/aips:new-project`: setup interview for a new, empty project.
 - `/aips:start`, `/aips:checkpoint`, `/aips:wrap`: start, save and finish a session.
 - `/aips:adr`, `/aips:lesson`: record a decision; route a lesson to where it belongs.
+- `/aips:send-feedback`: send the project's process feedback here as one public issue, after you approve the exact text. `start` and `wrap` offer it when enough has built up.
 
 This is early and changing; see [`docs/now.md`](docs/now.md) for current status. Install steps follow the [Claude Code plugin docs](https://code.claude.com/docs/en/discover-plugins); check there if a menu has moved.
 
