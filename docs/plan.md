@@ -223,7 +223,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 | `adr` | Claude while working | Creates a numbered ADR or ADR stub. |
 | `lesson` | Claude while working | Checks a lesson against the bar, then routes it (below) and proposes where it goes. Never writes silently. |
 | `retrofit` | user | Audits an existing project against the catalog and proposes upgrades as a PR. Also converts old `.claude/commands/` to skills. |
-| `send-feedback` | user, or offered by wrap / session start at the threshold | Strips project details, shows the text, creates one GitHub issue (or produces text to paste or email). |
+| `send-feedback` | user, or offered by wrap / session start at the threshold | Strips project details, shows the text, creates one GitHub issue (or gives a prefilled form link or text to paste; ADR 0029). |
 
 ### `new-project` interview
 
@@ -335,9 +335,9 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 **Raise (automatic):**
 - `wrap` offers to send when there are 5 or more unsent entries or it's been 30 days or more (configurable).
 - The Claude session-start hook raises the same offer, which covers sessions that never wrap.
-- "Not now" snoozes it until the threshold is passed again. "Never" is stored in config.
+- "Not now" snoozes it, per machine, until a new entry is logged or `threshold_days` pass. "Never" sets `feedback.mode: private` (ADR 0029).
 
-**Send (approved):** `send-feedback` strips project details, shows the final text, and creates **one** issue on the source repo using the `process-feedback.yml` issue form. If `gh` isn't available it produces text to paste or email instead. The user is told the issue will be public. `gh issue create` is never allowlisted.
+**Send (approved):** `send-feedback` rewrites project details into generic wording, shows the exact final text, and creates **one** issue on the source repo (the plugin manifest's `repository`), laid out like the `process-feedback.yml` issue form. Without `gh`, it gives a prefilled form link, or the form link and text to paste when the link would be too long. The user is told the issue will be public. `gh issue create` is never allowlisted. Details: ADR 0029.
 
 **Ingest (maintainer side, in this repo only):**
 - `triage-feedback` reads open `process-feedback` issues, groups them by pattern ID, weighs the evidence (three or more projects skipping a pattern → candidate for demotion; something repeatedly added by hand → candidate for a new pattern) and drafts catalog changes as a PR.
