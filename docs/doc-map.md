@@ -18,7 +18,8 @@ For each kind of explanation this project needs: the one place it lives, and whi
 | Ideas worth keeping but not committed to | [`docs/ideas/`](ideas/), one file per idea | An idea is committed to a milestone (delete its file) or dropped | |
 | What users need installed or set up | `README.md` → **Requirements** | A program, account, OS-specific need or minimum version is added or dropped. Same PR | |
 | What the project is, how to install it, how it works day to day, the skill list | `README.md` | Install steps, a skill's name or purpose, the session flow, or the milestone in the status line change | |
-| What changed for users, by release | [`CHANGELOG.md`](../CHANGELOG.md) | A release: `version` changes in `.claude-plugin/plugin.json` | |
+| What changed for users, by release | [`CHANGELOG.md`](../CHANGELOG.md) | A release: `version` changes in `.claude-plugin/plugin.json` | `sh scripts/check-version.sh` |
+| How a release is made, and how feedback issues become changes | [`maintainer/release/`](../maintainer/release/SKILL.md), [`maintainer/triage-feedback/`](../maintainer/triage-feedback/SKILL.md) (ADR 0030) | A manifest that carries a version is added (also add it to `scripts/check-version.sh` and `tests/scripts/run.sh`), the issue form's label or title prefix changes, or the release steps change | |
 
 ## The plugin
 

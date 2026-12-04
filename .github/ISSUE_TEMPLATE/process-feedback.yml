@@ -6,6 +6,8 @@
 #   ("### <label>" per field, in this order), with this title prefix and no label.
 # - Without it, it builds a prefilled link: ?template=process-feedback.yml&<id>=<value>.
 # Renaming a label or an id here breaks one of those paths.
+# maintainer/triage-feedback lists issues by this label and title prefix, and parses
+# bodies by the "### <label>" headings (ADR 0030).
 #
 # The label must already exist in the repo, or the form won't apply it.
 # No config.yml: blank issues stay allowed for ordinary bugs.
