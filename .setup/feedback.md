@@ -32,3 +32,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): The state file's in-flight list held a "should be seen next session" check (a file a hook was expected to write at session start). The start steps have no step for checks like that, so it was only caught because the agent happened to look; it turned out the host didn't provide the input the hook relied on.
   Suggestion: In start step 2, also look for in-flight items that name something to confirm at the next session start, and check each one before proposing the goal.
   Sent: no
+
+- 2026-12-03 · P-feedback · 0.4.2 · Claude Code · bug
+  What happened (process only): The start step counted unsent feedback entries by counting `Sent: no` lines in the log. The log's header shows the entry format, which also contains a `Sent: no` line, so the count read one too many and reported the send threshold as reached when it wasn't. The wrong count had also been copied into the state file.
+  Suggestion: Count only entries under the log's `## Entries` heading (or mark the format example so it can't match), and use the same rule in start, wrap and any session-start hook.
+  Sent: no

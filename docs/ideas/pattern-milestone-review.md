@@ -8,4 +8,4 @@
 
 **Overlap:** the stale-doc pass at milestone close belongs to `P-docs` ([ADR 0022](../decisions/0022-doc-map-core-pattern.md)), so it's no longer part of this idea.
 
-**Worth doing when:** a milestone closes and its cleanup is done from memory, or a second skill candidate is spotted by chance. M4 planning is the first chance to decide.
+**Worth doing when:** a milestone closes and its cleanup is done from memory, or a second skill candidate is spotted by chance. M5 planning is the next chance to decide. (At M4 planning, the feedback summary at close moved into M4 PR 4, as plan §10's capture source; the rest stayed here.)
