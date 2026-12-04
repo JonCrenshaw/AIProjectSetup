@@ -42,6 +42,20 @@ aips_config() {
   if [ -n "$_v" ]; then printf '%s' "$_v"; else printf '%s' "$3"; fi
 }
 
+# aips_epoch_day YYYY-MM-DD: days since 1970-01-01 for a calendar date (no `date -d`, which
+# BSD date lacks). Empty if TEXT isn't a date in that form. Civil-from-days algorithm by
+# Howard Hinnant, for years from 0.
+aips_epoch_day() {
+  case $1 in [0-9][0-9][0-9][0-9]-[01][0-9]-[0-3][0-9]) ;; *) return 0 ;; esac
+  _y=${1%%-*}; _m=${1#*-}; _m=${_m%-*}; _d=${1##*-}
+  _y=${_y#0}; _y=${_y#0}; _y=${_y#0}; _m=${_m#0}; _d=${_d#0} # no leading 0: sh reads it as octal
+  [ "$_m" -le 2 ] && _y=$((_y - 1))
+  if [ "$_m" -gt 2 ]; then _m=$((_m - 3)); else _m=$((_m + 9)); fi
+  _e=$((_y / 400)); _yoe=$((_y - _e * 400))
+  _doy=$(( (153 * _m + 2) / 5 + _d - 1 ))
+  printf '%s' $(( _e * 146097 + _yoe * 365 + _yoe / 4 - _yoe / 100 + _doy - 719468 ))
+}
+
 # aips_start: go to the project and exit 0 silently unless it is set up and hooks are on.
 aips_start() {
   if [ -n "${CLAUDE_PROJECT_DIR-}" ]; then
