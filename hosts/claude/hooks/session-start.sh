@@ -1,5 +1,6 @@
 # SessionStart (startup, resume, clear): print a short status for the start steps (ADR 0020).
-# Stdout is added to Claude's context. Writes nothing; no network. Exit 0 always.
+# Stdout is added to Claude's context. No network. Exit 0 always. Writes only
+# .setup/local/model.json: the input's model, when it has one, for the context nudge (ADR 0027).
 # Prints: branch and uncommitted count; when paths.now was last committed and commits since;
 # and a missed-wrap warning when .setup/local/breadcrumb.json (session-end.sh) is newer than
 # now.md's last commit and shows uncommitted files or commits after it, and now.md isn't
@@ -70,4 +71,11 @@ fi
 
 tp=$(aips_json_unescape "$(aips_json_str transcript_path)")
 [ -n "$tp" ] && printf '%s\n' "- This session's transcript: $tp"
+
+# The model, for the context nudge: where compaction starts depends on it (ADR 0027).
+model=$(aips_json_str model)
+if [ -n "$model" ] && { [ -d .setup/local ] || mkdir -p .setup/local 2>/dev/null; }; then
+  printf '{"session_id":"%s","model":"%s"}\n' "$(aips_json_str session_id)" "$model" > .setup/local/model.json.$$ &&
+    mv -f .setup/local/model.json.$$ .setup/local/model.json || rm -f .setup/local/model.json.$$
+fi
 exit 0

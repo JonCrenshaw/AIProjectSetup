@@ -8,6 +8,7 @@ hooks="$root/hosts/claude/hooks"
 fx="$root/tests/hooks/fixtures"
 work=$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/aips-hooks.$$")
 pass=0 fail=0
+unset CLAUDE_CODE_AUTO_COMPACT_WINDOW  # the nudge reads it (ADR 0027); set only by the cases that test it
 day=86400 now_s=$(date +%s)
 
 # new_repo [setup]: fresh repo with a committed now.md (dated 3 days ago) and, if
@@ -317,9 +318,9 @@ check "nudge: quiet below 60%" silent
 new_repo setup; ctx other 75; nudge
 check "nudge: ignores another session's record" silent
 new_repo setup; ctx nudge-1 63; nudge; first=$out; nudge
-check "nudge: once at 60%, not again at the same level" eval 'ok && [ -z "$out" ] && printf "%s" "$first" | grep -q "63% full (past the 60% mark)" && printf "%s" "$first" | grep -q "Finish the current step"'
+check "nudge: once at 60%, not again at the same level" eval 'ok && [ -z "$out" ] && printf "%s" "$first" | grep -q "63% of the way to automatic compaction (past the 60% mark)" && printf "%s" "$first" | grep -q "Finish the current step"'
 new_repo setup; ctx nudge-1 63; nudge; ctx nudge-1 75; nudge; second=$out; ctx nudge-1 91; nudge; third=$out; ctx nudge-1 97; nudge
-check "nudge: second flag at 90%, then quiet" eval 'ok && [ -z "$second" ] && [ -z "$out" ] && printf "%s" "$third" | grep -q "91% full (past the 90% mark)" && printf "%s" "$third" | grep -q "checkpoint now"'
+check "nudge: second flag at 90%, then quiet" eval 'ok && [ -z "$second" ] && [ -z "$out" ] && printf "%s" "$third" | grep -q "91% of the way to automatic compaction (past the 90% mark)" && printf "%s" "$third" | grep -q "checkpoint now"'
 new_repo setup; ctx nudge-1 95; nudge
 check "nudge: jumping past 90% gives only the urgent message" eval 'ok && has "past the 90% mark" && hasnt "60% mark"'
 new_repo setup; ctx nudge-1 92; nudge; ctx nudge-1 20; nudge; low=$out; ctx nudge-1 65; nudge
@@ -345,22 +346,52 @@ tnudge() { # input tokens (input + cache read) [config lines]: transcript of two
   out=$(CLAUDE_PROJECT_DIR="$dir" ${AIPS_SH:-sh} "$hooks/context-nudge.sh" < "$work/in.json" 2>&1); code=$?
 }
 new_repo setup; tnudge 1000 120000
-check "transcript: 121,002 of 200k → 60% flag" eval 'ok && has "60% full (past the 60% mark)"'
+check "transcript: 121,002 of 200k → 60% flag" eval 'ok && has "60% of the way to automatic compaction (past the 60% mark)"'
 new_repo setup; tnudge 1000 100000
 check "transcript: below 60% → silent" silent
 new_repo setup; tnudge 0 450000
 check "transcript: past 200k with no window key → reads it as 1M (45%, silent)" silent
 new_repo setup; printf 'context:\n  window: 1000000\n' >> .setup/config.yml; tnudge 0 650000
-check "transcript: reads context.window" eval 'ok && has "65% full"'
+check "transcript: reads context.window" eval 'ok && has "65% of the way"'
 new_repo setup; ctx nudge-1 30; tnudge 0 190000
 check "transcript: a status line record for this session wins" silent
 new_repo setup; printf '{"session_id":"nudge-1","transcript_path":"%s/none.jsonl"}\n' "$work" > "$work/in.json"
 out=$(CLAUDE_PROJECT_DIR="$dir" ${AIPS_SH:-sh} "$hooks/context-nudge.sh" < "$work/in.json" 2>&1); code=$?
 check "transcript: missing file → silent" silent
 
+# 100% = where compaction starts (ADR 0027): by model, or the user's compaction window.
+mdl() { mkdir -p .setup/local; printf '{"session_id":"earlier","model":"%s"}\n' "$1" > .setup/local/model.json; }
+new_repo setup; mdl claude-opus-5-5; tnudge 0 250000
+check "compaction: native 1M model (Opus 5.5) → 400k, 250k is 62%" eval 'ok && has "62% of the way to automatic compaction (past the 60% mark)"'
+new_repo setup; mdl claude-opus-5-5; tnudge 0 130000
+check "compaction: native 1M model, 130k → silent (not 65% of 200k)" silent
+new_repo setup; mdl us.anthropic.claude-sonnet-5-5-v1; tnudge 0 370000
+check "compaction: provider-prefixed Sonnet 5.5 → 400k, 370k is urgent" eval 'ok && has "92% of the way" && has "past the 90% mark"'
+new_repo setup; mdl claude-sonnet-4-6; tnudge 0 130000
+check "compaction: 200k model → 200k, 130k is 65%" eval 'ok && has "65% of the way"'
+new_repo setup; mdl claude-opus-5-5; tnudge 0 450000
+check "compaction: past 400k (raised another way) → read as 1M, silent" silent
+new_repo setup; CLAUDE_CODE_AUTO_COMPACT_WINDOW=500k; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
+tnudge 0 300000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
+check "compaction: CLAUDE_CODE_AUTO_COMPACT_WINDOW=500k → 300k is 60%" eval 'ok && has "60% of the way"'
+new_repo setup; printf 'context:\n  window: 1000000\n' >> .setup/config.yml; mdl claude-opus-5-5
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=1M; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
+tnudge 0 300000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
+check "compaction: context.window wins over the env var and the model (30%, silent)" silent
+new_repo setup; CLAUDE_CODE_AUTO_COMPACT_WINDOW=lots; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
+tnudge 1000 120000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
+check "compaction: unreadable env var ignored → 200k default" eval 'ok && has "60% of the way"'
+new_repo setup; run session-start session-start-startup.json
+check "start: records the input's model for the nudge" eval 'ok && grep -q "\"model\":\"test-model\"" .setup/local/model.json && grep -q "test-session-1" .setup/local/model.json'
+new_repo setup; mdl claude-opus-5-5; printf '{"session_id":"c1","source":"clear"}\n' > "$work/in.json"
+out=$(CLAUDE_PROJECT_DIR="$dir" ${AIPS_SH:-sh} "$hooks/session-start.sh" < "$work/in.json" 2>&1); code=$?
+check "start: no model in the input → keeps the last one recorded" eval 'ok && grep -q "claude-opus-5-5" .setup/local/model.json'
+new_repo; run session-start session-start-startup.json
+check "start: quiet without .setup/ → writes no model file" eval 'silent && [ ! -e .setup/local/model.json ]'
+
 # Round trip: status line records, hook nudges.
 new_repo setup; copy_sl; slp "$(sljson nudge-1 66.2)"; nudge
-check "round trip: status line record → nudge" eval 'ok && has "66% full"'
+check "round trip: status line record → nudge" eval 'ok && has "66% of the way"'
 
 out=$(sed -n '/"allow"/,/\]/p' "$tpl/settings.json"); code=0
 check "settings: allowlist has nothing outward-facing or committing" eval '[ -n "$out" ] && ! printf "%s" "$out" | grep -Eq " push|git merge[ )]|pr (merge|create|comment|review|close|edit)|release|publish|issue|repo (create|edit|delete)|commit|checkout|reset|rebase|delete|gh api|\((git|gh) \*|Bash\(\*|Bash\)"'

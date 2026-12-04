@@ -45,3 +45,13 @@ Sources: [settings](https://code.claude.com/docs/en/settings.md), [settings refe
 | Marketplace and plugin keys | `extraKnownMarketplaces: { "<name>": { "source": { "source": "github", "repo": "owner/repo" } } }`, optional `autoUpdate` (third-party default `false`). `enabledPlugins` turns a plugin on for the repo but doesn't install it. *(summary)* | Used as is; no `autoUpdate`. |
 | `$schema` | `https://json.schemastore.org/claude-code-settings.json` (may lag the CLI). | In the template. |
 | Status line command | Runs through Git Bash on Windows, else PowerShell; use forward slashes. Working directory and `CLAUDE_PROJECT_DIR` not stated; `CLAUDE_PROJECT_DIR` isn't in Claude Code's own environment either (checked from the shell tool). `used_percentage` may be `null` early. | Command finds the script with `git rev-parse --show-toplevel`. Live (PR 9): works when run by hand; the desktop app never ran it ([`m3-end-to-end.md`](m3-end-to-end.md)). |
+
+## Model and compaction point (0.4.1, docs checked 2026-12-03)
+
+Sources: [hooks reference](https://code.claude.com/docs/en/hooks.md), [model configuration](https://code.claude.com/docs/en/model-config.md), [environment variables](https://code.claude.com/docs/en/env-vars.md), [status line](https://code.claude.com/docs/en/statusline.md).
+
+| Question | Docs say | Effect |
+|---|---|---|
+| Model in hook input | `SessionStart` has an optional `model` (a plain ID such as `claude-opus-5`; can be missing, for example after `/clear`). `UserPromptSubmit` has none. No hook input gives a window size, and no environment variable exposes the active model. | `session-start.sh` records it; the nudge reads the record (ADR 0027). Not yet seen live in a `SessionStart` input. |
+| Where compaction starts | 200k models compact at 200k. Models with a native 1M window (Fable, Sonnet 5 and later, Haiku 5.5, Opus 4.7 and later) compact near 400k by default (about 367k). Changed with `/autocompact`, `autoCompactWindow`, `--autocompact` or `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (which wins). | The nudge's 100%; it reads only the environment variable of those. |
+| Status line percentage | `context_window` has `context_window_size`, `total_input_tokens`, `used_percentage` and more; in local sessions `used_percentage` is measured against the auto-compact window. | The status line record and the transcript fallback now mean the same thing. |

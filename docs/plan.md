@@ -289,7 +289,7 @@ Adding a tool means copying `hosts/codex/` as a starting point, filling each row
 | `PreCompact` | Prints instructions for the compaction summary (keep the current step, unfiled decisions and lessons, files changed) and a short git snapshot. A command hook can't run the `checkpoint` skill (ADR 0020). |
 | `SessionEnd` | Writes `.setup/local/breadcrumb.json`: time, branch, transcript path, and a minimal git summary. Must finish within the ~1.5 s budget. |
 | `PreToolUse` on `gh pr merge` | Blocks the merge if `now.md` hasn't been updated on this branch and tells Claude to run the wrap steps. |
-| `UserPromptSubmit` | Two flags on context usage (from the status line's record, or the session transcript over `context.window` where no status line runs): past 60% suggests checkpoint and continue fresh at the next step boundary; past 90% suggests it now. Each speaks once per climb; thresholds in `context.*` ([ADR 0025](decisions/0025-two-level-context-nudge.md), [0026](decisions/0026-context-nudge-from-transcript.md)). |
+| `UserPromptSubmit` | Two flags on context usage (from the status line's record, or the session transcript where no status line runs, against where compaction starts): past 60% suggests checkpoint and continue fresh at the next step boundary; past 90% suggests it now. Each speaks once per climb; thresholds in `context.*` ([ADR 0025](decisions/0025-two-level-context-nudge.md), [0026](decisions/0026-context-nudge-from-transcript.md), [0027](decisions/0027-nudge-measures-against-compaction.md)). |
 
 Runtime, files, the quiet-when-not-set-up rule and the off switch: [ADR 0020](decisions/0020-claude-hook-set.md).
 

@@ -1,6 +1,6 @@
 # 0026. Context nudge reads the transcript where no status line runs
 
-- Status: Accepted
+- Status: Partly superseded by 0027 (100% is where compaction starts, found from the model)
 - Date: 2026-12-03
 - Partly supersedes: [0025](0025-two-level-context-nudge.md) (the nudge reads only the status line's record)
 
