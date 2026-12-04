@@ -1,11 +1,11 @@
 ---
 name: wrap
-description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes. Commits, PRs and merges happen only through this skill.
+description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback and offers to send it, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes. Commits, PRs and merges happen only through this skill.
 ---
 
 # Wrap
 
-Implements [`P-wrap`](../../catalog/patterns/P-wrap.md), [`P-feedback`](../../catalog/patterns/P-feedback.md) and the wrap's part of [`P-docs`](../../catalog/patterns/P-docs.md).
+Implements [`P-wrap`](../../catalog/patterns/P-wrap.md), [`P-feedback`](../../catalog/patterns/P-feedback.md) (capture, and the offer to send) and the wrap's part of [`P-docs`](../../catalog/patterns/P-docs.md).
 
 ## The yes
 
@@ -45,7 +45,7 @@ Also follow the project's own conventions from its instructions file: commit mes
    - Is the instructions file still under its size budget (about 150 lines)?
    If the host offers a fresh-context subagent, give it the diff, the doc map and the list of docs, and ask it to find contradictions and mapped homes the change should have touched; it hasn't seen this session, so it reads what's written, not what was meant. Tell it that `now.md` already describes the post-wrap state, so a branch or commit named there that doesn't exist yet is expected. Otherwise do the pass yourself.
    Fix what it finds: a missing decision record → the `adr` skill; a lesson → the `lesson` skill; stale docs → edit them; a map row that's wrong or missing → edit the map. **Doc-map misses are reported, not blocking:** list each one (row, home, why it may be stale) and let the user fix it or say why it isn't needed. Put each reason in the PR body (step 8). List anything else you can't fix for the user.
-   **Closing a milestone?** If this wrap finishes the active milestone's last PR, also run the milestone close ([`P-milestones`](../../catalog/patterns/P-milestones.md)): one pass over the whole doc map, not only the rows this change touched. Is each home still true, and are any docs dead? Prune the ideas folder too, if there is one.
+   **Closing a milestone?** If this wrap finishes the active milestone's last PR, also run the milestone close ([`P-milestones`](../../catalog/patterns/P-milestones.md)): one pass over the whole doc map, not only the rows this change touched. Is each home still true, and are any docs dead? Prune the ideas folder too, if there is one. Then look back over the whole milestone (its log, and what the sessions found) for friction with the plugin's process, and add what isn't logged yet to the feedback log in step 4.
    **Lesson or feedback?** Something learned about *this project* (its code, domain, tools or conventions) is a lesson and stays in the project. Something about *how the plugin's process worked* (a skill step, a default, a pattern) is a feedback entry (step 4). If it's both, record each part where it belongs.
 
 3. **Notes triage.** If the inbox file has content, propose a home for each item, using the same homes as `start` step 5 (today means "before this wrap finishes"). Clear what's handled once the user agrees.
@@ -59,7 +59,9 @@ Also follow the project's own conventions from its instructions file: commit mes
      Sent: no
    ```
 
-   Plugin version: from the plugin's manifest. Host: the agent product's name. Pattern IDs are in the plugin's `catalog/patterns/`. Nothing to log is fine. If unsent entries are at the threshold (see `start` step 4) and `feedback.mode` isn't `private`, offer to send (or, with no send skill installed, mention the count).
+   Plugin version: from the plugin's manifest. Host: the agent product's name. Pattern IDs are in the plugin's `catalog/patterns/`. Nothing to log is fine.
+
+   Then, unless `feedback.mode` is `private` (or `never`), count unsent entries by `P-feedback`'s rule (as in `start` step 4) and offer `send-feedback` when the threshold is reached, or, in `ask-every-wrap` mode, whenever there's at least one unsent entry. Not while a snooze in `.setup/local/feedback.json` is running. Answers as in `start` step 4. On a yes, run it now, before step 6, so the log's `Sent: yes` lines go into this wrap's commit.
 
 5. **Gates.** Run each command in `gates`. If one fails: stop. Record the failure in `now.md`, and if a PR exists or is created, leave it as a draft. Don't merge.
    **No gates yet?** If `gates` is empty but the project now has an evident check command (a test runner set up with tests in the repo, a `test` or `lint` script, a validator the session ran), offer to add it to `gates` in `.setup/config.yml`, and `P-gates` to `patterns`, so later wraps run it ([`P-gates`](../../catalog/patterns/P-gates.md)). If `patterns` is missing, write the core patterns plus `P-gates`, since a missing key means core only. Write it only with the user's yes; a no stands until the project's checks change. If the project has a CI workflow, say it should run the same command. Either way, run the command this wrap: with a yes it's a gate; with a no, report a failure to the user and let them decide whether to go on.

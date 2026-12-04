@@ -7,7 +7,7 @@ description: Start a work session on this project. Loads the current state, chec
 
 Implements [`P-start`](../../catalog/patterns/P-start.md), reading [`P-now`](../../catalog/patterns/P-now.md).
 
-**Make no edits in this skill** except the ones the user approves in steps 4–6. Finish by confirming the goal.
+**Make no edits in this skill** except the ones the user approves in steps 4–6 (and step 4's snooze file). Finish by confirming the goal.
 
 ## Project facts to read
 
@@ -40,7 +40,10 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
    - If a session-start status was already injected into the context, use it rather than repeating the same checks.
    - Don't block on it: if the user declines, carry on.
 
-4. **Feedback.** Unless `feedback.mode` is `never` or `private`, count entries in the feedback log marked `Sent: no`. At the threshold (`feedback.threshold_entries` unsent entries, or the oldest unsent one at least `feedback.threshold_days` old), say so in one line and offer to send (or, if no send skill is installed yet, mention the count only). "Not now" is fine.
+4. **Feedback.** Skip if `feedback.mode` is `never` or `private`. Count unsent entries by [`P-feedback`](../../catalog/patterns/P-feedback.md)'s rule: lines that are exactly `  Sent: no`, after the log's `## Entries` heading (the format example above it doesn't count). The oldest unsent entry's date is on the `- YYYY-MM-DD ·` line that opens it. At the threshold (`feedback.threshold_entries` unsent entries, or the oldest at least `feedback.threshold_days` old), and unless a snooze in `.setup/local/feedback.json` is still running (`P-feedback`, "Offer and snooze"), say so in one line and offer `send-feedback`.
+   - **Yes:** run `send-feedback` once the goal is confirmed (step 6), unless the user wants it first.
+   - **Not now:** write the snooze file. This is the one file this skill writes without a further yes; it's gitignored and per machine.
+   - **Never:** offer to set `feedback.mode: private` in the config, and write it only with a yes.
 
 5. **Inbox.** If the inbox file exists and has content, propose one home for each item, choosing from those the project has:
    - **today:** a task for this session (fold it into step 6)

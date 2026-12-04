@@ -45,7 +45,7 @@ wrap:
 
 # --- Feedback ---
 feedback:
-  mode: threshold              # threshold | ask-every-wrap | private | never
+  mode: threshold              # threshold | ask-every-wrap | private (logged, never sent) | never (not logged)
   threshold_entries: 5         # default 5 unsent entries
   threshold_days: 30           # default 30 days since the oldest unsent entry
 

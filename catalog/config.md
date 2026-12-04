@@ -36,7 +36,7 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 | `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap`; Claude hooks (ADR 0020); Claude recovery reader (ADR 0023) · `P-now` |
 | `paths.decisions` | folder | `docs/decisions/` | `adr`, `checkpoint`, `wrap`; Claude recovery reader (ADR 0023) · `P-adr` |
 | `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap`; Claude recovery reader (ADR 0023) · `P-start`, `P-inbox` |
-| `paths.feedback` | path | `.setup/feedback.md` | `start`, `wrap` · `P-feedback` |
+| `paths.feedback` | path | `.setup/feedback.md` | `start`, `wrap`, `send-feedback` · `P-feedback` |
 | `paths.milestones` | folder | `docs/milestones/` | `start`, `wrap`; Claude hooks (ADR 0020) · `P-milestones`, `P-inbox` |
 | `paths.ideas` | folder | `docs/ideas/` | `start`, `wrap` · `P-ideas`, `P-inbox` |
 | `paths.doc_map` | path | `docs/doc-map.md` | `new-project` (writes it, step 10); `wrap` (consistency pass; whole-map pass at milestone close) · `P-docs` (ADR 0022), `P-wrap`, `P-milestones` |
@@ -59,11 +59,13 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
-| `feedback.mode` | `threshold` · `ask-every-wrap` · `private` · `never` | `threshold` | `start`, `wrap` · `P-feedback` |
+| `feedback.mode` | `threshold` · `ask-every-wrap` · `private` · `never` | `threshold` | `start`, `wrap`, `send-feedback` · `P-feedback` |
 | `feedback.threshold_entries` | integer ≥ 1 | `5` | `start`, `wrap` · `P-feedback` |
 | `feedback.threshold_days` | integer ≥ 1 | `30` | `start`, `wrap` · `P-feedback` |
 
-The threshold is reached when unsent entries reach `threshold_entries`, or the oldest unsent entry is `threshold_days` old.
+The threshold is reached when unsent entries reach `threshold_entries`, or the oldest unsent entry is `threshold_days` old. Unsent entries are counted by `P-feedback`'s rule (exact `  Sent: no` lines under `## Entries`).
+
+Modes: `threshold` offers to send at the threshold. `ask-every-wrap` does the same, and `wrap` also offers whenever there's at least one unsent entry. `private` logs entries but never offers or sends them. `never` logs nothing. Answering "never" to an offer sets `private`, with the user's yes. "Not now" is a per-machine snooze in `.setup/local/feedback.json`, not a key (`P-feedback`).
 
 ### Hooks
 
