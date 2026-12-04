@@ -9,7 +9,8 @@
 
 **Why it might matter:** Ideas that are hard to file stay in the inbox or in chat. And an idea that fits the current milestone otherwise waits a whole milestone to be seen.
 
-**Worth doing when:** no milestone in the plan covers it yet. M4 planning is the first chance to decide where it goes. Sooner if ideas keep getting lost in the inbox.
+**Worth doing when:** no milestone in the plan covers it yet. M5 planning decides where it goes (kept at M4 planning). Sooner if ideas keep getting lost in the inbox.
 
 **Evidence:**
 - 2026-12-01, M3.5 planning: the planning review ran from the `P-milestones` file because `now.md` pointed to it; no skill runs it, so another session or tool could skip steps or forget to record the outcome. Kept as an idea at that review.
+- 2026-12-03, M4 planning: the same again, a second time. Kept as an idea at that review; decide at M5 planning.
