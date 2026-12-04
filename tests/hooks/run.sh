@@ -339,9 +339,11 @@ new_repo setup; printf 'hooks:\n  enabled: false\n' >> .setup/config.yml; ctx nu
 check "nudge: hooks.enabled false → silent" silent
 
 # No status line (desktop app): the % comes from the transcript's last usage block (ADR 0026).
-tnudge() { # input tokens (input + cache read) [config lines]: transcript of two assistant turns
+tnudge() { # cache creation, cache read [model [synth]]: two assistant turns; model goes on the last; synth adds a later synthetic one
   printf '{"type":"assistant","message":{"usage":{"input_tokens":5,"cache_read_input_tokens":1000,"output_tokens":9}}}\n' > "$work/t.jsonl"
-  printf '{"type":"assistant","message":{"usage":{"input_tokens":2,"cache_creation_input_tokens":%s,"cache_read_input_tokens":%s,"output_tokens":7}}}\n' "$1" "$2" >> "$work/t.jsonl"
+  m=; [ -n "${3:-}" ] && m="\"model\":\"$3\","
+  printf '{"type":"assistant","message":{%s"usage":{"input_tokens":2,"cache_creation_input_tokens":%s,"cache_read_input_tokens":%s,"output_tokens":7}}}\n' "$m" "$1" "$2" >> "$work/t.jsonl"
+  [ -n "${4:-}" ] && printf '{"type":"assistant","message":{"model":"<synthetic>","usage":{"input_tokens":0,"output_tokens":0}}}\n' >> "$work/t.jsonl"
   printf '{"session_id":"nudge-1","transcript_path":"%s","hook_event_name":"UserPromptSubmit","prompt":"go"}\n' "$work/t.jsonl" > "$work/in.json"
   out=$(CLAUDE_PROJECT_DIR="$dir" ${AIPS_SH:-sh} "$hooks/context-nudge.sh" < "$work/in.json" 2>&1); code=$?
 }
@@ -381,6 +383,18 @@ check "compaction: context.window wins over the env var and the model (30%, sile
 new_repo setup; CLAUDE_CODE_AUTO_COMPACT_WINDOW=lots; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
 tnudge 1000 120000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
 check "compaction: unreadable env var ignored → 200k default" eval 'ok && has "60% of the way"'
+
+# The transcript line's own model (ADR 0028): the desktop app's SessionStart input has none.
+new_repo setup; tnudge 0 250000 claude-opus-5-5
+check "compaction: no record, transcript model Opus 5.5 → 400k, 250k is 62%" eval 'ok && has "62% of the way"'
+new_repo setup; mdl claude-opus-5-5; tnudge 0 130000 claude-sonnet-4-6
+check "compaction: transcript model wins over the record (200k model, 65%)" eval 'ok && has "65% of the way"'
+new_repo setup; mdl claude-opus-5-5; tnudge 0 250000
+check "compaction: no model on the line → falls back to the record (62%)" eval 'ok && has "62% of the way"'
+new_repo setup; tnudge 0 250000 claude-opus-5-5 synth
+check "compaction: a later synthetic message is skipped (62%)" eval 'ok && has "62% of the way"'
+new_repo setup; printf 'context:\n  window: 1000000\n' >> .setup/config.yml; tnudge 0 300000 claude-sonnet-4-6
+check "compaction: context.window wins over the transcript model (30%, silent)" silent
 new_repo setup; run session-start session-start-startup.json
 check "start: records the input's model for the nudge" eval 'ok && grep -q "\"model\":\"test-model\"" .setup/local/model.json && grep -q "test-session-1" .setup/local/model.json'
 new_repo setup; mdl claude-opus-5-5; printf '{"session_id":"c1","source":"clear"}\n' > "$work/in.json"

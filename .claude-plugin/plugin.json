@@ -1,6 +1,6 @@
 {
   "name": "aips",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "AIProjectSetup: set up and run projects with an AI coding agent. Setup interview for new projects; session start, checkpoint and wrap; decision records; lesson routing. Claude hooks for session status, compaction, a merge guard and a context nudge; missed-wrap recovery.",
   "author": {
     "name": "AIProjectSetup contributors",

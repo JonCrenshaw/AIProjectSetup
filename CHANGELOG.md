@@ -2,6 +2,10 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.4.2 (2026-12-03)
+
+- **Context nudge reads the model from the transcript** (the last real assistant message), then from the session-start record. The desktop app's `SessionStart` input has no `model`, so 0.4.1's fix didn't reach it; in an Opus 5.5 session there the flags now come near 240k and 360k, not 120k (ADR 0028).
+
 ## 0.4.1 (2026-12-03)
 
 - **Context nudge measures against where compaction starts**, not a fixed 200k window: the model recorded at session start (near 400k for models with a native 1M window, else 200k), or `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; `context.window` still overrides. Flags read "N% of the way to automatic compaction" (ADR 0027). In a 1M session the 60% flag no longer comes at about 120k.
