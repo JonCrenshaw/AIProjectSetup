@@ -42,3 +42,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): The start steps ran and proposed a goal, then the session sat idle while another session on the same project finished and merged two pieces of work. When the user came back, the start report (state file, uncommitted change, feedback count, proposed goal) was out of date. It was only noticed because a follow-up question made the agent read the files again.
   Suggestion: Before acting on a start report after a gap, or before the first edit, check whether the main branch or the state file has changed since start ran. If it has, say so and run start again.
   Sent: no
+
+- 2026-12-04 · P-milestones · 0.4.2 · Claude Code · missing
+  What happened (process only): A PR's done-when could only be checked after merging, because the platform serves the file it adds only from the default branch. Planning hadn't noticed, so the wrap had to write the state file as "merged, check not yet done" and move the check to the next session.
+  Suggestion: In milestone planning, ask for each done-when whether it can be seen on the branch; if not, say in the row that the check runs after merge and where its result is recorded.
+  Sent: no
