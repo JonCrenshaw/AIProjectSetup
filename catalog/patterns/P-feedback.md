@@ -40,7 +40,7 @@ Template (log header): [`templates/feedback.md`](../templates/feedback.md).
 An unsent entry is a line that is exactly `  Sent: no` (two-space indent, nothing after it) **after the `## Entries` heading**. The format example in the log's header sits above that heading, and an entry's text can only quote the phrase inline, so neither counts. The oldest unsent entry's date is on the `- YYYY-MM-DD ·` line that opens it. `start`, `wrap` and the session-start event all use this rule.
 
 ### Offer and snooze
-- `start` and the session-start event offer to send at the threshold. `wrap` offers at the threshold, or in `ask-every-wrap` mode whenever there's at least one unsent entry. Never in `private` or `never` mode, and not while snoozed.
+- `start` and the session-start event offer to send at the threshold. `wrap` offers at the threshold, or in `ask-every-wrap` mode whenever there's at least one unsent entry. Never in `private` or `never` mode, and not while snoozed. A `feedback.mode` value not listed above counts as `private`: no offer, since a wrong guess would lead to a public send.
 - **"Not now"** writes `.setup/local/feedback.json` (per machine, gitignored): `{"snoozed": "YYYY-MM-DD", "unsent": <count now>}`. The snooze ends when the unsent count rises above `unsent` (a new entry), or `feedback.threshold_days` after `snoozed`.
 - **"Never"** offers to set `feedback.mode: private`, with the user's yes: entries are still logged, never offered. `never` is for not logging at all.
 

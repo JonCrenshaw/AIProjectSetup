@@ -89,6 +89,66 @@ new_repo setup; breadcrumb $((now_s - day)) $((now_s - 3 * day)) 3; echo more >>
 run session-start session-start-startup.json
 check "start: now.md changed but uncommitted (checkpoint) → no warning" eval 'ok && has "changed and not yet committed" && hasnt "missed wrap"'
 
+# Feedback offer (P-feedback, ADR 0029).
+ymd() { date -d "@$1" +%Y-%m-%d 2>/dev/null || date -r "$1" +%Y-%m-%d; } # local dates, as the hook compares
+fblog() { # entries [oldest-days-ago [file]]: a log whose header shows the format (its own "  Sent: no")
+  f=${3:-.setup/feedback.md}; mkdir -p "${f%/*}"
+  printf '# Process feedback\n\n```markdown\n- YYYY-MM-DD · P-<id> · <v> · <host> · friction\n  What happened (process only): ...\n  Sent: no\n```\n\n## Entries\n' > "$f"
+  i=0; while [ $i -lt "$1" ]; do
+    [ $i -eq 0 ] && a=${2:-0} || a=0
+    printf '\n- %s · P-x · 0.4.2 · Claude Code · friction\n  What happened (process only): quoted "  Sent: no" inline.\n  Sent: no\n' "$(ymd $((now_s - a * day)))" >> "$f"
+    i=$((i + 1))
+  done
+}
+snooze() { mkdir -p .setup/local; printf '{"snoozed": "%s", "unsent": %s}\n' "$(ymd $((now_s - $1 * day)))" "$2" > .setup/local/feedback.json; }
+fbmode() { printf 'feedback:\n  mode: %s\n' "$1" >> .setup/config.yml; }
+start() { run session-start session-start-startup.json; }
+offer() { ok && has "Process feedback: $1 unsent entr" && has "Offer send-feedback"; }
+no_offer() { ok && has "Branch: main" && hasnt "Process feedback"; }
+
+new_repo setup; start
+check "feedback: no log → no offer" no_offer
+new_repo setup; fblog 4 10; start
+check "feedback: 4 entries, 10 days → no offer (header example and inline quote not counted)" no_offer
+new_repo setup; fblog 5 2; start
+check "feedback: 5 entries → offer with count and oldest date" eval 'offer 5 && has "in .setup/feedback.md, oldest $(ymd $((now_s - 2 * day)))"'
+new_repo setup; fblog 1 30; start
+check "feedback: 1 entry 30 days old → offer (days rule)" eval 'offer 1 && has "1 unsent entry "'
+new_repo setup; fblog 1 29; start
+check "feedback: 1 entry 29 days old → no offer" no_offer
+new_repo setup; fblog 5; sed 's/^  Sent: no$/  Sent: yes · https:\/\/e.invalid\/1 · 2026-01-01/' .setup/feedback.md > x && mv x .setup/feedback.md
+printf '\n- %s · P-x · 0.4.2 · Claude Code · bug\n  Sent: no\n' "$(ymd "$now_s")" >> .setup/feedback.md; start
+check "feedback: sent entries don't count (header line also rewritten here: still 1)" no_offer
+new_repo setup; fblog 5; tr -d '\r' < .setup/feedback.md | sed 's/$/\r/' > x && mv x .setup/feedback.md; start
+check "feedback: CRLF log still counted" eval 'offer 5'
+new_repo setup; fblog 3; printf 'feedback:\n  threshold_entries: 3\n  threshold_days: 7\n' >> .setup/config.yml; start
+check "feedback: reads threshold_entries" eval 'offer 3'
+new_repo setup; fblog 1 7; printf 'feedback:\n  threshold_days: 7  # weekly\n' >> .setup/config.yml; start
+check "feedback: reads threshold_days" eval 'offer 1'
+new_repo setup; fblog 5 0 notes/fb.md; printf 'paths:\n  feedback: notes/fb.md\n' >> .setup/config.yml; start
+check "feedback: reads paths.feedback" eval 'offer 5 && has "in notes/fb.md"'
+for m in private never typo; do
+  new_repo setup; fblog 6 40; fbmode $m; start
+  check "feedback: mode $m → no offer" no_offer
+done
+new_repo setup; fblog 5; fbmode ask-every-wrap; start
+check "feedback: mode ask-every-wrap → offer at the threshold" eval 'offer 5'
+new_repo setup; fblog 4; fbmode ask-every-wrap; start
+check "feedback: mode ask-every-wrap below the threshold → no offer (that mode is for wrap)" no_offer
+new_repo setup; fblog 5 40; snooze 3 5; start
+check "feedback: snoozed at the same count → no offer" no_offer
+new_repo setup; fblog 6; snooze 3 5; start
+check "feedback: a new entry since the snooze → offer" eval 'offer 6'
+new_repo setup; fblog 5; snooze 30 5; start
+check "feedback: snooze threshold_days old → offer" eval 'offer 5'
+new_repo setup; fblog 5; snooze 29 5; start
+check "feedback: snooze 29 days old → no offer" no_offer
+new_repo setup; fblog 5; mkdir -p .setup/local; echo 'not json' > .setup/local/feedback.json; start
+check "feedback: unreadable snooze file → offer" eval 'offer 5'
+
+out=$(. "$hooks/lib.sh"; for x in 1970-01-01 2000-02-29 2000-03-01 2026-12-04 2026-08-09 bad 2026-1-1; do printf '%s=%s ' "$x" "$(aips_epoch_day "$x")"; done); code=0
+check "lib: aips_epoch_day matches known dates, empty for bad input" eval '[ "$out" = "1970-01-01=0 2000-02-29=11016 2000-03-01=11017 2026-12-04=20791 2026-08-09=20674 bad= 2026-1-1= " ]'
+
 # --- SessionEnd ---
 new_repo; run session-end session-end-exit.json
 check "end: quiet and writes nothing without .setup/" eval 'silent && [ ! -e .setup ]'

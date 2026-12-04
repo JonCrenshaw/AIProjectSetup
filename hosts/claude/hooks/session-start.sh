@@ -4,7 +4,8 @@
 # Prints: branch and uncommitted count; when paths.now was last committed and commits since;
 # and a missed-wrap warning when .setup/local/breadcrumb.json (session-end.sh) is newer than
 # now.md's last commit and shows uncommitted files or commits after it, and now.md isn't
-# changed in the working tree. (now.md = the file at paths.now.) Last, this session's
+# changed in the working tree. (now.md = the file at paths.now.) Then a line asking for the
+# send-feedback offer when unsent process feedback is at the threshold. Last, this session's
 # transcript path: the recovery reader finds earlier transcripts next to it and skips it (ADR 0023).
 d=$(printf '%s' "$0" | sed 's|\\|/|g')
 case $d in */*) ;; *) d=./$d ;; esac
@@ -67,7 +68,45 @@ if [ -f "$bc" ] && [ -f "$now" ] && [ -z "$now_dirty" ]; then
   fi
 fi
 
-# Slot for the unsent-feedback count (M4).
+# Unsent process feedback at the send threshold (P-feedback "Counting", "Offer and snooze";
+# ADR 0029). Unsent = lines exactly "  Sent: no" after "## Entries"; the oldest date is on
+# the "- YYYY-MM-DD ·" line opening its entry. Silent below the threshold, in private or
+# never mode (or a mode it doesn't know), and while .setup/local/feedback.json's snooze runs.
+fb_mode=$(aips_config feedback mode threshold)
+fb_log=$(aips_config paths feedback .setup/feedback.md)
+case $fb_mode in threshold|ask-every-wrap) [ -f "$fb_log" ] || fb_mode= ;; *) fb_mode= ;; esac
+if [ -n "$fb_mode" ]; then
+  set -- $(awk '{ sub(/\r$/, "") }
+    /^## Entries[ \t]*$/ { e = 1; next }
+    !e { next }
+    /^- [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] / { d = substr($0, 3, 10) }
+    $0 == "  Sent: no" { n++; if (d != "" && (o == "" || d < o)) o = d }
+    END { print n + 0, o }' "$fb_log")
+  fb_unsent=$1 fb_oldest=${2-}
+  fb_n=$(aips_config feedback threshold_entries 5)
+  fb_days=$(aips_config feedback threshold_days 30)
+  case $fb_n in ''|*[!0-9]*) fb_n=5 ;; esac
+  case $fb_days in ''|*[!0-9]*) fb_days=30 ;; esac
+  today=$(aips_epoch_day "$(date +%Y-%m-%d)") # local calendar day, as the log's dates are written
+  fb_age=
+  [ -n "$fb_oldest" ] && fb_age=$(aips_epoch_day "$fb_oldest") && [ -n "$fb_age" ] && fb_age=$((today - fb_age))
+  fb_due=
+  if [ "$fb_unsent" -gt 0 ]; then
+    [ "$fb_unsent" -ge "$fb_n" ] && fb_due=1
+    [ -n "$fb_age" ] && [ "$fb_age" -ge "$fb_days" ] && fb_due=1
+  fi
+  # Snooze ("not now"): ends when the count rises above the snoozed count, or threshold_days on.
+  if [ -n "$fb_due" ] && [ -f .setup/local/feedback.json ]; then
+    s=$(cat .setup/local/feedback.json)
+    s_day=$(aips_epoch_day "$(aips_json_str snoozed "$s")")
+    s_unsent=$(aips_json_num unsent "$s")
+    [ -n "$s_day" ] && [ -n "$s_unsent" ] && [ "$fb_unsent" -le "$s_unsent" ] &&
+      [ $((today - s_day)) -lt "$fb_days" ] && fb_due=
+  fi
+  if [ -n "$fb_due" ]; then
+    printf '%s\n' "- Process feedback: $fb_unsent unsent entr$( [ "$fb_unsent" -eq 1 ] && echo y || echo ies) in $fb_log$( [ -n "$fb_oldest" ] && echo ", oldest $fb_oldest"), at the send threshold. Offer send-feedback (start step 4)."
+  fi
+fi
 
 tp=$(aips_json_unescape "$(aips_json_str transcript_path)")
 [ -n "$tp" ] && printf '%s\n' "- This session's transcript: $tp"
