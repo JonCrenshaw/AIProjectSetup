@@ -37,3 +37,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): The start step counted unsent feedback entries by counting `Sent: no` lines in the log. The log's header shows the entry format, which also contains a `Sent: no` line, so the count read one too many and reported the send threshold as reached when it wasn't. The wrong count had also been copied into the state file.
   Suggestion: Count only entries under the log's `## Entries` heading (or mark the format example so it can't match), and use the same rule in start, wrap and any session-start hook.
   Sent: no
+
+- 2026-12-04 · P-start · 0.4.2 · Claude Code · friction
+  What happened (process only): The start steps ran and proposed a goal, then the session sat idle while another session on the same project finished and merged two pieces of work. When the user came back, the start report (state file, uncommitted change, feedback count, proposed goal) was out of date. It was only noticed because a follow-up question made the agent read the files again.
+  Suggestion: Before acting on a start report after a gap, or before the first edit, check whether the main branch or the state file has changed since start ran. If it has, say so and run start again.
+  Sent: no
