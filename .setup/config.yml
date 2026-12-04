@@ -7,3 +7,5 @@ project:
   remote: public
 gates:
   - sh tests/hooks/run.sh
+  - sh tests/scripts/run.sh
+  - sh scripts/check-version.sh

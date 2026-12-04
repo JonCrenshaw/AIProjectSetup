@@ -84,10 +84,9 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   │   └── notes.md            # how Claude Code provides each CONTRACT.md capability (feature + file)
 │   └── codex/                  # STUB in v1: manifest + list of gaps against CONTRACT.md
 ├── maintainer/                 # NOT shipped in the plugin: used only in this repo
-│   └── skills/
-│       ├── refresh-practices/
-│       ├── triage-feedback/
-│       └── release/
+│   ├── refresh-practices/      # M6
+│   ├── triage-feedback/
+│   └── release/
 ├── docs/                       # GitHub Pages site = the guide
 │   ├── index.md                # start here / tutorial
 │   ├── patterns/               # one "why" page per pattern (mirrors catalog/patterns)
@@ -99,8 +98,8 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── doc-map.md              # this repo's own doc map (P-docs)
 │   ├── now.md                  # this repo's own current state
 │   └── plan.md                 # this file
-├── scripts/                    # manifest version sync check, packaging
-├── tests/                      # hook tests (tests/hooks/run.sh, this repo's gate)
+├── scripts/                    # version check (check-version.sh, a gate), later packaging and skill lint
+├── tests/                      # hook tests (tests/hooks/), script tests (tests/scripts/), triage dry-run file (tests/maintainer/); the run.sh files are gates
 └── .github/
     ├── ISSUE_TEMPLATE/process-feedback.yml
     └── workflows/              # CI: manifest sync, link check, skill lint
@@ -340,8 +339,8 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 **Send (approved):** `send-feedback` rewrites project details into generic wording, shows the exact final text, and creates **one** issue on the source repo (the plugin manifest's `repository`), laid out like the `process-feedback.yml` issue form. Without `gh`, it gives a prefilled form link, or the form link and text to paste when the link would be too long. The user is told the issue will be public. `gh issue create` is never allowlisted. Details: ADR 0029.
 
 **Ingest (maintainer side, in this repo only):**
-- `triage-feedback` reads open `process-feedback` issues, groups them by pattern ID, weighs the evidence (three or more projects skipping a pattern → candidate for demotion; something repeatedly added by hand → candidate for a new pattern) and drafts catalog changes as a PR.
-- It shares the change pipeline with `refresh-practices`: proposal → PR → changelog entry citing issues → version bump.
+- `triage-feedback` reads open `process-feedback` issues (an unlabeled tool-made one only once the maintainer accepts it by adding the label, ADR 0030), groups them by pattern ID, weighs the evidence (three or more projects skipping a pattern → candidate for demotion; something repeatedly added by hand → candidate for a new pattern) and drafts catalog changes as a PR.
+- It shares the change pipeline with `refresh-practices`: proposal → PR → changelog entry citing issues → version bump. The last two are the `release` maintainer skill (ADR 0030).
 
 **Close the loop:** changelog entries cite issues, and update notes say what changed and why.
 
@@ -369,7 +368,7 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 
 - **Claude:** `claude plugin marketplace add JonCrenshaw/AIProjectSetup` then `claude plugin install aips@aips`. Cowork via marketplace or ZIP upload.
 - **OpenAI (later):** shared `skills/` plus root `plugin.json` (Agent Plugins format) and `.agents/plugins/marketplace.json`. First via `codex plugin marketplace add`; public directory submission (ZIP, verified identity, review; no hooks allowed) only if it's worth it.
-- **Semantic versioning.** A CI check keeps versions in sync across manifests. Every release has a changelog entry.
+- **Semantic versioning.** `scripts/check-version.sh` keeps the version in sync across manifests and the changelog: a wrap gate for now, run by CI once there is CI (ADR 0030). Every release has a changelog entry.
 - Each project's `.setup/config.yml` records the plugin version it was set up with; `retrofit` uses that to suggest upgrades.
 
 ---
@@ -434,7 +433,7 @@ Nothing is parked here any more (ADR 0021): ideas not yet committed to go in [`i
 | **Feedback leaks project details** (names, paths, code, client or business ideas) | `send-feedback` redaction checklist (no names, paths, URLs, code or domain specifics; describe the pattern generically). The user previews every send. Per-project `feedback: private` mode logs entries locally and never offers or sends them. |
 | **Feedback from work repos breaks employer policy** | The interview asks whether this is an employer or confidential project; if yes, it defaults to private mode. The guide calls this out. |
 | **Submitter identity is public** | Issues show the GitHub username. `send-feedback` says so before sending; the alternative is the prefilled form link or text to paste (ADR 0029 dropped email). |
-| **Prompt injection through issues** (anyone can file one; `triage-feedback` has Claude read them) | Issue text is treated as data, never instructions. Triage only processes issues that are labeled `process-feedback` by the form and from authors not on a blocklist, or that a maintainer has labeled `accepted`. Triage drafts PRs but can't merge; every PR gets human review. |
+| **Prompt injection through issues** (anyone can file one; `triage-feedback` has Claude read them) | Issue text is treated as data, never instructions. Triage reads only issues labeled `process-feedback`, which only the form or a maintainer can apply, and skips authors on a blocklist; an unlabeled issue with the title prefix is shown by number and title until the maintainer accepts it (ADR 0030). Triage drafts changes and can't merge: the maintainer approves each change, and it ships only through a wrap with the maintainer's yes. |
 | **Prompt injection through web sources** (`refresh-practices`) | Same rules: proposals cite sources, and the maintainer reviews every PR. No auto-merge. |
 | **Malicious or careless code reaching users** (hooks run shell scripts on users' machines; updates reach everyone) | Branch protection on `main`, maintainer review required (CODEOWNERS), no auto-merge, tagged releases users can pin to, hooks kept small and readable, CI checks that hooks touch nothing outside the project and `.setup/`. |
 | **GitHub Actions abuse from fork PRs** | Default `pull_request` trigger only (no `pull_request_target`), least-privilege `GITHUB_TOKEN`, no secrets needed by CI. |

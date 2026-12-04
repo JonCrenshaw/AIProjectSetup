@@ -1,6 +1,6 @@
 # 0029. How process feedback is counted, snoozed and sent
 
-- Status: Accepted
+- Status: Accepted; partly superseded by 0030 (who adds the label to a tool-made issue, and when triage reads it)
 - Date: 2026-12-03
 
 ## Context
