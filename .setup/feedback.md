@@ -27,3 +27,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): A session was paused and resumed in the desktop app with its work still uncommitted (the user was about to approve a wrap). The resume ran the session-start status, which found a session-end record newer than the state file with uncommitted files and reported a "possible missed wrap", pointing at a transcript with a different session id. Nothing had been missed; the session doing the work was the one reading the warning.
   Suggestion: On a resume, don't call it a missed wrap when the uncommitted work is on the current branch and the session is resuming (or word it as "uncommitted work from before the pause"); check whether a resumed session keeps its session id so the record can be matched.
   Sent: no
+
+- 2026-12-03 · P-start · 0.4.1 · Claude Code · missing
+  What happened (process only): The state file's in-flight list held a "should be seen next session" check (a file a hook was expected to write at session start). The start steps have no step for checks like that, so it was only caught because the agent happened to look; it turned out the host didn't provide the input the hook relied on.
+  Suggestion: In start step 2, also look for in-flight items that name something to confirm at the next session start, and check each one before proposing the goal.
+  Sent: no

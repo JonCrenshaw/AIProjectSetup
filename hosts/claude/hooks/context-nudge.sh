@@ -2,8 +2,9 @@
 # project's status line records in .setup/local/context.json, or, where no status line runs (the
 # desktop app), works it out from the session transcript: the last assistant message's input
 # tokens (input + cache creation + cache read) over where compaction starts: context.window,
-# else CLAUDE_CODE_AUTO_COMPACT_WINDOW, else by the model session-start.sh recorded (near 400k
-# for models with a native 1M window, else 200k), raised to 1000000 once usage passes it.
+# else CLAUDE_CODE_AUTO_COMPACT_WINDOW, else by model (near 400k for models with a native 1M
+# window, else 200k): the transcript line's own model, else the one session-start.sh recorded
+# (ADR 0027, 0028). Raised to 1000000 once usage passes it.
 # At two levels it tells Claude to offer a checkpoint and a fresh session: context.nudge_at (default 60: at the next step boundary)
 # and context.urgent_at (default 90: now). Each level speaks once as usage climbs past it;
 # the level reached is kept per session_id in .setup/local/nudge.json. When usage falls back
@@ -47,18 +48,26 @@ if [ -z "$pct" ]; then
   # From the transcript: the last usage block in its final ~2 MB (lines can be 100 KB+).
   tp=$(aips_json_unescape "$(aips_json_str transcript_path)" | sed 's|\\|/|g')
   [ -n "$tp" ] && [ -f "$tp" ] || exit 0
-  u=$(tail -c 2000000 "$tp" 2>/dev/null | grep -o '"usage":{[^}]*}' | tail -n 1)
+  # Synthetic messages (no API call) are skipped: they carry no real usage or model.
+  line=$(tail -c 2000000 "$tp" 2>/dev/null | grep '"usage":{' | grep -v '"model":"<synthetic>"' | tail -n 1)
+  u=$(printf '%s\n' "$line" | grep -o '"usage":{[^}]*}' | tail -n 1)
   [ -n "$u" ] || exit 0
   tokens=$(( $(aips_json_num input_tokens "$u") + 0 ))
   tokens=$(( tokens + $(aips_json_num cache_creation_input_tokens "$u") + 0 ))
   tokens=$(( tokens + $(aips_json_num cache_read_input_tokens "$u") + 0 ))
   [ "$tokens" -gt 0 ] || exit 0
   # 100% = where compaction starts (ADR 0027): context.window, else the user's compaction
-  # window, else by model (last one session-start.sh recorded), else 200000.
+  # window, else by model, else 200000. The model is the one on that same transcript line (this
+  # session's, and the desktop app's SessionStart input has none: ADR 0028), else the last one
+  # session-start.sh recorded.
   window=$(aips_config context window '')
   case $window in ''|*[!0-9]*)
     window=$(tokens_of "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-}")
-    [ -n "$window" ] || window=$(compact_for "$(aips_json_str model "$(cat .setup/local/model.json 2>/dev/null)")")
+    if [ -z "$window" ]; then
+      model=$(aips_json_str model "$line")
+      [ -n "$model" ] || model=$(aips_json_str model "$(cat .setup/local/model.json 2>/dev/null)")
+      window=$(compact_for "$model")
+    fi
     # Past it: the compaction point was raised some other way (/autocompact).
     [ "$tokens" -gt "$window" ] && [ "$window" -lt 1000000 ] && window=1000000 ;;
   esac
