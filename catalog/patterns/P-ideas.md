@@ -33,6 +33,7 @@ Projects with an issue tracker the team already uses for this, or projects with 
 - One file per idea: `<paths.ideas><slug>.md`. A few lines is enough.
 - From the inbox: an item that survives triage but isn't committed becomes an idea file. One that is committed goes to its milestone instead.
 - **Committing to an idea** moves it to a milestone: add it to that milestone's doc or plan row and delete the idea file.
+- **Committing to part of an idea:** move that part to its milestone, trim the idea file to what's left, and add a line saying where the rest went ("At M4 planning, X moved into M4 PR 4"). The file still answers "what haven't we decided?", and a reader can follow the part that left.
 - Reviewed at milestone planning, with the rest of the plan (`P-milestones`): for each idea, commit it to this or a later milestone, keep it, or drop it.
 - Pruned at milestone close (or, without milestones, whenever `now.md`'s next step changes direction). An idea untouched over several milestones is a candidate for deletion.
 - Template: [`templates/idea.md`](../templates/idea.md).

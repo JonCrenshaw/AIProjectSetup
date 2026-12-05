@@ -47,3 +47,13 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): A PR's done-when could only be checked after merging, because the platform serves the file it adds only from the default branch. Planning hadn't noticed, so the wrap had to write the state file as "merged, check not yet done" and move the check to the next session.
   Suggestion: In milestone planning, ask for each done-when whether it can be seen on the branch; if not, say in the row that the check runs after merge and where its result is recorded.
   Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/44 · 2026-12-04
+
+- 2026-12-05 · P-milestones · 0.5.0 · Claude Code · friction
+  What happened (process only): The milestone's last planned PR held the end-to-end run that proves the done-when, the milestone close, and several small items left over from earlier PRs. It didn't fit one session and was split in two partway through. The close, which comes last, was the part pushed into a second session.
+  Suggestion: In the PR table, plan the milestone close as its own small PR after the done-when PR, and give leftover small items a PR of their own or attach them to earlier PRs, not to the PR that proves the done-when.
+  Sent: no
+
+- 2026-12-05 · P-adr · 0.5.0 · Claude Code · missing
+  What happened (process only): An early decision record stated a component's rules as lists (the commands it may use, the config keys it reads, what each part does). Later changes added to all three over several PRs and records, and none of them updated the lists or marked the old record as partly superseded. Only the milestone close's doc pass found it, so across two milestones the record still read as the contract while being wrong.
+  Suggestion: In the decision-record pattern and the wrap's consistency check: when a change adds to a list that an earlier record states as a rule, write the partly-superseding record (or a status-line note) in the same change.
+  Sent: no

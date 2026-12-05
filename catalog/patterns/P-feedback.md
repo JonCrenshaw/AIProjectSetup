@@ -4,7 +4,7 @@ title: Process feedback capture
 tier: core
 summary: Friction with the process is logged locally and silently, tagged by pattern ID, and offered for sending (with preview and approval) when a threshold is reached.
 skills: [start, wrap, send-feedback]
-capabilities: [Session-start event]
+capabilities: [Session-start event, Local-only files]
 requires: []
 config: [feedback.mode, feedback.threshold_entries, feedback.threshold_days, paths.feedback]
 guide: docs/patterns/P-feedback.md

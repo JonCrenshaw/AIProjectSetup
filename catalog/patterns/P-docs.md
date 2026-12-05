@@ -58,7 +58,7 @@ Some recommended patterns create a home of their own. When the pattern is on, `n
 | Pattern | Kind | Home | Check when |
 |---|---|---|---|
 | `P-milestones` | A milestone's goal, scope and PR table | `docs/milestones/`, one file per milestone | A PR in its table finishes or changes scope |
-| `P-ideas` | Ideas worth keeping but not committed to | `docs/ideas/`, one file per idea | An idea is committed to a milestone (delete its file) or dropped |
+| `P-ideas` | Ideas worth keeping but not committed to | `docs/ideas/`, one file per idea | An idea is committed to a milestone (delete its file) or dropped. Part of one committed: trim the file to what's left and say where the rest went |
 | `P-permissions` | Host settings: permission allowlist, plugin auto-enable | Each host's settings file (the host adapter names it) | `gates` or `permissions.allow` changes: the allowlist doesn't follow by itself |
 
 ### Instructions-file line

@@ -2,6 +2,12 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.5.1 (2026-12-05)
+
+- **`P-ideas`: committing to part of an idea.** Move that part to its milestone, trim the idea file to what's left, and note where the rest went. The ideas row that `P-docs` adds to a doc map says the same.
+- **Recovery reader and `start`:** the reader's report is checked against the evidence it cites before anything is filed, since a summary can distort what it summarizes. The reader's instructions now say why, and ask it to say when it's unsure.
+- `P-milestones` lists the feedback keys its close step reads; `P-feedback` lists local-only files among its capabilities. The plugin's description mentions feedback sending.
+
 ## 0.5.0 (2026-12-04)
 
 - **`send-feedback`**: sends a project's unsent process feedback upstream as one public issue. It rewrites project details into generic wording, shows the exact text, and posts only after the user approves it; without the PR host's tool it gives a prefilled issue form link. `private` mode never sends (ADR 0029).
