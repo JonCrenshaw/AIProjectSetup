@@ -25,7 +25,7 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
 - **Planning review, before writing the doc.** Read the whole remaining roadmap and the ideas folder, then decide with the user:
   - **This milestone's row:** is each committed item and design question still wanted here?
   - **Later rows:** does anything belong in this milestone now, or need to come first? Has what the last milestone taught made a later row wrong, mis-ordered or redundant? Fix those rows now.
-  - **Nothing orphaned:** every committed item is in exactly one milestone, and every design question sits with the work it blocks.
+  - **Nothing orphaned:** every committed item is in exactly one milestone, and every design question sits with the work it blocks. Look wherever the plan or roadmap lists future work, not only at milestone rows: tables of things still to build, open questions, risks whose mitigation is still to be built.
   - **Ideas:** commit each one to a milestone, keep it, or drop it.
   Record the outcome in the doc's first log line ("doc written. Planning review: …"), so a reader can see what was considered.
 - **Milestone close**, in the wrap of the milestone's last PR:
@@ -34,12 +34,13 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
   - **Process feedback:** look back over the whole milestone for friction with the plugin's process and add what isn't logged yet to the feedback log (`P-feedback`), one entry per item. Skip in `feedback.mode: never`.
   Record the outcome in the doc's last log line.
 - PRs are sized to finish, wrap included, in one session. A bursty time pattern means smaller PRs.
+- **Each done-when can be seen, and when.** For each PR's done-when, ask whether it can be checked on the branch. Some can't: a platform may serve a file only from the default branch, or the check needs a release. Then the row says the check runs after the merge and where its result is recorded (the doc's log, `now.md`), so the wrap doesn't have to invent that.
 - The doc changes as the milestone runs: the log records what happened, and scope changes are noted there with the reason.
 - Template: [`templates/milestone.md`](../templates/milestone.md).
 
 ```markdown
 ## Milestones
-Each milestone has a doc in `docs/milestones/`, written before the work starts, after a review of the remaining roadmap and the ideas folder, if any (still wanted? pull forward? later rows still right? nothing orphaned?). When one closes, check the whole doc map, prune the ideas, and log the milestone's process feedback. Later milestones are rows in the plan until their doc is written. `now.md` links the active one. Size each PR to finish in one session.
+Each milestone has a doc in `docs/milestones/`, written before the work starts, after a review of the remaining roadmap and the ideas folder, if any (still wanted? pull forward? later rows still right? any future work the plan lists that no milestone owns?). For each PR, say whether its done-when can be seen before the merge. When one closes, check the whole doc map, prune the ideas, and log the milestone's process feedback. Later milestones are rows in the plan until their doc is written. `now.md` links the active one. Size each PR to finish in one session.
 ```
 
 ## With host capabilities

@@ -16,34 +16,34 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
 - 2026-12-01 · P-milestones · 0.3.0 · Claude Code · friction
   What happened (process only): The planning review's orphan check looked only at milestone rows and open questions, and missed planned work listed elsewhere in the plan (a table of patterns not yet built), which no milestone owned. It was found later by chance.
   Suggestion: Make the orphan check name every place in the plan or roadmap that lists future work (catalog tables, open questions, risks with mitigations to build), not only milestone rows.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/44 · 2026-12-04
 
 - 2026-12-01 · P-docs · 0.3.0 · Claude Code · friction
   What happened (process only): Adopting the doc map on an existing project, the starter README row (what it is, what you need installed, how to run it) was too broad. The "what users need installed" part has its own trigger and urgency (same change, every time a requirement is added or dropped), so it had to be split into its own row. The single table also didn't scale past ~10 rows without grouping.
   Suggestion: Make "requirements: what users need installed or set up" its own starter row with a same-change trigger, and say in the template that rows may be grouped under headings.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/44 · 2026-12-04
 
 - 2026-12-02 · P-start · 0.3.0 · Claude Code · bug
   What happened (process only): A session was paused and resumed in the desktop app with its work still uncommitted (the user was about to approve a wrap). The resume ran the session-start status, which found a session-end record newer than the state file with uncommitted files and reported a "possible missed wrap", pointing at a transcript with a different session id. Nothing had been missed; the session doing the work was the one reading the warning.
   Suggestion: On a resume, don't call it a missed wrap when the uncommitted work is on the current branch and the session is resuming (or word it as "uncommitted work from before the pause"); check whether a resumed session keeps its session id so the record can be matched.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/44 · 2026-12-04
 
 - 2026-12-03 · P-start · 0.4.1 · Claude Code · missing
   What happened (process only): The state file's in-flight list held a "should be seen next session" check (a file a hook was expected to write at session start). The start steps have no step for checks like that, so it was only caught because the agent happened to look; it turned out the host didn't provide the input the hook relied on.
   Suggestion: In start step 2, also look for in-flight items that name something to confirm at the next session start, and check each one before proposing the goal.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/44 · 2026-12-04
 
 - 2026-12-03 · P-feedback · 0.4.2 · Claude Code · bug
   What happened (process only): The start step counted unsent feedback entries by counting `Sent: no` lines in the log. The log's header shows the entry format, which also contains a `Sent: no` line, so the count read one too many and reported the send threshold as reached when it wasn't. The wrong count had also been copied into the state file.
   Suggestion: Count only entries under the log's `## Entries` heading (or mark the format example so it can't match), and use the same rule in start, wrap and any session-start hook.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/44 · 2026-12-04
 
 - 2026-12-04 · P-start · 0.4.2 · Claude Code · friction
   What happened (process only): The start steps ran and proposed a goal, then the session sat idle while another session on the same project finished and merged two pieces of work. When the user came back, the start report (state file, uncommitted change, feedback count, proposed goal) was out of date. It was only noticed because a follow-up question made the agent read the files again.
   Suggestion: Before acting on a start report after a gap, or before the first edit, check whether the main branch or the state file has changed since start ran. If it has, say so and run start again.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/44 · 2026-12-04
 
 - 2026-12-04 · P-milestones · 0.4.2 · Claude Code · missing
   What happened (process only): A PR's done-when could only be checked after merging, because the platform serves the file it adds only from the default branch. Planning hadn't noticed, so the wrap had to write the state file as "merged, check not yet done" and move the check to the next session.
   Suggestion: In milestone planning, ask for each done-when whether it can be seen on the branch; if not, say in the row that the check runs after merge and where its result is recorded.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/44 · 2026-12-04

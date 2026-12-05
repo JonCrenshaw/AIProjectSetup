@@ -73,6 +73,10 @@ new_repo setup; breadcrumb $((now_s - day)) $((now_s - 3 * day)) 2
 run session-start session-start-startup.json
 check "start: missed wrap from uncommitted work at exit" eval 'ok && has "Possible missed wrap" && has "2 uncommitted" && has "/t/s.jsonl"'
 
+new_repo setup; breadcrumb $((now_s - day)) $((now_s - 3 * day)) 2
+run session-start session-start-resume.json
+check "start: resume with uncommitted work → work from before the pause, not a missed wrap" eval 'ok && hasnt "missed wrap" && has "Work from before the pause" && has "2 uncommitted" && has "/t/s.jsonl" && has "nothing was missed"'
+
 new_repo setup; echo x > a.txt; commit_at $((now_s - 2 * day)) "feat: a"; breadcrumb $((now_s - day)) $((now_s - 2 * day)) 0
 run session-start session-start-startup.json
 check "start: missed wrap from commits after now.md" eval 'ok && has "Possible missed wrap" && has "commits after"'

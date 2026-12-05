@@ -22,7 +22,9 @@ Very short sessions that only answer a question. The goal check is still worth i
 ## Implementation
 - Run the `start` skill, or follow the start steps in the instructions file.
 - Staleness recap: if `now.md` is older than `staleness.recap_after_days` (default 14), open with a three-line recap.
-- Missed wrap: if git shows commits or uncommitted changes newer than `now.md`, offer a recovery checkpoint before new work.
+- Missed wrap: if git shows commits or uncommitted changes newer than `now.md`, offer a recovery checkpoint before new work. A resumed session's own uncommitted work from before the pause isn't a missed wrap: say so instead.
+- Checks left for this start: in-flight items in `now.md` that name something to confirm at the next session start are checked before the goal is proposed.
+- Stale report: if time passes between the start report and the first edit, check whether the main branch or `now.md` changed meanwhile, and run start again if so.
 
 ## With host capabilities
 - **Session-start event:** runs the cheap checks automatically and injects a short status, so nobody has to ask.

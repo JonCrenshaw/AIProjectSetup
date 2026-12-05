@@ -232,7 +232,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 4. **Where wrong answers would hurt:** drafts the correctness principles and names `P-domain-audit` as available later. If the answers suggest confidential material, a privacy sub-step sets where it lives, how it's marked and what must never leave it.
 5. **Who is the authority on what:** drafts `P-authority`.
 6. **The load-bearing principle:** "What's the one design rule that, if broken, makes this hard to change later?" Claude suggests candidates if the user isn't sure.
-7. **Doc map:** "what will need explaining later, and where should it live?" Suggests rows by project shape (code, non-code, data-heavy) on top of the four starter rows; the user decides ([ADR 0022](decisions/0022-doc-map-core-pattern.md)).
+7. **Doc map:** "what will need explaining later, and where should it live?" Suggests rows by project shape (code, non-code, data-heavy) on top of the five starter rows; the user decides ([ADR 0022](decisions/0022-doc-map-core-pattern.md), [ADR 0031](decisions/0031-doc-map-requirements-row.md)).
 8. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
 9. **Feedback preference:** ask when it's worth sending (the default), always ask during wrap, or never.
 10. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, the doc map, the decisions README, the first milestone doc if any, `.gitattributes` (LF line endings), enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files come from each host adapter's templates when `P-permissions` is on; step 8 asks their questions and records the `permissions` keys; ADR 0024.)
