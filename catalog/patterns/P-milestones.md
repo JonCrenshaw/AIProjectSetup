@@ -6,7 +6,7 @@ summary: A short doc per milestone, written before the work starts, that splits 
 skills: [start, checkpoint, wrap]
 capabilities: [Fresh-context subagent]
 requires: [P-now]
-config: [paths.milestones, paths.doc_map]
+config: [paths.milestones, paths.doc_map, feedback.mode, paths.feedback]
 guide: docs/patterns/P-milestones.md
 ---
 
@@ -26,7 +26,7 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
   - **This milestone's row:** is each committed item and design question still wanted here?
   - **Later rows:** does anything belong in this milestone now, or need to come first? Has what the last milestone taught made a later row wrong, mis-ordered or redundant? Fix those rows now.
   - **Nothing orphaned:** every committed item is in exactly one milestone, and every design question sits with the work it blocks. Look wherever the plan or roadmap lists future work, not only at milestone rows: tables of things still to build, open questions, risks whose mitigation is still to be built.
-  - **Ideas:** commit each one to a milestone, keep it, or drop it.
+  - **Ideas:** commit each one (or part of one) to a milestone, keep it, or drop it.
   Record the outcome in the doc's first log line ("doc written. Planning review: …"), so a reader can see what was considered.
 - **Milestone close**, in the wrap of the milestone's last PR:
   - **Docs:** one pass over the whole doc map (`P-docs`), not only the rows that PR touched. Is each home still true? Are any docs dead? Is a planned home that's still unwritten still wanted?

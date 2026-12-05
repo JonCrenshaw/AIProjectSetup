@@ -119,7 +119,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 └── .setup/
     ├── config.yml              # setup record (plugin version, patterns, remote), feedback preference, thresholds, gates
     ├── feedback.md             # process feedback log (committed; it's about the process, not secrets)
-    └── local/                  # per-machine state, gitignored (Claude adapter): breadcrumb.json, context nudge state
+    └── local/                  # per-machine state, gitignored, any host: breadcrumb, context nudge state, feedback snooze
 ```
 
 ---
@@ -332,7 +332,7 @@ There are two loops, and they stay separate:
 Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, type (`friction` / `missing` / `unused` / `bug`), a description of the process (not the project), and a suggestion.
 
 **Raise (automatic):**
-- `wrap` offers to send when there are 5 or more unsent entries or it's been 30 days or more (configurable).
+- `start` and `wrap` offer to send when there are 5 or more unsent entries or the oldest is 30 days old or more (configurable). In `ask-every-wrap` mode, `wrap` also offers whenever there's at least one.
 - The Claude session-start hook raises the same offer, which covers sessions that never wrap.
 - "Not now" snoozes it, per machine, until a new entry is logged or `threshold_days` pass. "Never" sets `feedback.mode: private` (ADR 0029).
 
@@ -350,7 +350,7 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 
 - **The `refresh-practices` maintainer skill** reviews sources and compares them with the catalog, then proposes changes as a PR. Sources: Claude Code changelog and docs, Anthropic engineering posts, the AGENTS.md spec, OpenAI Codex plugin docs, Gemini CLI docs, the EGM repo, and a short list of trusted practitioner sources kept in `maintainer/sources.md`.
 - **Scheduled:** a weekly or biweekly cloud routine runs it and opens a PR. This avoids slowing every session.
-- **On open:** this repo's own session-start hook checks `last-reviewed` in `docs/now.md` and nudges if it's more than 14 days old.
+- **On open:** this repo's session start (`AGENTS.md`, step 3) checks `last-reviewed` in `docs/now.md` and suggests a review if it's more than 14 days old. No hook does this: the session-start hook ships to every project, and `last-reviewed` is a fact about this repo only (the load-bearing principle).
 - Every proposal states the source, what changes, which pattern IDs are affected, and the risk to existing projects.
 
 ---
@@ -384,7 +384,7 @@ Sized so each PR can be finished in one session.
 | **M2** | Setup interview | `new-project`, templates, `.setup/config.yml`, retrospective capture. | A fresh project generated from the interview, with feedback captured. |
 | **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. Paused after PR 5 for M3.5. Done 2026-12-03, released as 0.4.0. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
 | **M3.5** | Documentation standard | Taken up before M3 finishes because it's load-bearing (maintainer, 2026-12-01). Documentation is planned from the start, thorough, easy for an agent to read, and checked for staleness, in every project kind (code and non-code) and in this repo. Each project keeps a doc map (kind of explanation → home → when to check it): a new core pattern `P-docs`, filled by a `new-project` question that suggests rows by project shape (data-heavy: data models, a semantic layer from the start, every table and column described), and checked by the wrap's consistency pass. `project.kind` doesn't change. Named M3.5 so M4–M7 keep their numbers (ADRs refer to them). Doc: [`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md). | A generated code and non-code project each have a doc map; a wrap catches a change that skips a mapped home; this repo follows its own map. Any fundamental problem found is fixed or scheduled before M3 resumes. |
-| **M4** | Feedback loop | `send-feedback`, issue form, thresholds/snooze, the Claude session-start feedback line, maintainer `triage-feedback` with the release steps it shares with M6 (changelog citing issues, version bump, version-sync check, §13). Doc: [`milestones/m4-feedback-loop.md`](milestones/m4-feedback-loop.md). | One real feedback issue sent and triaged into a PR. |
+| **M4** | Feedback loop | `send-feedback`, issue form, thresholds/snooze, the Claude session-start feedback line, maintainer `triage-feedback` with the release steps it shares with M6 (changelog citing issues, version bump, version-sync check, §13). Doc: [`milestones/m4-feedback-loop.md`](milestones/m4-feedback-loop.md). Done 2026-12-05, released as 0.5.0 (done-when) and 0.5.1 (close). | One real feedback issue sent and triaged into a PR. |
 | **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages. Pages follow the M3.5 documentation standard. Say early that the plugin is built mainly for GitHub (PR, issue and feedback steps use it; other hosts get a compare link or text to paste). | A newcomer can install and set up a project using only the guide. |
 | **M6** | Refresh + retrofit | `refresh-practices` + scheduled routine; `retrofit` (including proposing doc homes and a doc map, M3.5); run retrofit on earlier projects built without the plugin. | First refresh PR merged; at least one existing project upgraded. |
 | **M7** | Second host | Codex adapter: fill in the contract, root manifest, install docs. Skills lint in CI: no host tool names in `skills/` or `catalog/` (§16). | Core loop works in Codex. |

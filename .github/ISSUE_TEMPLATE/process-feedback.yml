@@ -1,7 +1,7 @@
 # Issue form for process feedback sent from a project's .setup/feedback.md (ADR 0029).
 #
 # One issue holds one send: every entry the user approved, in the log's own entry format.
-# send-feedback (M4 PR 4) depends on this file in two ways, so keep them in step:
+# send-feedback depends on this file in two ways, so keep them in step:
 # - With the PR host's tool, it posts a body laid out like this form renders
 #   ("### <label>" per field, in this order), with this title prefix and no label.
 # - Without it, it builds a prefilled link: ?template=process-feedback.yml&<id>=<value>.
@@ -29,7 +29,7 @@ body:
     attributes:
       label: Plugin version
       description: The plugin version that sent these entries (from its manifest).
-      placeholder: "0.5.0"
+      placeholder: "0.5.1"
 
   - type: input
     id: host

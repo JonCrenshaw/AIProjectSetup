@@ -1,6 +1,6 @@
 # 0022. Documentation standard: a doc map, as core pattern `P-docs`
 
-- Status: Accepted
+- Status: Accepted; partly superseded by 0031 (the starter rows: five, with requirements split out)
 - Date: 2026-12-01
 
 ## Context

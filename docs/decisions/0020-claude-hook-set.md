@@ -1,6 +1,6 @@
 # 0020. Claude hook set: runtime, files, and limits
 
-- Status: Partly superseded by 0025 (the nudge: two flags, once per climb)
+- Status: Partly superseded by 0025 (the nudge: two flags, once per climb) and 0032 (the command and config lists; the session-start feedback line)
 - Date: 2026-11-30
 
 ## Context
