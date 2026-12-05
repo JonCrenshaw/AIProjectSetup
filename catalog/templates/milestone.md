@@ -18,7 +18,7 @@ Each PR is sized to finish, wrap included, in one session.
 
 | # | Branch | Contents | Done when |
 |---|---|---|---|
-| 1 | `<type>/m{{milestone_number}}-<slug>` | <What it changes.> | <How you can tell it's finished.> |
+| 1 | `<type>/m{{milestone_number}}-<slug>` | <What it changes.> | <How you can tell it's finished. If that can only be seen after the merge, say so and where the result is recorded.> |
 
 Order: <Which PRs depend on which, if any.>
 

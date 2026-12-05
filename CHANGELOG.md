@@ -2,6 +2,16 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.5.0 (2026-12-04)
+
+- **`send-feedback`**: sends a project's unsent process feedback upstream as one public issue. It rewrites project details into generic wording, shows the exact text, and posts only after the user approves it; without the PR host's tool it gives a prefilled issue form link. `private` mode never sends (ADR 0029).
+- **Feedback offer and snooze:** `start`, `wrap` and the Claude session-start hook offer a send at the threshold (`feedback.threshold_entries` or `feedback.threshold_days`). "Not now" snoozes it until a new entry or the days rule; "never" offers `feedback.mode: private`. Unsent entries are counted only under the log's `## Entries` heading, so the format example no longer counts (#44, ADR 0029).
+- **Doc map: requirements get their own starter row**, checked in the same change whenever a requirement is added or dropped, and rows may be grouped under headings past about ten. New projects get five starter rows. Projects set up earlier: copy the README row and narrow one copy to what users need installed (#44, ADR 0031).
+- **Session-start hook on resume:** a resumed session's own uncommitted work from before the pause is reported as that, not as a possible missed wrap (#44).
+- **`start`** checks the items `now.md` leaves to confirm at the next start before proposing the goal, and checks again whether the main branch or `now.md` changed if time passes before the first edit (#44).
+- **`P-milestones`:** the planning review looks for orphaned future work wherever the plan lists it (tables of things to build, open questions, risks), and each PR's done-when says if it can only be seen after the merge (#44). A milestone's close now summarizes its process feedback into the log.
+- `new-project` gitignores `.setup/local/` on every host, since tool-neutral skills write there too. The feedback issue form (`process-feedback`) is in the plugin's repository.
+
 ## 0.4.2 (2026-12-03)
 
 - **Context nudge reads the model from the transcript** (the last real assistant message), then from the session-start record. The desktop app's `SessionStart` input has no `model`, so 0.4.1's fix didn't reach it; in an Opus 5.5 session there the flags now come near 240k and 360k, not 120k (ADR 0028).

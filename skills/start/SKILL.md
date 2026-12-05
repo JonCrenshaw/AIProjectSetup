@@ -32,11 +32,13 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 2. **Staleness.**
    - If `now.md` names a PR or branch as in flight, check whether it has merged (the PR host's command-line tool if available, otherwise `git log` on the main branch). If it merged and `now.md` still says it's in flight, say so and offer a checkpoint to fix `now.md`.
    - If `now.md`'s date is older than `staleness.recap_after_days`, open with a three-line recap: where things stand, what was last done, the next step.
+   - **Checks left for this start.** If an in-flight or blocked item in `now.md` names something to confirm at the next session start (a file a hook should have written, a line the status should show, a fix to see live), check each one now and report what you saw, before proposing the goal.
 
 3. **Missed wrap.** Compare when `now.md` was last changed (its date and its last commit) with the latest commits on the current branch and any uncommitted changes.
    - Newer work than `now.md` means the last session probably ended without a checkpoint. Say what you see (commits, changed files) and offer a **recovery checkpoint**: the `checkpoint` skill, using what git shows plus the previous session's transcript (below) if the host provides transcript access. If the user accepts, run it **after step 6**, so its next step matches the confirmed goal.
    - **Session-end record.** If `.setup/local/breadcrumb.json` exists (written by the host's session-end event, where it has one), read it: when the last session ended, on which branch, how many uncommitted files it left, and its transcript path. A record newer than `now.md`'s last change that shows uncommitted files or commits after it is a stronger sign of a missed wrap than git alone. No record: use git as above. A record older than `now.md` doesn't rule out a missed wrap: the session that did the work may still be open and so wrote no record.
    - **Reading the transcript.** Where the host has transcript access and a transcript reader (its adapter notes say which), run the reader as a fresh-context subagent when the user accepts the recovery checkpoint. Give it the project folder, when `now.md` last changed, and this session's own transcript path (from the session-start status) so it can find the earlier transcripts and skip this one; the record's transcript path is only a hint, since the last session to end may not be the one that did the work. Treat its report as proposals: show them, and file only what the user agrees to, through the checkpoint. Without a reader, recover from git alone.
+   - **Resumed session.** If this session was resumed (the session-start status says so, or the user did), the uncommitted work may be this session's own from before the pause, which is not a missed wrap. Say what you see as work from before the pause, and offer recovery only if this session's history doesn't account for it.
    - If a session-start status was already injected into the context, use it rather than repeating the same checks.
    - Don't block on it: if the user declines, carry on.
 
@@ -58,6 +60,7 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
    Move nothing until the user agrees. Remove moved items from the inbox.
 
 6. **Confirm the goal.** Propose today's goal from the next step in `now.md` (and anything from steps 2–5) and ask the user to confirm or change it. Don't edit project files until they answer.
+   - **Before the first edit, if time has passed** since this report (the session sat idle, or another session may be working on the project): check whether the main branch or `now.md` changed since start ran. If either did, say what changed and run these steps again before editing.
 
 ## Output
 

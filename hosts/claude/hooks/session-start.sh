@@ -53,7 +53,8 @@ if [ -f "$now" ]; then
 fi
 
 # Missed wrap: the last session ended (breadcrumb) after now.md last changed, and left
-# commits or uncommitted changes newer than now.md.
+# commits or uncommitted changes newer than now.md. On a resume (input source "resume") it's
+# worded as work from before the pause, since this session may be the one that did it.
 bc=.setup/local/breadcrumb.json
 if [ -f "$bc" ] && [ -f "$now" ] && [ -z "$now_dirty" ]; then
   b=$(cat "$bc")
@@ -62,9 +63,18 @@ if [ -f "$bc" ] && [ -f "$now" ] && [ -z "$now_dirty" ]; then
   b_dirty=$(aips_json_num uncommitted "$b")
   if [ "${b_epoch:-0}" -gt "$now_epoch" ] &&
      { [ "${b_dirty:-0}" -gt 0 ] || [ "${b_head:-0}" -gt "$now_epoch" ]; }; then
-    printf '%s\n' "- Possible missed wrap: the last session (ended $(aips_json_str time "$b") on $(aips_json_str branch "$b")) left work newer than $now: ${b_dirty:-0} uncommitted file(s) at exit$( [ "${b_head:-0}" -gt "$now_epoch" ] && echo ', commits after the last now.md change')."
-    printf '%s\n' "  Its transcript: $(aips_json_unescape "$(aips_json_str transcript_path "$b")")"
-    printf '%s\n' "  Offer a recovery checkpoint (start step 3)."
+    ended="ended $(aips_json_str time "$b") on $(aips_json_str branch "$b")"
+    left="${b_dirty:-0} uncommitted file(s) at exit$( [ "${b_head:-0}" -gt "$now_epoch" ] && echo ', commits after the last now.md change')"
+    if [ "$(aips_json_str source)" = resume ]; then
+      # A resumed session may be the one that did the work (feedback #44): don't call it missed.
+      printf '%s\n' "- Work from before the pause: this session was resumed, and the last session to end ($ended) left work newer than $now: $left."
+      printf '%s\n' "  Its transcript: $(aips_json_unescape "$(aips_json_str transcript_path "$b")")"
+      printf '%s\n' "  If this session did that work, nothing was missed: carry on. Otherwise offer a recovery checkpoint (start step 3)."
+    else
+      printf '%s\n' "- Possible missed wrap: the last session ($ended) left work newer than $now: $left."
+      printf '%s\n' "  Its transcript: $(aips_json_unescape "$(aips_json_str transcript_path "$b")")"
+      printf '%s\n' "  Offer a recovery checkpoint (start step 3)."
+    fi
   fi
 fi
 

@@ -17,12 +17,14 @@ Every project, code or not, keeps a **doc map**: a short table listing each kind
 Without a plan, explanations end up wherever the session happened to put them, and "are the docs still right?" has no list to check against. Docs stay current when they change with the change and when someone is responsible for them. Review dates help less (ADR 0022). The map gives the wrap a concrete list and gives each kind of explanation exactly one home, so docs don't contradict each other.
 
 ## When you don't need it
-Never skip it. Minimal version: the four starter rows (instructions file, `now.md`, decision records, README).
+Never skip it. Minimal version: the five starter rows (instructions file, `now.md`, decision records, README, requirements).
 
 ## Implementation
 - The map is its own file at `paths.doc_map` (default `docs/doc-map.md`). The instructions file links to it in one line and never copies it. Template: [`templates/doc-map.md`](../templates/doc-map.md).
 - **Columns:** **Kind** (what needs explaining) · **Home** (a path, a folder, or a rule like "a README in each module folder") · **Check when** (the files or events whose change means "check this", in plain words or globs). Optional: **Checked by** (a command or test that enforces the row; it's information only, and commands still run as gates) and **Owner** (suggested when `project.team` isn't `solo`).
 - The rows belong to the project. Add a row when a new kind of explanation turns up; remove one when its home is gone.
+- **Requirements get their own row.** What users need installed or set up changes on its own trigger (a requirement added or dropped) and must change in the same change, so it doesn't share the README's broader row.
+- **Grouping:** past about ten rows, group rows under headings with the same columns.
 - **At every wrap:** for each changed file, find the rows whose "check when" applies, and ask whether that home was updated or is still true. Judge from the trigger, not a strict glob match: indirect drift is the case path filters miss. Also check the map: a home that no longer exists, or a new doc that no row covers.
 - **Misses are reported, not blocking.** The user fixes the doc or says why it isn't needed. The reason goes in the PR body.
 - **At milestone close:** one pass over the whole map. Is each home still true? Are any docs dead? Is a planned home that's still unwritten still wanted? (`P-milestones`.)
@@ -31,7 +33,7 @@ Never skip it. Minimal version: the four starter rows (instructions file, `now.m
 - **Planned homes:** a row may name a home that isn't written yet. That's planned, not missing: the first explanation of that kind creates it. The milestone-close pass asks whether a home still unwritten is still wanted.
 
 ### Suggested rows by shape
-`new-project` offers these on top of the four starter rows, picking the ones the interview answers point to. The user keeps, rewrites or drops each. Homes are defaults; use the project's own layout.
+`new-project` offers these on top of the five starter rows, picking the ones the interview answers point to. The user keeps, rewrites or drops each. Homes are defaults; use the project's own layout.
 
 | Shape | Kind | Home | Check when |
 |---|---|---|---|
