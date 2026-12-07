@@ -6,4 +6,4 @@
 
 **Why it might matter:** Design-stage work with a fresh-context review catches problems before code exists, and EGM already does it well (ADR 0012).
 
-**Worth doing when:** a project set up with the plugin has a feature big enough to need a spec, or the guide (M5) needs to explain how the two plugins fit together.
+**Worth doing when:** a project set up with the plugin has a feature big enough to need a spec. (At M5 planning, 2026-12-05: the guide explains how the two plugins fit together in M5 PR 7, without building the pattern.)

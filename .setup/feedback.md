@@ -57,3 +57,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): An early decision record stated a component's rules as lists (the commands it may use, the config keys it reads, what each part does). Later changes added to all three over several PRs and records, and none of them updated the lists or marked the old record as partly superseded. Only the milestone close's doc pass found it, so across two milestones the record still read as the contract while being wrong.
   Suggestion: In the decision-record pattern and the wrap's consistency check: when a change adds to a list that an earlier record states as a rule, write the partly-superseding record (or a status-line note) in the same change.
   Sent: no
+
+- 2026-12-07 · P-milestones · 0.5.1 · Claude Code · missing
+  What happened (process only): Milestone planning drafted the last PR with the done-when run and the milestone close together, the exact shape an unsent feedback entry from the previous milestone's close warned against. The planning review reads the roadmap and the ideas, but not the feedback log, so it was caught only because the wrap happened to read the log.
+  Suggestion: In the planning review, read the unsent feedback entries for the planning patterns (milestones, ideas) and apply them to the new plan, before they're sent upstream.
+  Sent: no

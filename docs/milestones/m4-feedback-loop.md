@@ -16,7 +16,7 @@ The plugin ships the send step, the issue form it targets and the threshold logi
 - **The best-practices refresh** (`refresh-practices`, plan §11): M6. M4 builds the PR pipeline the refresh will share (proposal → PR → changelog citing sources → version bump), not the refresh itself.
 - **Skills lint in CI** (no host tool names in `skills/` or `catalog/`, plan §16): moved to the M7 row, where the contract review for the second host needs it.
 - **A milestone-planning skill** and easier idea intake: still an idea ([`ideas/idea-intake-and-flagging.md`](../ideas/idea-intake-and-flagging.md)), to decide at M5 planning.
-- **The rest of the milestone-close review** (instructions bloat check, unused skills, skill candidates): still an idea ([`ideas/pattern-milestone-review.md`](../ideas/pattern-milestone-review.md)). Only the feedback summary at close comes into M4 (PR 4).
+- **The rest of the milestone-close review** (instructions bloat check, unused skills, skill candidates): still an idea (`ideas/pattern-milestone-review.md`, committed to M5 PR 4). Only the feedback summary at close comes into M4 (PR 4).
 - **Hosts other than Claude Code** for the session-start offer: M7. Elsewhere, `start` and `wrap` raise it.
 
 ## PRs

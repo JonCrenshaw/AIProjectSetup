@@ -201,7 +201,7 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-permissions` | Permission allowlist template | recommended | Leaves outward-facing commands *off* the list on purpose. |
 | `P-design-review` | EGM design stage | optional | Install EGM; use for features that need a spec. Not built; an idea: [`ideas/pattern-design-review.md`](ideas/pattern-design-review.md). |
 | `P-domain-audit` | Domain correctness audit skill | optional | E.g. a data-leakage check, sourced reference fixtures, a proofreading pass. The interview names it as available later. Not built; an idea: [`ideas/pattern-domain-audit.md`](ideas/pattern-domain-audit.md). |
-| `P-milestone-review` | Milestone-close review | optional | Instructions bloat check, unused-skill check, skill candidates. (The stale-doc pass belongs to `P-docs`, ADR 0022.) Not built; an idea: [`ideas/pattern-milestone-review.md`](ideas/pattern-milestone-review.md). |
+| `P-milestone-review` | Milestone-close review | optional | Instructions bloat check, unused-skill check, skill candidates. (The stale-doc pass belongs to `P-docs`, ADR 0022.) Committed to M5 PR 4: folded into `P-milestones`' close, and this ID retires there (ADR in that PR). |
 | `P-costs` | Cost tracking | optional | Track API and hosting spend. Not built; an idea: [`ideas/pattern-costs.md`](ideas/pattern-costs.md). |
 | `P-worktrees` | Parallel-session hygiene | optional | Clean up leftover worktrees from parallel sessions. Not built; an idea: [`ideas/pattern-worktrees.md`](ideas/pattern-worktrees.md). |
 
@@ -368,7 +368,7 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 
 - **Claude:** `claude plugin marketplace add JonCrenshaw/AIProjectSetup` then `claude plugin install aips@aips`. Cowork via marketplace or ZIP upload.
 - **OpenAI (later):** shared `skills/` plus root `plugin.json` (Agent Plugins format) and `.agents/plugins/marketplace.json`. First via `codex plugin marketplace add`; public directory submission (ZIP, verified identity, review; no hooks allowed) only if it's worth it.
-- **Semantic versioning.** `scripts/check-version.sh` keeps the version in sync across manifests and the changelog: a wrap gate for now, run by CI once there is CI (ADR 0030). Every release has a changelog entry.
+- **Semantic versioning.** `scripts/check-version.sh` keeps the version in sync across manifests and the changelog: a wrap gate for now, also run by CI from M5 PR 3 (ADR 0030). Every release has a changelog entry.
 - Each project's `.setup/config.yml` records the plugin version it was set up with; `retrofit` uses that to suggest upgrades.
 
 ---
@@ -385,9 +385,9 @@ Sized so each PR can be finished in one session.
 | **M3** | Claude hooks | Session start/end, pre-compaction, merge guard, recovery wrap, status line, settings templates. Paused after PR 5 for M3.5. Done 2026-12-03, released as 0.4.0. | Missed-wrap recovery demonstrated; merge guard blocks as designed. |
 | **M3.5** | Documentation standard | Taken up before M3 finishes because it's load-bearing (maintainer, 2026-12-01). Documentation is planned from the start, thorough, easy for an agent to read, and checked for staleness, in every project kind (code and non-code) and in this repo. Each project keeps a doc map (kind of explanation → home → when to check it): a new core pattern `P-docs`, filled by a `new-project` question that suggests rows by project shape (data-heavy: data models, a semantic layer from the start, every table and column described), and checked by the wrap's consistency pass. `project.kind` doesn't change. Named M3.5 so M4–M7 keep their numbers (ADRs refer to them). Doc: [`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md). | A generated code and non-code project each have a doc map; a wrap catches a change that skips a mapped home; this repo follows its own map. Any fundamental problem found is fixed or scheduled before M3 resumes. |
 | **M4** | Feedback loop | `send-feedback`, issue form, thresholds/snooze, the Claude session-start feedback line, maintainer `triage-feedback` with the release steps it shares with M6 (changelog citing issues, version bump, version-sync check, §13). Doc: [`milestones/m4-feedback-loop.md`](milestones/m4-feedback-loop.md). Done 2026-12-05, released as 0.5.0 (done-when) and 0.5.1 (close). | One real feedback issue sent and triaged into a PR. |
-| **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages. Pages follow the M3.5 documentation standard. Say early that the plugin is built mainly for GitHub (PR, issue and feedback steps use it; other hosts get a compare link or text to paste). | A newcomer can install and set up a project using only the guide. |
+| **M5** | Guide | GitHub Pages site, tutorial, one "why" page per pattern, per-tool pages (Claude Code in full, a Codex stub). Pages follow the M3.5 documentation standard. Say early that the plugin is built mainly for GitHub (PR, issue and feedback steps use it; other hosts get a compare link or text to paste). Also, from the planning review: minimal CI (link check plus the existing gates) and a `milestone` skill that runs planning and close, absorbing `P-milestone-review`. Doc: [`milestones/m5-guide.md`](milestones/m5-guide.md). | A newcomer can install and set up a project using only the guide. |
 | **M6** | Refresh + retrofit | `refresh-practices` + scheduled routine; `retrofit` (including proposing doc homes and a doc map, M3.5); run retrofit on earlier projects built without the plugin. | First refresh PR merged; at least one existing project upgraded. |
-| **M7** | Second host | Codex adapter: fill in the contract, root manifest, install docs. Skills lint in CI: no host tool names in `skills/` or `catalog/` (§16). | Core loop works in Codex. |
+| **M7** | Second host | Codex adapter: fill in the contract, root manifest, install docs, the full Codex guide page (M5 ships a stub). Skills lint in CI: no host tool names in `skills/` or `catalog/` (§16). | Core loop works in Codex. |
 
 **Real-world test:** use the plugin on the next new project as soon as M3 lands, and treat that as the first feedback round.
 
@@ -407,7 +407,7 @@ Sized so each PR can be finished in one session.
 **Still open (other tools and ecosystem):**
 - Who maintains the Agent Plugins spec; what OpenAI's portable format requires (M7).
 - ~~Design of the ~60% context nudge (M3).~~ Two flags, 60% and 90% (ADR 0025).
-- ~~**When ideas get considered.**~~ → reviewed at every milestone planning, with the whole remaining roadmap, and pruned at close: [ADR 0021](decisions/0021-three-states-for-future-work.md), in `P-milestones` and `P-ideas`. The rest (easier intake, flagging, a planning skill) is parked in [`ideas/idea-intake-and-flagging.md`](ideas/idea-intake-and-flagging.md).
+- ~~**When ideas get considered.**~~ → reviewed at every milestone planning, with the whole remaining roadmap, and pruned at close: [ADR 0021](decisions/0021-three-states-for-future-work.md), in `P-milestones` and `P-ideas`. The planning skill is committed to M5 PR 4 (the `milestone` skill); easier intake and flagging are parked in [`ideas/idea-intake-and-flagging.md`](ideas/idea-intake-and-flagging.md).
 - ~~**A documentation standard from the interview.**~~ → committed as milestone **M3.5** (§14 table): a doc map in every project kind; data projects are an example of project-specific rows ([`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md)).
 
 Nothing is parked here any more (ADR 0021): ideas not yet committed to go in [`ideas/`](ideas/), and committed work and its design questions go in a milestone row or doc.
@@ -420,7 +420,7 @@ Nothing is parked here any more (ADR 0021): ideas not yet committed to go in [`i
 |---|---|
 | Hooks and reminders become nagging | Thresholds, snooze, "never" settings; hooks that run every turn stay silent except at thresholds (the context nudge speaks once per climb, ADR 0025); feedback on the plugin itself catches this. |
 | Plugin updates change behavior in existing projects | Semantic versioning, changelog, version recorded per project, `retrofit` proposes changes instead of applying them. |
-| Instruction files bloat again | Checklists live in skills; size budget enforced by the milestone-close review. |
+| Instruction files bloat again | Checklists live in skills; size budget checked at milestone close (`P-milestones`, from M5 PR 4). |
 | Feedback leaks project details | Stripping step plus the user previewing the text before every send. |
 | Claude-specific assumptions leak into "neutral" skills | Skills lint in CI (no host tool names); the contract review when adding the second tool. |
 | The refresh chases fads | Each proposal must cite its source and the affected patterns; the maintainer approves every PR. |
