@@ -2,7 +2,7 @@
 
 *Updated: 2026-12-07 · last-reviewed (best practices): 2026-11-29*
 
-**Active branch / PR:** none; M5 PR 1 (planning doc) merged, from the cloud session branch `ccr-2dfe0380-b9dycx` in place of `docs/m5-guide-plan`
+**Active branch / PR:** none; a small docs PR merged after M5 PR 1 (M6 row gains a check for upstream changes that break what we rely on; idea `nudge-reads-autocompact-setting`), from the cloud session branch `ccr-2dfe0380-b9dycx`
 
 **Milestone:** M5 Guide is **active** ([`milestones/m5-guide.md`](milestones/m5-guide.md)): Pages site, tutorial, full pattern pages, tool pages (Claude Code, Codex stub), plus minimal CI and a `milestone` skill (plan and close, absorbing `P-milestone-review`). 11 PRs; PR 1 done. M4 and earlier done.
 
