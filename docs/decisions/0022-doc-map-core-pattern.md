@@ -26,7 +26,7 @@ What the research says, briefly:
    - **Misses are reported, not blocking.** The user fixes the doc or says why it isn't needed, and the PR body records the reason.
    - **The map is checked too:** a home that no longer exists, or a new doc that no row covers.
    - **No per-home review dates:** they nag, and git dates mean nothing.
-   - **Slower check:** one pass over the whole map when a milestone closes, part of `P-milestones`' close. Projects without milestones get no slow pass. This replaces the stale-doc audit in the idea [`pattern-milestone-review.md`](../ideas/pattern-milestone-review.md).
+   - **Slower check:** one pass over the whole map when a milestone closes, part of `P-milestones`' close. Projects without milestones get no slow pass. This replaces the stale-doc audit in the idea `pattern-milestone-review.md` (committed to M5 PR 4).
 4. **"Easy for an agent to read":** the rules `P-docs` adopts are:
    - plain Markdown with headings
    - one topic per file
