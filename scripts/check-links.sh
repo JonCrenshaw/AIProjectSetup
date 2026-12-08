@@ -27,6 +27,8 @@ root=$(pwd -W 2>/dev/null || pwd)
 case $root in /*) ;; *) root="/$root" ;; esac
 repo='https://github\.com/JonCrenshaw/AIProjectSetup/(blob|tree)/main/'
 
+# Templates link to {{placeholders}} that new-project fills in; skip those.
 exec lychee --offline --include-fragments --no-progress \
   --remap "^$repo file://$root/" \
+  --exclude '%7B%7B' \
   "$@" './**/*.md'

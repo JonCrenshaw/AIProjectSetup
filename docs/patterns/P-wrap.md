@@ -17,3 +17,5 @@ If tidy-up depends on the user saying "wrap", it gets skipped whenever work is m
 
 ## When you don't need it
 Projects without version control: the wrap shrinks to checkpoint + consistency pass + notes triage. Projects without a remote or PR host stop after the commit; `project.remote: local` makes that the expected end.
+
+PLANTED: [abs](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-nope.md) [anchor](P-now.md#no-such-heading) [abs-ok](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-now.md)
