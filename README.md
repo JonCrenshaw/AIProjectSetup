@@ -2,7 +2,7 @@
 
 A plugin and guide for setting up and running projects with an AI coding agent: how to start, keep context across sessions, record decisions and lessons, finish sessions cleanly, and keep improving the setup over time.
 
-> **Status: early (M3, M3.5 and M4 done).** The core session skills and the setup interview install in Claude Code; hooks, the recovery agent and settings templates ship in 0.4.0, and sending process feedback upstream (previewed and approved) in 0.5.0. The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
+> **Status: early (M3, M3.5 and M4 done).** The core session skills and the setup interview install in Claude Code; hooks, the recovery agent and settings templates ship in 0.4.0, and sending process feedback upstream (previewed and approved) in 0.5.0. The guide is at **https://joncrenshaw.github.io/AIProjectSetup/** (being written in M5). The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
 
 ## What it will be
 

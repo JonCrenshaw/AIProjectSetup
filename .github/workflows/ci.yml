@@ -1,0 +1,44 @@
+# CI: the repo's gates plus the link check (ADR 0033, plan §13 and §16).
+# Same commands as the wrap gates in .setup/config.yml, plus the link check.
+# Default pull_request trigger only (never pull_request_target), a read-only
+# token, no secrets. Actions are pinned to full commit SHAs; bump them by hand.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Version check
+        run: sh scripts/check-version.sh
+
+      - name: Script tests
+        run: sh tests/scripts/run.sh
+
+      - name: Hook tests
+        run: sh tests/hooks/run.sh
+
+      # The action only installs lychee here (it adds it to PATH); the check
+      # itself runs from the script, so CI and a local run use the same options.
+      - name: Install lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: --version
+          failIfEmpty: false
+          jobSummary: false
+
+      - name: Link check
+        run: sh scripts/check-links.sh

@@ -1,6 +1,12 @@
+---
+title: Load-bearing principle
+parent: Patterns
+nav_order: 2
+---
+
 # Load-bearing principle (`P-principle`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-principle.md`](../../catalog/patterns/P-principle.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-principle.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-principle.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

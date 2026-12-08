@@ -1,6 +1,12 @@
+---
+title: Context hygiene
+parent: Patterns
+nav_order: 10
+---
+
 # Context hygiene (`P-context`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-context.md`](../../catalog/patterns/P-context.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-context.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-context.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

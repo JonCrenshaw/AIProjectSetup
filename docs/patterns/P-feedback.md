@@ -1,6 +1,12 @@
+---
+title: Process feedback capture
+parent: Patterns
+nav_order: 11
+---
+
 # Process feedback capture (`P-feedback`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-feedback.md`](../../catalog/patterns/P-feedback.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-feedback.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-feedback.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

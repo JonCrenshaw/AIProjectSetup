@@ -1,6 +1,12 @@
+---
+title: Current-state snapshot (now.md)
+parent: Patterns
+nav_order: 4
+---
+
 # Current-state snapshot (now.md) (`P-now`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-now.md`](../../catalog/patterns/P-now.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-now.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-now.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

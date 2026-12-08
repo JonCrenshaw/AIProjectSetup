@@ -1,6 +1,12 @@
+---
+title: Local gates mirrored in CI
+parent: Patterns
+nav_order: 16
+---
+
 # Local gates mirrored in CI (`P-gates`)
 
-*Tier: recommended · Pattern file: [`catalog/patterns/P-gates.md`](../../catalog/patterns/P-gates.md)*
+*Tier: recommended · Pattern file: [`catalog/patterns/P-gates.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-gates.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

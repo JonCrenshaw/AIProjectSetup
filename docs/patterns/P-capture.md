@@ -1,6 +1,12 @@
+---
+title: Save as you go
+parent: Patterns
+nav_order: 6
+---
+
 # Save as you go (`P-capture`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-capture.md`](../../catalog/patterns/P-capture.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-capture.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-capture.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

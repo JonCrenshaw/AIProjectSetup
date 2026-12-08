@@ -1,6 +1,12 @@
+---
+title: Ideas parking lot
+parent: Patterns
+nav_order: 15
+---
+
 # Ideas parking lot (`P-ideas`)
 
-*Tier: recommended · Pattern file: [`catalog/patterns/P-ideas.md`](../../catalog/patterns/P-ideas.md)*
+*Tier: recommended · Pattern file: [`catalog/patterns/P-ideas.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-ideas.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

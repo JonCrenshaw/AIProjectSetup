@@ -1,0 +1,29 @@
+# GitHub Pages site for the guide (ADR 0033). Pages builds this folder from
+# the main branch with its built-in Jekyll; there is no build workflow.
+title: AIProjectSetup
+description: A plugin and guide for setting up and running projects with an AI coding agent.
+url: https://joncrenshaw.github.io
+baseurl: /AIProjectSetup
+
+# Theme, pinned to a release. Bump by hand (the M6 refresh can pick it up).
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+
+# Out of scope for M5: search, analytics, a theme of our own.
+search_enabled: false
+aux_links:
+  "Repository on GitHub": https://github.com/JonCrenshaw/AIProjectSetup
+aux_links_new_tab: false
+
+# The repo's internal docs live in this folder too. Everything here is
+# published unless it is listed below, so a new internal file or folder in
+# docs/ must be added (doc map, "The guide site" row).
+exclude:
+  - plan.md
+  - now.md
+  - doc-map.md
+  - decisions/
+  - milestones/
+  - ideas/
+  - verification/
