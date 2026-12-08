@@ -44,7 +44,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 | 6 | **Discovery interview over a fixed template** | The highest-value parts of each existing project (the load-bearing principle, who is the authority on what, domain correctness checks) can't be templated, only drawn out by asking. |
 | 7 | **Start small; add patterns only when needed** | Generalizes the existing rule "don't add a doc or skill until the pattern has happened twice." New projects start with a small core and add modules when the need shows up. |
 | 8 | **Save as you go; the wrap is a tidy-up, not the only save point** | A missed wrap then costs only tidiness, not context. |
-| 9 | **The wrap is tied to shipping** | Commit, PR and merge happen only inside `wrap`, so the consistency check and notes triage always run before work reaches `main`, whether or not the user says "wrap." |
+| 9 | **The wrap is tied to shipping** | Commit, PR and merge happen only inside `wrap` (except an early draft push for a check that runs only remotely, ADR 0035; merges always), so the consistency check and notes triage always run before work reaches `main`, whether or not the user says "wrap." |
 | 10 | **Lessons go where the next mistake would happen, not into a gotchas file** | Passive lessons files collect too much and are never read when they'd help (seen in practice). Lessons get routed to tests, skills, code or instructions. |
 | 11 | **Process feedback is captured automatically and sent with approval** | Capture is local and silent. Sending is raised by `wrap` and session start and approved by the user, so it doesn't depend on anyone remembering a command. |
 | 12 | **Recommend EGM for design work instead of rebuilding it** | It is well-tested, multi-tool, and complementary to what we build. |
@@ -133,7 +133,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
             │ start skill (or SessionStart hook on Claude):  │
             │  • load instructions file, now.md, active      │
             │    milestone doc                               │
-            │  • staleness checks (PR merged? >2 weeks gap?) │
+            │  • staleness (remote ahead? merged? >2 wks?)   │
             │  • missed-wrap check → offer recovery wrap     │
             │  • feedback threshold → offer to send          │
             │  • triage notes inbox                          │

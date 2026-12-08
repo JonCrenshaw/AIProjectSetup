@@ -1,6 +1,6 @@
 ---
 name: wrap
-description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback and offers to send it, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes. Commits, PRs and merges happen only through this skill.
+description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback and offers to send it, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes. Merges happen only through this skill, and so do commits and PRs, except an early push and draft PR for a check that runs only remotely.
 ---
 
 # Wrap
@@ -13,6 +13,7 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md), [`P-feedback`](../../ca
 - When asking for the yes for steps 6–10, list the files the commit will include, including any docs steps 1–5 wrote (ADRs, feedback entries).
 - **Don't run steps 6–10 without the user's yes.** A yes covers this wrap only, unless the user explicitly says it covers later wraps too.
 - Steps 1–5 change only docs and are safe to run while you wait.
+- **Early push for remote-only checks** (ADR 0035). When a check can only run remotely (CI on a pull request, a preview built from a pushed branch), you may commit the work so far, push the work branch and open a draft PR before the wrap, with the user's yes for that push. Never to the main branch, never a merge. Revert test commits planted for the check before the wrap. The wrap then finishes the same branch and PR (steps 6 and 8).
 - **No remote yet?** Settle step 7 before step 1, so the checkpoint and the commit match what will happen. If `project.remote` isn't set, ask where the repository should live (local only, private or public remote, or decide later) and record the answer with the user's yes ("decide later" leaves the key unset). For `private` or `public`, the offer names the remote that would be created: the project folder's name unless the user picks another, and its visibility. For `public`, say that the whole history becomes public.
 
 ## Project facts to read
@@ -42,6 +43,7 @@ Also follow the project's own conventions from its instructions file: commit mes
    - **The map itself:** does every home it names still exist? (A home that was never written is planned, not missing.) Did the change add a doc that no row covers?
    - Do docs, READMEs and the instructions file still describe what the code or content does? (With no doc map, this question is the whole doc check.)
    - Does the change respect the load-bearing principle? A decision made along the way has an ADR?
+   - Does the change add to, or contradict, a rule an earlier record states (a list of the commands, keys or parts it allows)? Then this change marks that record: a new record partly supersedes it, and the old record's status line says so (`adr` step 5).
    - Is the instructions file still under its size budget (about 150 lines)?
    If the host offers a fresh-context subagent, give it the diff, the doc map and the list of docs, and ask it to find contradictions and mapped homes the change should have touched; it hasn't seen this session, so it reads what's written, not what was meant. Tell it that `now.md` already describes the post-wrap state, so a branch or commit named there that doesn't exist yet is expected. Otherwise do the pass yourself.
    Fix what it finds: a missing decision record → the `adr` skill; a lesson → the `lesson` skill; stale docs → edit them; a map row that's wrong or missing → edit the map. **Doc-map misses are reported, not blocking:** list each one (row, home, why it may be stale) and let the user fix it or say why it isn't needed. Put each reason in the PR body (step 8). List anything else you can't fix for the user.
@@ -66,14 +68,14 @@ Also follow the project's own conventions from its instructions file: commit mes
 5. **Gates.** Run each command in `gates`. If one fails: stop. Record the failure in `now.md`, and if a PR exists or is created, leave it as a draft. Don't merge.
    **No gates yet?** If `gates` is empty but the project now has an evident check command (a test runner set up with tests in the repo, a `test` or `lint` script, a validator the session ran), offer to add it to `gates` in `.setup/config.yml`, and `P-gates` to `patterns`, so later wraps run it ([`P-gates`](../../catalog/patterns/P-gates.md)). If `patterns` is missing, write the core patterns plus `P-gates`, since a missing key means core only. Write it only with the user's yes; a no stands until the project's checks change. If the project has a CI workflow, say it should run the same command. Either way, run the command this wrap: with a yes it's a gate; with a no, report a failure to the user and let them decide whether to go on.
 
-6. **Commit.** If you're on the main branch, create a branch first, named by the project's convention. Stage only files that belong to this work. Write the message in the project's style (check recent `git log` if unsure). Never skip the project's commit checks.
+6. **Commit.** If you're on the main branch, create a branch first, named by the project's convention. After an early push, commit the rest on that branch. Stage only files that belong to this work. Write the message in the project's style (check recent `git log` if unsure). Never skip the project's commit checks.
 
 7. **Push.** No remote? Carry out what was settled under "The yes":
    - `private` or `public`, and the user said yes to creating it: create the remote with that visibility using the PR host's tool, then push. Creating a repository is outward-facing, so it needs that yes for this wrap. No tool available, or creating or pushing fails: say so and continue as below.
    - Otherwise (`local`, not decided, a no, or a failure): stop here and tell the user which steps were skipped (push, PR, merge, and the return to the main branch). Stay on the work branch so the user sees the work; merging it locally is their call. For `local` this is the expected end of a wrap, not a problem. End with the next step (below).
    - A remote that exists with a different visibility from `project.remote`: mention it, change nothing.
 
-8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, anything the consistency pass left open, and the reason for each doc-map miss the user chose not to fix. No tool available? Give the user the compare link and stop.
+8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, anything the consistency pass left open, and the reason for each doc-map miss the user chose not to fix. A draft PR from an early push: update its title and body and mark it ready instead of opening a new one. No tool available? Give the user the compare link and stop.
 
 9. **Merge.** If `wrap.merge` is true, merge with `wrap.merge_method` and delete the branch. If the PR needs review or checks first, leave it open and say so.
 

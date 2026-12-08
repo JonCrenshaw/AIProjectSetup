@@ -10,7 +10,7 @@ nav_order: 7
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 
-Commit, PR and merge happen only inside the wrap, which first checkpoints, checks consistency, triages notes and runs gates; git steps need the user's yes.
+Commit, PR and merge happen inside the wrap (an early draft push for a remote-only check aside), which first checkpoints, checks consistency, triages notes and runs gates; git steps need the user's yes.
 
 ## Why
 If tidy-up depends on the user saying "wrap", it gets skipped whenever work is merged some other way. Tying it to shipping means every merge made through the agent passes the consistency pass (ADR 0009). Asking before git steps keeps outward-facing actions under the user's control.

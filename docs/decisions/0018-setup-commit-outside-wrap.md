@@ -1,6 +1,6 @@
 # 0018. `new-project` makes one setup commit outside the wrap
 
-- Status: Accepted
+- Status: Partly superseded by 0035 (the setup commit is no longer the only exception to 0009)
 - Date: 2026-11-30
 
 ## Context

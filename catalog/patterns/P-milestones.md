@@ -37,6 +37,7 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
   - **Process feedback:** look back over the whole milestone for friction with the plugin's process and add what isn't logged yet to the feedback log (`P-feedback`), one entry per item. Skip in `feedback.mode: never`.
   Record the outcome in the doc's last log line.
 - PRs are sized to finish, wrap included, in one session. A bursty time pattern means smaller PRs.
+- **The close is its own PR**, after the one that proves the milestone's done-when. Leftover small items go in earlier PRs or the close, not the done-when PR.
 - **Each done-when can be seen, and when.** For each PR's done-when, ask whether it can be checked on the branch. Some can't: a platform may serve a file only from the default branch, or the check needs a release. Then the row says the check runs after the merge and where its result is recorded (the doc's log, `now.md`), so the wrap doesn't have to invent that.
 - The doc changes as the milestone runs: the log records what happened, and scope changes are noted there with the reason.
 - Template: [`templates/milestone.md`](../templates/milestone.md).

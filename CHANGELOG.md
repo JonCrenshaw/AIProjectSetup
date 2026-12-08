@@ -2,6 +2,15 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.0 (2026-12-08)
+
+- **`milestone` skill**: runs a milestone's planning review and its close from steps. Plan mode reviews the whole remaining roadmap, every idea and the project's unsent planning feedback (so a logged planning mistake isn't repeated while waiting for a release), then writes the doc with the review in its first log line. Close mode checks the whole doc map, prunes ideas, and adds three checks: the instructions file against its size budget, skills nobody used, and skill candidates. `P-milestone-review` retires into `P-milestones`' close; `wrap` and `start` hand over to the skill (ADR 0034, #51).
+- **Early push for remote-only checks:** when a check runs only remotely (CI on a pull request, a preview built from a pushed branch), the agent may push the work branch and open a draft PR before the wrap, with a yes; the wrap then finishes the same PR, and merges still happen only in the wrap. Projects set up earlier: copy the new "Finishing: wrap" line from `P-wrap`'s snippet into the instructions file to get the exception (ADR 0035, #51).
+- **`start` fetches first:** with a remote, it compares the main branch with the remote's before reading `now.md`, and offers to pull if the local copy is behind, so work merged elsewhere isn't proposed again (#51).
+- **Records' lists are rules:** a change that adds to a list an earlier decision record states (commands, keys, parts) marks that record partly superseded in the same change; `wrap`'s consistency pass checks it (#51).
+- **`P-milestones`:** plan the close as its own last PR, after the one that proves the done-when, and keep leftover items out of the done-when PR (#51).
+- The guide is published at https://joncrenshaw.github.io/AIProjectSetup/ (ADR 0033); the README links it.
+
 ## 0.5.1 (2026-12-05)
 
 - **`P-ideas`: committing to part of an idea.** Move that part to its milestone, trim the idea file to what's left, and note where the rest went. The ideas row that `P-docs` adds to a doc map says the same.

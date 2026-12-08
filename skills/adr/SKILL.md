@@ -26,7 +26,7 @@ Implements [`P-adr`](../../catalog/patterns/P-adr.md), as part of [`P-capture`](
    - **Consequences:** what this makes easier, harder or required.
    A **stub** mid-work (context + decision, consequences "to fill in at wrap") is fine; the wrap's consistency pass finishes it.
 
-5. **Superseding.** Never rewrite an accepted record. Write a new one that says what it supersedes and why, then change only the old record's status line to `Superseded by NNNN` (or `Partly superseded by NNNN` with a few words on which part).
+5. **Superseding.** Never rewrite an accepted record. Write a new one that says what it supersedes and why, then change only the old record's status line to `Superseded by NNNN` (or `Partly superseded by NNNN` with a few words on which part). This includes a change that only adds to a list the old record states as a rule.
 
 6. **Review (optional).** For a significant decision, if the host offers a fresh-context subagent, ask one to read the record cold and list missing alternatives or consequences.
 
