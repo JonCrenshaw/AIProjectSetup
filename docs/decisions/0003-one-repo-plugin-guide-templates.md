@@ -1,6 +1,6 @@
 # 0003. One repo holds the plugin, the guide and the templates
 
-- Status: Accepted
+- Status: Partly superseded by [0033](0033-guide-site-design.md) (skills don't link to guide pages)
 - Date: 2026-11-29
 
 ## Context

@@ -62,3 +62,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): Milestone planning drafted the last PR with the done-when run and the milestone close together, the exact shape an unsent feedback entry from the previous milestone's close warned against. The planning review reads the roadmap and the ideas, but not the feedback log, so it was caught only because the wrap happened to read the log.
   Suggestion: In the planning review, read the unsent feedback entries for the planning patterns (milestones, ideas) and apply them to the new plan, before they're sent upstream.
   Sent: no
+
+- 2026-12-07 · P-start · 0.5.1 · Claude Code · bug
+  What happened (process only): The local main branch was three merged PRs behind the remote (they were merged from cloud sessions). The start steps read the local current-state file, saw an older next step, and found no missed wrap, so the first report proposed work that was already done. Only an unrelated branch listing showed the remote was ahead.
+  Suggestion: In the start skill's staleness step, fetch first and compare the local main branch with the remote's; if the remote is ahead, say so and pull (or offer to) before reading the current-state file.
+  Sent: no

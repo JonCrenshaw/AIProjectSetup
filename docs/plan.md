@@ -38,7 +38,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 |---|---|---|
 | 1 | **Plugin, not a GitHub template repo** | Process updates reach every project from one place, and a template freezes on copy (earlier projects copied from each other have drifted apart). A plugin can run a discovery interview; a template can't. |
 | 2 | **The process lives in the plugin; project facts live in the project** | One generic `wrap` can serve every project by reading project-specific details (gates, extra places to record things) from the project's own files. Domain checks (e.g. a data-leakage audit) stay as project-local skills. |
-| 3 | **One repo: plugin, guide and templates** | Single source of truth. The guide is published from `docs/` via GitHub Pages, and skills link to their guide pages. |
+| 3 | **One repo: plugin, guide and templates** | Single source of truth. The guide is published from `docs/` via GitHub Pages, with this repo's internal docs excluded; catalog files name their guide page, and the plugin points users at the site (ADR 0033). |
 | 4 | **Skills are tool-neutral; each tool gets an adapter under `hosts/`** | Claude is fully built out. Adding a tool means meeting `hosts/CONTRACT.md`, not rewriting skills. |
 | 5 | **Claude first, other tools second** | That's where the user works most. OpenAI support is confirmed possible (EGM does it), so it's deferred, not ruled out. |
 | 6 | **Discovery interview over a fixed template** | The highest-value parts of each existing project (the load-bearing principle, who is the authority on what, domain correctness checks) can't be templated, only drawn out by asking. |
@@ -87,7 +87,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── refresh-practices/      # M6
 │   ├── triage-feedback/
 │   └── release/
-├── docs/                       # GitHub Pages site = the guide
+├── docs/                       # GitHub Pages site = the guide; internal docs below are excluded from it (ADR 0033)
 │   ├── index.md                # start here / tutorial
 │   ├── patterns/               # one "why" page per pattern (mirrors catalog/patterns)
 │   ├── hosts/                  # per-tool notes: what works where
