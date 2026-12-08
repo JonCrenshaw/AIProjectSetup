@@ -1,6 +1,6 @@
 # Easier idea intake, and flagging ideas that fit the current milestone
 
-*Parked: 2026-12-01 (what's left of the plan §15 question "When ideas get considered" after ADR 0021). Not committed to. At M5 planning (2026-12-05), the planning-skill part moved into M5 PR 4 (the `milestone` skill, [`milestones/m5-guide.md`](../milestones/m5-guide.md)).*
+*Parked: 2026-12-01 (what's left of the plan §15 question "When ideas get considered" after ADR 0021). Not committed to. At M5 planning (2026-12-05), the planning-skill part moved into M5 PR 4; the `milestone` skill now runs the planning review (ADR 0034).*
 
 **Idea:**
 - **Intake:** make filing an idea one documented, repeatable step, for example a "note: idea …" shortcut that writes a file in the ideas folder from the idea template.
@@ -8,7 +8,7 @@
 
 **Why it might matter:** Ideas that are hard to file stay in the inbox or in chat. And an idea that fits the current milestone otherwise waits a whole milestone to be seen.
 
-**Worth doing when:** an idea is lost in the inbox or in chat, or one that fit the milestone in progress is only seen at the next planning review. The `milestone` skill (M5 PR 4) would be the natural home for flagging.
+**Worth doing when:** an idea is lost in the inbox or in chat, or one that fit the milestone in progress is only seen at the next planning review. The `milestone` skill would be the natural home for flagging.
 
 **Evidence:**
 - 2026-12-01, M3.5 planning: the planning review ran from the `P-milestones` file because `now.md` pointed to it; no skill runs it, so another session or tool could skip steps or forget to record the outcome. Kept as an idea at that review.

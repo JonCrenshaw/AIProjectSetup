@@ -69,6 +69,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── wrap/
 │   ├── adr/
 │   ├── lesson/
+│   ├── milestone/
 │   ├── retrofit/
 │   └── send-feedback/
 ├── catalog/                    # the pattern library
@@ -196,13 +197,13 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-feedback` | Process feedback capture | core | §10. Opt-out at setup. |
 | `P-docs` | Documentation standard (doc map) | core | Each kind of explanation has one home and a "check when"; the wrap checks each change against the map, and milestone close checks all of it. [ADR 0022](decisions/0022-doc-map-core-pattern.md). |
 | `P-inbox` | Scratch notes inbox | recommended | `notes.txt`; add by saying "note: …"; triaged at start, cleared at wrap. |
-| `P-milestones` | Milestone planning docs | recommended | Doc before the work starts. PRs sized to finish in one session. |
+| `P-milestones` | Milestone planning docs | recommended | Doc before the work starts. PRs sized to finish in one session. Planning review and close run by the `milestone` skill (ADR 0034). |
 | `P-ideas` | Ideas parking lot | recommended | One file per idea not yet committed to; committed work goes in a milestone. Reviewed at milestone planning, pruned at close. |
 | `P-gates` | Local gates mirrored in CI | recommended | Code projects. |
 | `P-permissions` | Permission allowlist template | recommended | Leaves outward-facing commands *off* the list on purpose. |
 | `P-design-review` | EGM design stage | optional | Install EGM; use for features that need a spec. Not built; an idea: [`ideas/pattern-design-review.md`](ideas/pattern-design-review.md). |
 | `P-domain-audit` | Domain correctness audit skill | optional | E.g. a data-leakage check, sourced reference fixtures, a proofreading pass. The interview names it as available later. Not built; an idea: [`ideas/pattern-domain-audit.md`](ideas/pattern-domain-audit.md). |
-| `P-milestone-review` | Milestone-close review | optional | Instructions bloat check, unused-skill check, skill candidates. (The stale-doc pass belongs to `P-docs`, ADR 0022.) Committed to M5 PR 4: folded into `P-milestones`' close, and this ID retires there (ADR in that PR). |
+| `P-milestone-review` | Milestone-close review | retired | Its checks (instructions file size, unused skills, skill candidates) are part of `P-milestones`' close, run by the `milestone` skill ([ADR 0034](decisions/0034-milestone-skill-retires-milestone-review.md)). Never had a pattern file; the ID isn't reused. |
 | `P-costs` | Cost tracking | optional | Track API and hosting spend. Not built; an idea: [`ideas/pattern-costs.md`](ideas/pattern-costs.md). |
 | `P-worktrees` | Parallel-session hygiene | optional | Clean up leftover worktrees from parallel sessions. Not built; an idea: [`ideas/pattern-worktrees.md`](ideas/pattern-worktrees.md). |
 
@@ -223,6 +224,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 | `adr` | Claude while working | Creates a numbered ADR or ADR stub. |
 | `lesson` | Claude while working | Checks a lesson against the bar, then routes it (below) and proposes where it goes. Never writes silently. |
 | `retrofit` | user | Audits an existing project against the catalog and proposes upgrades as a PR. Also converts old `.claude/commands/` to skills. |
+| `milestone` | user, start (when the goal is planning or closing a milestone), wrap (the milestone's last PR) | **Plan:** the planning review (roadmap, orphans, ideas, unsent planning feedback), then the doc with the review in its first log line. **Close:** whole doc map pass, ideas pruned, instructions file size, unused skills, skill candidates, feedback summary, recorded in the last log line. No git (ADR 0034). |
 | `send-feedback` | user, or offered by wrap / session start at the threshold | Strips project details, shows the text, creates one GitHub issue (or gives a prefilled form link or text to paste; ADR 0029). |
 
 ### `new-project` interview
@@ -408,7 +410,7 @@ Sized so each PR can be finished in one session.
 **Still open (other tools and ecosystem):**
 - Who maintains the Agent Plugins spec; what OpenAI's portable format requires (M7).
 - ~~Design of the ~60% context nudge (M3).~~ Two flags, 60% and 90% (ADR 0025).
-- ~~**When ideas get considered.**~~ → reviewed at every milestone planning, with the whole remaining roadmap, and pruned at close: [ADR 0021](decisions/0021-three-states-for-future-work.md), in `P-milestones` and `P-ideas`. The planning skill is committed to M5 PR 4 (the `milestone` skill); easier intake and flagging are parked in [`ideas/idea-intake-and-flagging.md`](ideas/idea-intake-and-flagging.md).
+- ~~**When ideas get considered.**~~ → reviewed at every milestone planning, with the whole remaining roadmap, and pruned at close: [ADR 0021](decisions/0021-three-states-for-future-work.md), in `P-milestones` and `P-ideas`. The `milestone` skill runs the planning review (M5 PR 4, ADR 0034); easier intake and flagging are parked in [`ideas/idea-intake-and-flagging.md`](ideas/idea-intake-and-flagging.md).
 - ~~**A documentation standard from the interview.**~~ → committed as milestone **M3.5** (§14 table): a doc map in every project kind; data projects are an example of project-specific rows ([`milestones/m3.5-documentation.md`](milestones/m3.5-documentation.md)).
 
 Nothing is parked here any more (ADR 0021): ideas not yet committed to go in [`ideas/`](ideas/), and committed work and its design questions go in a milestone row or doc.
@@ -421,7 +423,7 @@ Nothing is parked here any more (ADR 0021): ideas not yet committed to go in [`i
 |---|---|
 | Hooks and reminders become nagging | Thresholds, snooze, "never" settings; hooks that run every turn stay silent except at thresholds (the context nudge speaks once per climb, ADR 0025); feedback on the plugin itself catches this. |
 | Plugin updates change behavior in existing projects | Semantic versioning, changelog, version recorded per project, `retrofit` proposes changes instead of applying them. |
-| Instruction files bloat again | Checklists live in skills; size budget checked at milestone close (`P-milestones`, from M5 PR 4). |
+| Instruction files bloat again | Checklists live in skills; size budget checked at milestone close (`P-milestones`, the `milestone` skill). |
 | Feedback leaks project details | Stripping step plus the user previewing the text before every send. |
 | Claude-specific assumptions leak into "neutral" skills | Skills lint in CI (no host tool names); the contract review when adding the second tool. |
 | The refresh chases fads | Each proposal must cite its source and the affected patterns; the maintainer approves every PR. |
