@@ -35,6 +35,7 @@ Two modes: **plan** and **close**. Ask which if the request doesn't say. **No gi
 
 3. **Write the doc** from the project's milestone template (or the plugin's [`templates/milestone.md`](../../catalog/templates/milestone.md)) at `<paths.milestones>m<N>-<slug>.md`:
    - PRs sized to finish, wrap included, in one session. For each done-when, say whether it can be seen on the branch; if only after the merge, say where its result is recorded.
+   - **The close gets its own PR**, last, after the PR that proves the milestone's done-when. Small items left over from earlier PRs go in an earlier PR or in the close, never in the done-when PR: a last PR holding the run, the close and the leftovers rarely fits one session.
    - The first log entry records the review: `<date>: doc written. Planning review: …`, with what was looked at, each orphan found and where it went, each idea's outcome, and the feedback entries applied (sub-bullets per question are fine). A reader should see that every row and every idea was considered.
 
 4. **Apply what was decided**, with the user's yes:

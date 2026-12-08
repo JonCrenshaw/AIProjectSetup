@@ -23,6 +23,7 @@ Projects with almost no design choices (a single document, a short script). Mini
 - Default folder `docs/decisions/`; override with `paths.decisions`.
 - Needs a record: anything that changes behavior users rely on, a new dependency or service, a change to the load-bearing principle, anything you'd have to explain twice.
 - A stub (context + decision) written during work is fine; the wrap fills in consequences.
+- **Lists in a record are rules.** When a change adds to a list an earlier record states (the commands it may use, the keys it reads, what each part does), mark that record partly superseded in the same change. Otherwise it keeps reading as the contract after it's wrong. The wrap's consistency pass checks this.
 - Template: [`templates/decisions-README.md`](../templates/decisions-README.md), written as the folder's README; the `adr` skill reads the format from it.
 
 ```markdown

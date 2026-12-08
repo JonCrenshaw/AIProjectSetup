@@ -25,7 +25,7 @@ Working agreements for AI agent sessions on this project. Read this at the start
 
 ## Session start
 
-Run the `start` skill. Without it: read this file and `{{paths.now}}`, check whether it is stale, and confirm the session goal before editing.
+Run the `start` skill. Without it: fetch and pull the main branch if the remote is ahead, read this file and `{{paths.now}}`, check whether it is stale, and confirm the session goal before editing.
 
 ## While working: save as you go
 
@@ -38,7 +38,7 @@ Run the `start` skill. Without it: read this file and `{{paths.now}}`, check whe
 
 ## Finishing: wrap
 
-Offer to wrap (`wrap` skill) when a piece of work looks finished or the user signals they're done. Never run its git steps without a yes. Commits, PRs and merges happen only as part of a wrap.
+Offer to wrap (`wrap` skill) when a piece of work looks finished or the user signals they're done. Never run its git steps without a yes. Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely. Merges happen only in the wrap.
 
 {{pattern_sections}}
 

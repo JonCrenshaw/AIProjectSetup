@@ -2,12 +2,12 @@
 
 *Updated: 2026-12-08 · last-reviewed (best practices): 2026-11-29*
 
-**Active branch / PR:** none; M5 PR 4 merged (`feat/m5-milestone-skill`): the `milestone` skill (plan and close modes), ADR 0034 retiring `P-milestone-review` into `P-milestones`' close; `wrap` and `start` hand over to it. Not released yet: goes in the M5 close release (PR 11)
+**Active branch / PR:** none; feedback triage of #51 merged (`feat/m5-triage-51`) and released as **0.6.0**: the `milestone` skill (M5 PR 4), early push for remote-only checks (ADR 0035), `start` fetches first, records' lists are rules, the close as its own PR. M5 PR 11 releases whatever comes after.
 
 **Milestone:** M5 Guide is **active** ([`milestones/m5-guide.md`](milestones/m5-guide.md)): Pages site, tutorial, full pattern pages, tool pages (Claude Code, Codex stub), plus minimal CI and a `milestone` skill (plan and close, absorbing `P-milestone-review`). 11 PRs; PRs 1–4 done. M4 and earlier done.
 
 **In flight:**
-- Feedback log: all sent (issue #51, 5 entries, 2026-12-08); triage with `maintainer/triage-feedback/` in its own session when convenient.
+- Feedback log: all sent; #51 triaged (four changes, one already done) and closed by the triage PR.
 - Not checked: whether the form applies its label for someone without triage access; only an outside account or the first outside issue can show it.
 - Not checked: whether the CLI's `SessionStart` input has `model` (ADR 0028; the desktop app's doesn't), and whether a resumed session keeps its `session_id` (the hooks page doesn't say).
 - Seen and not fixed: the desktop app runs no status line, and fires no `SessionEnd` when a session is closed or archived ([`hosts/claude/notes.md`](../hosts/claude/notes.md)). Recovery and the nudge don't depend on either.

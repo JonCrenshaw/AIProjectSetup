@@ -2,7 +2,7 @@
 id: P-wrap
 title: Wrap tied to shipping
 tier: core
-summary: Commit, PR and merge happen only inside the wrap, which first checkpoints, checks consistency, triages notes and runs gates; git steps need the user's yes.
+summary: Commit, PR and merge happen inside the wrap (an early draft push for a remote-only check aside), which first checkpoints, checks consistency, triages notes and runs gates; git steps need the user's yes.
 skills: [wrap, checkpoint]
 capabilities: [Pre-command guard, Fresh-context subagent, Permission model]
 requires: [P-now, P-capture]
@@ -27,11 +27,12 @@ Projects without version control: the wrap shrinks to checkpoint + consistency p
 - A failing gate stops the wrap: leave the PR as a draft and record the failure in `now.md`.
 - The wrap ends with the next step from `now.md` and a recommendation: continue in this session or start a fresh one, with a reason (see `P-context`).
 - Never run git steps without a yes. A yes covers later wraps in the same session only if the user says so.
+- **Early push for remote-only checks** (ADR 0035). When a check can only run remotely (CI on a pull request, a preview built from a pushed branch), the agent may commit the work so far, push the work branch and open a draft PR before the wrap, with the user's yes for that push. Never to the main branch, never a merge. Test commits planted for the check are reverted before the wrap. The wrap then runs as usual and finishes the same PR.
 
 ```markdown
 ## Finishing: wrap
 Offer to wrap when work looks finished or the user signals they're done. Never run git steps without a yes.
-Commits, PRs and merges happen only as part of a wrap.
+Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely. Merges happen only in the wrap.
 ```
 
 ## With host capabilities

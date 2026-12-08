@@ -1,6 +1,6 @@
 # 0009. The wrap is tied to shipping
 
-- Status: Accepted
+- Status: Partly superseded by 0035 (an early push and draft PR before the wrap, for checks that run only remotely; merges stay in the wrap)
 - Date: 2026-11-29
 
 ## Context

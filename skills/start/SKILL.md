@@ -27,6 +27,7 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 ## Steps
 
 1. **Load state.** Read the project instructions file (it may already be loaded), `now.md`, and the active milestone doc if `now.md` links one.
+   - **Remote first.** If the project has a remote, fetch it and compare the main branch with the remote's copy before reading `now.md`: work merged elsewhere (another machine, a cloud session) leaves the local copy describing an older state. Behind: say by how many commits and offer to pull (on the main branch, with a clean tree), then read `now.md` from the result. If the fetch fails (offline, no access), say so and carry on with the local copy.
    - No `now.md`? Say the project has no current-state file. Offer to create a minimal one (date + one next step, format in `P-now`), then go to step 6.
 
 2. **Staleness.**
@@ -61,7 +62,7 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 
 6. **Confirm the goal.** Propose today's goal from the next step in `now.md` (and anything from steps 2–5) and ask the user to confirm or change it. Don't edit project files until they answer.
    - If the goal is planning a milestone, or closing one, propose running the `milestone` skill for it.
-   - **Before the first edit, if time has passed** since this report (the session sat idle, or another session may be working on the project): check whether the main branch or `now.md` changed since start ran. If either did, say what changed and run these steps again before editing.
+   - **Before the first edit, if time has passed** since this report (the session sat idle, or another session may be working on the project): fetch again and check whether the main branch (local or remote) or `now.md` changed since start ran. If either did, say what changed and run these steps again before editing.
 
 ## Output
 

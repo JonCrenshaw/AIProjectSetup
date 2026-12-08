@@ -21,6 +21,7 @@ Very short sessions that only answer a question. The goal check is still worth i
 
 ## Implementation
 - Run the `start` skill, or follow the start steps in the instructions file.
+- Remote first: with a remote, fetch and compare the main branch with the remote's before reading `now.md`; if the local copy is behind, say so and offer to pull. Otherwise a merge made elsewhere leaves start proposing work that's already done.
 - Staleness recap: if `now.md` is older than `staleness.recap_after_days` (default 14), open with a three-line recap.
 - Missed wrap: if git shows commits or uncommitted changes newer than `now.md`, offer a recovery checkpoint before new work. A resumed session's own uncommitted work from before the pause isn't a missed wrap: say so instead.
 - Checks left for this start: in-flight items in `now.md` that name something to confirm at the next session start are checked before the goal is proposed.
