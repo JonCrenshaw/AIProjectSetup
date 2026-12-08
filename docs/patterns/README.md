@@ -37,12 +37,13 @@ Every pattern page has the same parts, in this order, so they read alike and a n
 
 | Part | What goes in it |
 |---|---|
-| Title | The pattern's title, then its ID in code and parentheses, as on this page's table; front matter front matter `title`, `parent: Patterns` and `nav_order` (its row in the table above). |
+| Title | The pattern's title, then its ID in code and parentheses, as on this page's table; front matter `title`, `parent: Patterns` and `nav_order` (its row in the table above). |
 | Header line | One italic line: tier, a link to its pattern file, and the skills that run it, if any. |
 | Summary | One or two sentences: the pattern in plain words. |
 | `## What it is` | What the project has or does, concretely: which file, which step, what it looks like. |
 | `## Why` | The problem it solves, and the ADR if there is one. |
 | `### In a session` | A short, made-up example of how it plays out: what happens without it, and with it. Tool-neutral, like the pattern itself. |
+| Extra sections (optional) | A `##` section a pattern needs and the others don't (`P-context`'s comparison with agent memory), placed after `## Why`. Rare; most pages have none. |
 | `## When you don't need it` | Honest cases where it's overhead. A core pattern says what its minimal version is. |
 | `## Start small` | The least you can do by hand, without the plugin, to get most of the benefit. |
 | `## Related` | Other pattern pages it depends on or works with, and its ADRs. |
