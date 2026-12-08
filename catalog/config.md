@@ -33,13 +33,13 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
-| `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap`; Claude hooks (ADR 0020); Claude recovery reader (ADR 0023) · `P-now` |
+| `paths.now` | path | `docs/now.md` | `start`, `checkpoint`, `wrap`, `milestone`; Claude hooks (ADR 0020); Claude recovery reader (ADR 0023) · `P-now`, `P-milestones` |
 | `paths.decisions` | folder | `docs/decisions/` | `adr`, `checkpoint`, `wrap`; Claude recovery reader (ADR 0023) · `P-adr` |
 | `paths.inbox` | path | `notes.txt` | `start`, `checkpoint`, `wrap`; Claude recovery reader (ADR 0023) · `P-start`, `P-inbox` |
-| `paths.feedback` | path | `.setup/feedback.md` | `new-project` (writes it); `start`, `wrap`, `send-feedback`; Claude session-start hook · `P-feedback`, `P-milestones` (the close's feedback summary) |
-| `paths.milestones` | folder | `docs/milestones/` | `start`, `wrap`; Claude hooks (ADR 0020) · `P-milestones`, `P-inbox` |
-| `paths.ideas` | folder | `docs/ideas/` | `start`, `wrap` · `P-ideas`, `P-inbox` |
-| `paths.doc_map` | path | `docs/doc-map.md` | `new-project` (writes it, step 10); `wrap` (consistency pass; whole-map pass at milestone close) · `P-docs` (ADR 0022), `P-wrap`, `P-milestones` |
+| `paths.feedback` | path | `.setup/feedback.md` | `new-project` (writes it); `start`, `wrap`, `send-feedback`, `milestone`; Claude session-start hook · `P-feedback`, `P-milestones` (unsent planning entries; the close's feedback summary) |
+| `paths.milestones` | folder | `docs/milestones/` | `start`, `wrap`, `milestone`; Claude hooks (ADR 0020) · `P-milestones`, `P-inbox` |
+| `paths.ideas` | folder | `docs/ideas/` | `start`, `wrap`, `milestone` · `P-ideas`, `P-inbox`, `P-milestones` |
+| `paths.doc_map` | path | `docs/doc-map.md` | `new-project` (writes it, step 10); `wrap` (consistency pass); `milestone` (whole-map pass at close) · `P-docs` (ADR 0022), `P-wrap`, `P-milestones` |
 
 ### Session start
 
@@ -59,7 +59,7 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
-| `feedback.mode` | `threshold` · `ask-every-wrap` · `private` · `never` | `threshold` | `new-project` (asks it; in `never`, skips the log and the retrospective); `start`, `wrap`, `send-feedback`; Claude session-start hook (offers only in `threshold` and `ask-every-wrap`) · `P-feedback`, `P-milestones` (the close skips its feedback summary in `never`) |
+| `feedback.mode` | `threshold` · `ask-every-wrap` · `private` · `never` | `threshold` | `new-project` (asks it; in `never`, skips the log and the retrospective); `start`, `wrap`, `send-feedback`, `milestone`; Claude session-start hook (offers only in `threshold` and `ask-every-wrap`) · `P-feedback`, `P-milestones` (the close skips its feedback summary in `never`) |
 | `feedback.threshold_entries` | integer ≥ 1 | `5` | `start`, `wrap`; Claude session-start hook · `P-feedback` |
 | `feedback.threshold_days` | integer ≥ 1 | `30` | `start`, `wrap`; Claude session-start hook · `P-feedback` |
 

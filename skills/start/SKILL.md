@@ -60,6 +60,7 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
    Move nothing until the user agrees. Remove moved items from the inbox.
 
 6. **Confirm the goal.** Propose today's goal from the next step in `now.md` (and anything from steps 2–5) and ask the user to confirm or change it. Don't edit project files until they answer.
+   - If the goal is planning a milestone, or closing one, propose running the `milestone` skill for it.
    - **Before the first edit, if time has passed** since this report (the session sat idle, or another session may be working on the project): check whether the main branch or `now.md` changed since start ran. If either did, say what changed and run these steps again before editing.
 
 ## Output

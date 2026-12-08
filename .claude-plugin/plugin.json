@@ -1,7 +1,7 @@
 {
   "name": "aips",
   "version": "0.5.1",
-  "description": "AIProjectSetup: set up and run projects with an AI coding agent. Setup interview for new projects; session start, checkpoint and wrap; decision records; lesson routing. Claude hooks for session status, compaction, a merge guard and a context nudge; missed-wrap recovery. Process feedback sent upstream after preview and approval.",
+  "description": "AIProjectSetup: set up and run projects with an AI coding agent. Setup interview for new projects; session start, checkpoint and wrap; milestone planning and close; decision records; lesson routing. Claude hooks for session status, compaction, a merge guard and a context nudge; missed-wrap recovery. Process feedback sent upstream after preview and approval.",
   "author": {
     "name": "AIProjectSetup contributors",
     "url": "https://github.com/JonCrenshaw/AIProjectSetup"
