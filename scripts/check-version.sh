@@ -2,7 +2,7 @@
 # Version check (plan §13, ADR 0030): the plugin version must match across every
 # manifest that carries one and the first version heading in CHANGELOG.md.
 # Run from the repo root, or pass the root: sh scripts/check-version.sh [root]
-# A wrap gate until the repo has CI; CI then runs the same command.
+# A wrap gate; CI runs the same command.
 root=${1:-.}
 main="$root/.claude-plugin/plugin.json"
 fail=0

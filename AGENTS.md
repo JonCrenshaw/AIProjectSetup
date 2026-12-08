@@ -50,6 +50,7 @@ Commits, PRs and merges happen only as part of a wrap.
 - **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`…). Branches: `<type>/m<N>-<slug>` (N may be a point milestone like `3.5`, inserted without renumbering later ones).
 - **ADRs** are numbered and append-only: supersede, never rewrite. What needs one: the doc map's "why" row.
 - **Patterns** have stable IDs (`P-…`). Each has a catalog file and a guide page (doc map).
+- **Gates and CI:** the wrap runs the gates in `.setup/config.yml`; CI runs the same commands plus one CI-only check, the link check (`sh scripts/check-links.sh`, which skips without lychee).
 - **Don't add** a doc, skill or hook until the need has come up twice.
 - Keep this file under ~150 lines. Checklists that grow belong in skills.
 

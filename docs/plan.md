@@ -88,6 +88,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── triage-feedback/
 │   └── release/
 ├── docs/                       # GitHub Pages site = the guide; internal docs below are excluded from it (ADR 0033)
+│   ├── _config.yml             # Pages config: theme, navigation, the excluded internal docs
 │   ├── index.md                # start here / tutorial
 │   ├── patterns/               # one "why" page per pattern (mirrors catalog/patterns)
 │   ├── hosts/                  # per-tool notes: what works where
