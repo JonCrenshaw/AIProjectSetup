@@ -1,6 +1,12 @@
+---
+title: Lessons go where the mistake would happen
+parent: Patterns
+nav_order: 9
+---
+
 # Lessons go where the mistake would happen (`P-lessons`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-lessons.md`](../../catalog/patterns/P-lessons.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-lessons.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-lessons.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

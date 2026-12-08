@@ -1,6 +1,12 @@
+---
+title: Scratch notes inbox
+parent: Patterns
+nav_order: 13
+---
+
 # Scratch notes inbox (`P-inbox`)
 
-*Tier: recommended · Pattern file: [`catalog/patterns/P-inbox.md`](../../catalog/patterns/P-inbox.md)*
+*Tier: recommended · Pattern file: [`catalog/patterns/P-inbox.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-inbox.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

@@ -1,6 +1,12 @@
+---
+title: Session start ritual
+parent: Patterns
+nav_order: 5
+---
+
 # Session start ritual (`P-start`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-start.md`](../../catalog/patterns/P-start.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-start.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-start.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

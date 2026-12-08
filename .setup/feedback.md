@@ -51,19 +51,24 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
 - 2026-12-05 · P-milestones · 0.5.0 · Claude Code · friction
   What happened (process only): The milestone's last planned PR held the end-to-end run that proves the done-when, the milestone close, and several small items left over from earlier PRs. It didn't fit one session and was split in two partway through. The close, which comes last, was the part pushed into a second session.
   Suggestion: In the PR table, plan the milestone close as its own small PR after the done-when PR, and give leftover small items a PR of their own or attach them to earlier PRs, not to the PR that proves the done-when.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/51 · 2026-12-08
 
 - 2026-12-05 · P-adr · 0.5.0 · Claude Code · missing
   What happened (process only): An early decision record stated a component's rules as lists (the commands it may use, the config keys it reads, what each part does). Later changes added to all three over several PRs and records, and none of them updated the lists or marked the old record as partly superseded. Only the milestone close's doc pass found it, so across two milestones the record still read as the contract while being wrong.
   Suggestion: In the decision-record pattern and the wrap's consistency check: when a change adds to a list that an earlier record states as a rule, write the partly-superseding record (or a status-line note) in the same change.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/51 · 2026-12-08
 
 - 2026-12-07 · P-milestones · 0.5.1 · Claude Code · missing
   What happened (process only): Milestone planning drafted the last PR with the done-when run and the milestone close together, the exact shape an unsent feedback entry from the previous milestone's close warned against. The planning review reads the roadmap and the ideas, but not the feedback log, so it was caught only because the wrap happened to read the log.
   Suggestion: In the planning review, read the unsent feedback entries for the planning patterns (milestones, ideas) and apply them to the new plan, before they're sent upstream.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/51 · 2026-12-08
 
 - 2026-12-07 · P-start · 0.5.1 · Claude Code · bug
   What happened (process only): The local main branch was three merged PRs behind the remote (they were merged from cloud sessions). The start steps read the local current-state file, saw an older next step, and found no missed wrap, so the first report proposed work that was already done. Only an unrelated branch listing showed the remote was ahead.
   Suggestion: In the start skill's staleness step, fetch first and compare the local main branch with the remote's; if the remote is ahead, say so and pull (or offer to) before reading the current-state file.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/51 · 2026-12-08
+
+- 2026-12-08 · P-wrap · 0.5.1 · Claude Code · friction
+  What happened (process only): A change could only be verified remotely (CI runs on pull requests; a hosted preview builds from a pushed branch), but the working agreement says commits, pushes and PRs happen only inside the wrap. The session had to stop, ask for an exception, then commit, push and open a draft PR mid-work, with planted test commits to revert. Nothing in the wrap pattern says how that early push relates to the wrap.
+  Suggestion: In the wrap pattern and the instructions template: allow pushing the work branch and opening a draft PR before the wrap when a check runs only remotely, with the user's yes; the wrap then checkpoints, commits the rest, marks the PR ready and merges (squash keeps the test commits out of main).
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/51 · 2026-12-08

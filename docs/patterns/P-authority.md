@@ -1,6 +1,12 @@
+---
+title: Who is the authority on what
+parent: Patterns
+nav_order: 3
+---
+
 # Who is the authority on what (`P-authority`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-authority.md`](../../catalog/patterns/P-authority.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-authority.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-authority.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

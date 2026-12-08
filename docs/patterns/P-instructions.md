@@ -1,6 +1,12 @@
+---
+title: Lean project instructions file
+parent: Patterns
+nav_order: 1
+---
+
 # Lean project instructions file (`P-instructions`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-instructions.md`](../../catalog/patterns/P-instructions.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-instructions.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-instructions.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

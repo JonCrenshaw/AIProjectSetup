@@ -1,6 +1,12 @@
+---
+title: Documentation standard (doc map)
+parent: Patterns
+nav_order: 12
+---
+
 # Documentation standard (doc map) (`P-docs`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-docs.md`](../../catalog/patterns/P-docs.md) · Decision: [ADR 0022](../decisions/0022-doc-map-core-pattern.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-docs.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-docs.md) · Decision: [ADR 0022](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0022-doc-map-core-pattern.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

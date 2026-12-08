@@ -1,6 +1,12 @@
+---
+title: Milestone planning docs
+parent: Patterns
+nav_order: 14
+---
+
 # Milestone planning docs (`P-milestones`)
 
-*Tier: recommended · Pattern file: [`catalog/patterns/P-milestones.md`](../../catalog/patterns/P-milestones.md)*
+*Tier: recommended · Pattern file: [`catalog/patterns/P-milestones.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-milestones.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

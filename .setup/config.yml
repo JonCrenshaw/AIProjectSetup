@@ -5,6 +5,7 @@ project:
   kind: code
   team: solo
   remote: public
+# CI (.github/workflows/ci.yml) runs these same commands, plus the link check.
 gates:
   - sh tests/hooks/run.sh
   - sh tests/scripts/run.sh

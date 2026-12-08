@@ -1,6 +1,12 @@
+---
+title: Decision records
+parent: Patterns
+nav_order: 8
+---
+
 # Decision records (`P-adr`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-adr.md`](../../catalog/patterns/P-adr.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-adr.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-adr.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

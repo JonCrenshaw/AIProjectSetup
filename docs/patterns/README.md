@@ -1,6 +1,13 @@
+---
+title: Patterns
+nav_order: 2
+has_children: true
+permalink: /patterns/
+---
+
 # Patterns
 
-One page per pattern: what it is, why it exists, and when you don't need it. The machine-readable pattern files are in [`catalog/patterns/`](../../catalog/patterns/).
+One page per pattern: what it is, why it exists, and when you don't need it. The machine-readable pattern files are in [`catalog/patterns/`](https://github.com/JonCrenshaw/AIProjectSetup/tree/main/catalog/patterns).
 
 | ID | Pattern | Tier |
 |---|---|---|

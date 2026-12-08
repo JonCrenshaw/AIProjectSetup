@@ -1,6 +1,12 @@
+---
+title: Permission allowlist template
+parent: Patterns
+nav_order: 17
+---
+
 # Permission allowlist template (`P-permissions`)
 
-*Tier: recommended · Pattern file: [`catalog/patterns/P-permissions.md`](../../catalog/patterns/P-permissions.md)*
+*Tier: recommended · Pattern file: [`catalog/patterns/P-permissions.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-permissions.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

@@ -1,6 +1,12 @@
+---
+title: Wrap tied to shipping
+parent: Patterns
+nav_order: 7
+---
+
 # Wrap tied to shipping (`P-wrap`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-wrap.md`](../../catalog/patterns/P-wrap.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-wrap.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-wrap.md)*
 
 > **Stub.** The full guide page (examples, how it plays out in a real session) comes in M5.
 

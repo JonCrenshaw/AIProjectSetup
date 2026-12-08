@@ -88,6 +88,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── triage-feedback/
 │   └── release/
 ├── docs/                       # GitHub Pages site = the guide; internal docs below are excluded from it (ADR 0033)
+│   ├── _config.yml             # Pages config: theme, navigation, the excluded internal docs
 │   ├── index.md                # start here / tutorial
 │   ├── patterns/               # one "why" page per pattern (mirrors catalog/patterns)
 │   ├── hosts/                  # per-tool notes: what works where
@@ -98,11 +99,11 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── doc-map.md              # this repo's own doc map (P-docs)
 │   ├── now.md                  # this repo's own current state
 │   └── plan.md                 # this file
-├── scripts/                    # version check (check-version.sh, a gate), later packaging and skill lint
+├── scripts/                    # version check (check-version.sh, a gate), link check (check-links.sh, CI), later packaging and skill lint
 ├── tests/                      # hook tests (tests/hooks/), script tests (tests/scripts/), triage dry-run file (tests/maintainer/); the run.sh files are gates
 └── .github/
     ├── ISSUE_TEMPLATE/process-feedback.yml
-    └── workflows/              # CI: manifest sync, link check, skill lint
+    └── workflows/              # CI (ci.yml): the gates and the link check; skill lint in M7
 ```
 
 **Files the plugin writes into a user's project:**
@@ -368,7 +369,7 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 
 - **Claude:** `claude plugin marketplace add JonCrenshaw/AIProjectSetup` then `claude plugin install aips@aips`. Cowork via marketplace or ZIP upload.
 - **OpenAI (later):** shared `skills/` plus root `plugin.json` (Agent Plugins format) and `.agents/plugins/marketplace.json`. First via `codex plugin marketplace add`; public directory submission (ZIP, verified identity, review; no hooks allowed) only if it's worth it.
-- **Semantic versioning.** `scripts/check-version.sh` keeps the version in sync across manifests and the changelog: a wrap gate for now, also run by CI from M5 PR 3 (ADR 0030). Every release has a changelog entry.
+- **Semantic versioning.** `scripts/check-version.sh` keeps the version in sync across manifests and the changelog: a wrap gate, also run by CI (`.github/workflows/ci.yml`, ADR 0030, ADR 0033), which runs every gate in `.setup/config.yml` plus the link check. Every release has a changelog entry.
 - Each project's `.setup/config.yml` records the plugin version it was set up with; `retrofit` uses that to suggest upgrades.
 
 ---
