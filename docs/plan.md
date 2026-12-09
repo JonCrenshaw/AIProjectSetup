@@ -90,9 +90,11 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   └── release/
 ├── docs/                       # GitHub Pages site = the guide; internal docs below are excluded from it (ADR 0033)
 │   ├── _config.yml             # Pages config: theme, navigation, the excluded internal docs
-│   ├── index.md                # start here / tutorial
+│   ├── index.md                # landing page: what this is, where to start
+│   ├── tutorial.md             # a first-time user's path: install, setup interview, first session
+│   ├── egm.md                  # how the plugin fits with EGM (§12)
 │   ├── patterns/               # one "why" page per pattern (mirrors catalog/patterns)
-│   ├── hosts/                  # per-tool notes: what works where
+│   ├── hosts/                  # one page per tool (what works where), plus using the patterns by hand
 │   ├── decisions/              # this repo's own ADRs
 │   ├── milestones/             # one doc per milestone: goal, scope, PR table
 │   ├── ideas/                  # parked ideas, one file each
