@@ -20,5 +20,6 @@ It's built for Claude Code first. The skills are written so other tools can be a
 
 - **New here?** The tutorial (coming soon) walks through install, the setup interview and a first session. Until then, the [README](https://github.com/JonCrenshaw/AIProjectSetup#readme) has the requirements and install steps.
 - **Want the why?** [Patterns](patterns/README.md) has one page per pattern: what it is, why it exists, and when you don't need it.
+- **Designing a big feature?** [Working with EGM](egm.md) explains how this plugin fits with the Elephant-Goldfish Model for design work.
 
 This guide is being written now (milestone M5), so some pages are still short.

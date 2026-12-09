@@ -2,9 +2,9 @@
 
 *Updated: 2026-12-08 · last-reviewed (best practices): 2026-11-29*
 
-**Active branch / PR:** none; M5 PR 6 merged (`docs/m5-pages-records`): full pages for `P-adr`, `P-lessons`, `P-context` (with the context / memory / knowledge comparison), `P-feedback`, `P-docs`. Released so far: **0.6.0**; M5 PR 11 releases what comes after.
+**Active branch / PR:** none; M5 PR 7 merged (`docs/m5-pages-recommended`): full pages for `P-inbox`, `P-milestones`, `P-ideas`, `P-gates`, `P-permissions`; an "Available later" section for the optional patterns; a new "Working with EGM" page (`docs/egm.md`). The same PR adds M8 Unattended runs to the plan. Released so far: **0.6.0**; M5 PR 11 releases what comes after.
 
-**Milestone:** M5 Guide is **active** ([`milestones/m5-guide.md`](milestones/m5-guide.md)): Pages site, tutorial, full pattern pages, tool pages (Claude Code, Codex stub), plus minimal CI and a `milestone` skill (plan and close, absorbing `P-milestone-review`). 11 PRs; PRs 1–6 done. M4 and earlier done.
+**Milestone:** M5 Guide is **active** ([`milestones/m5-guide.md`](milestones/m5-guide.md)): Pages site, tutorial, full pattern pages, tool pages (Claude Code, Codex stub), plus minimal CI and a `milestone` skill (plan and close, absorbing `P-milestone-review`). 11 PRs; PRs 1–7 done. M4 and earlier done. Next after M6: **M8 Unattended runs** (`P-unattended`, plan §14), before M7 (it keeps its number).
 
 **In flight:**
 - Feedback log: all sent; #51 triaged (four changes, one already done) and closed by the triage PR.
@@ -16,4 +16,4 @@
 - Decide whether to rename the local folder from `ClaudeProjectSetup` to `AIProjectSetup` (cosmetic; the GitHub name is what matters).
 - Branch protection on `main` (plan §16): deferred until there are outside contributors, since requiring review would block a solo maintainer.
 
-**Next concrete step:** M5 PR 7 (`docs/m5-pages-recommended`): full pages for `P-inbox`, `P-milestones` (describing the `milestone` skill), `P-ideas`, `P-gates`, `P-permissions` in the page format, an "available later" section for the optional patterns, and how the plugin fits with EGM (plan §12).
+**Next concrete step:** M5 PR 8 (`docs/m5-tutorial`): the tutorial, one path for a first-time user (install, `new-project`, the first `start` → work → `wrap`, what each file is for, where feedback goes), linking to the pattern pages and to the README's Requirements. Done when a fresh-context agent given only its text names every step and file without guessing.
