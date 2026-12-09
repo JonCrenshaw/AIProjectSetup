@@ -6,7 +6,7 @@ nav_order: 15
 
 # Ideas parking lot (`P-ideas`)
 
-*Tier: recommended · Pattern file: [`catalog/patterns/P-ideas.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-ideas.md) · Skill: [`milestone`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/milestone/SKILL.md)*
+*Tier: recommended · Pattern file: [`catalog/patterns/P-ideas.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-ideas.md) · Skills: [`milestone`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/milestone/SKILL.md), [`start`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/start/SKILL.md)*
 
 One short committed file per idea the project hasn't committed to. They're reviewed whenever a milestone is planned and pruned when one closes.
 
