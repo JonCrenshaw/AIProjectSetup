@@ -3,7 +3,7 @@ id: P-ideas
 title: Ideas parking lot
 tier: recommended
 summary: One committed file per idea not yet committed to, reviewed whenever a milestone is planned and pruned when one closes.
-skills: []
+skills: [milestone, start]
 capabilities: []
 requires: []
 config: [paths.ideas]
