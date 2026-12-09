@@ -25,10 +25,13 @@ fi
 # drive-letter form.
 root=$(pwd -W 2>/dev/null || pwd)
 case $root in /*) ;; *) root="/$root" ;; esac
-repo='https://github\.com/JonCrenshaw/AIProjectSetup/(blob|tree)/main/'
+# The pattern captures the rest of the path and the target puts it back ($1):
+# lychee 0.24 left a remap without that unapplied, and --offline then
+# excluded those links, so they went unchecked (found in M5 PR 9).
+repo='https://github\.com/JonCrenshaw/AIProjectSetup/(?:blob|tree)/main/(.*)'
 
 # Templates link to {{placeholders}} that new-project fills in; skip those.
 exec lychee --offline --include-fragments --no-progress \
-  --remap "^$repo file://$root/" \
+  --remap "^$repo file://$root/\$1" \
   --exclude '%7B%7B' \
   "$@" './**/*.md'

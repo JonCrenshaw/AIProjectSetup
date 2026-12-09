@@ -1,6 +1,6 @@
 # scripts/
 
-Repo tooling. Tests for `check-version.sh` live in `tests/scripts/run.sh`; `check-links.sh` is exercised by CI.
+Repo tooling. Tests for both scripts live in `tests/scripts/run.sh`; the `check-links.sh` cases run only where lychee is installed (CI has it).
 
 - `check-version.sh`: the plugin version must match across the manifests and the first version heading in `CHANGELOG.md` (plan §13, ADR 0030). A wrap gate in `.setup/config.yml`; CI runs the same command.
 - `check-links.sh`: lychee over every Markdown file, links inside the repo and their anchors, no network (ADR 0033). Run by CI; locally it prints SKIPPED if lychee isn't installed, so it isn't a wrap gate.

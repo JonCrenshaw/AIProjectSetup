@@ -7,7 +7,7 @@ nav_order: 2
 
 This page takes you from nothing installed to a first finished session: install the plugin, set up a new project with the setup interview, then run one session from start to wrap. Each step links to the pattern page that explains why it's there; you don't need to read those to follow along.
 
-The plugin runs in Claude Code today, so the commands here are Claude Code's. Skills are typed as `/aips:<name>`; asking in your own words ("start", "let's wrap up") works too.
+The plugin runs in [Claude Code](hosts/claude-code.md) today, so the commands here are Claude Code's. With another tool, see [using the patterns by hand](hosts/other-tools.md). Skills are typed as `/aips:<name>`; asking in your own words ("start", "let's wrap up") works too.
 
 ## 1. Check what you need
 

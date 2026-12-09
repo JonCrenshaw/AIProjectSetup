@@ -14,7 +14,7 @@ A plugin and guide for setting up and running projects with an AI coding agent: 
 
 The plugin works in any git project, but some steps use GitHub: opening and merging a pull request at the end of a session, and sending process feedback as a GitHub issue. On another host, or with no remote at all, those steps give you a compare link or text to paste, or stop after the commit.
 
-It's built for Claude Code first. The skills are written so other tools can be added later.
+It's built for Claude Code first. The skills are written so other tools can be added later; [Tools](hosts/README.md) says what works in each, and how to use the patterns by hand meanwhile.
 
 ## Where to start
 

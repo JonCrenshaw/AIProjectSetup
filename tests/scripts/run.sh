@@ -59,6 +59,20 @@ cr=$(printf '\r')  # not sed's \r, which BSD sed doesn't know
 for f in "$dir/.claude-plugin/plugin.json" "$dir/CHANGELOG.md"; do sed "s/\$/$cr/" "$f" > "$f.crlf" && mv "$f.crlf" "$f"; done; run
 check "CRLF files still pass" eval 'ok && grep -q "$cr" "$dir/CHANGELOG.md"'
 
+# Link check: an absolute github.com link to this repo is checked against the
+# local files (the remap), not skipped. Needs lychee; CI has it.
+if command -v lychee >/dev/null 2>&1; then
+  dir="$work/links"; mkdir -p "$dir"
+  printf '[b](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/b.md)\n' > "$dir/a.md"
+  out=$(cd "$dir" && ${AIPS_SH:-sh} "$root/scripts/check-links.sh" 2>&1); code=$?
+  check "link check: absolute link to a missing file fails" bad
+  printf '# B\n' > "$dir/b.md"
+  out=$(cd "$dir" && ${AIPS_SH:-sh} "$root/scripts/check-links.sh" 2>&1); code=$?
+  check "link check: absolute link to a file that exists passes" eval 'ok && ! has Excluded'
+else
+  echo "scripts tests: link check cases skipped (lychee not installed)"
+fi
+
 # Line endings: a CRLF script fails under dash (same check as tests/hooks/run.sh).
 out=$(grep -l "$(printf '\r')" "$root"/scripts/*.sh "$root"/tests/scripts/*.sh 2>/dev/null); code=0
 check "line endings: scripts and their tests are LF" eval '[ -z "$out" ]'
