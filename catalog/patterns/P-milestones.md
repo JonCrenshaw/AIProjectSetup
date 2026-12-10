@@ -44,7 +44,7 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
 
 ```markdown
 ## Milestones
-Each milestone has a doc in `docs/milestones/`, written before the work starts, after a review of the remaining roadmap and the ideas folder, if any (still wanted? pull forward? later rows still right? any future work the plan lists that no milestone owns?). For each PR, say whether its done-when can be seen before the merge. When one closes, check the whole doc map, prune the ideas, check this file's size, look for unused skills and skill candidates, and log the milestone's process feedback. The `milestone` skill runs both. Later milestones are rows in the plan until their doc is written. `now.md` links the active one. Size each PR to finish in one session.
+Each milestone has a doc in `docs/milestones/`, written before the work starts, after a review of the remaining roadmap and the ideas folder, if any (still wanted? pull forward? later rows still right? any future work the plan lists that no milestone owns?). For each PR, say whether its done-when can be seen before the merge. When one closes, check the whole doc map, prune the ideas, check this file's size, look for unused skills and skill candidates, and log the milestone's process feedback. The `milestone` skill runs both. Later milestones are rows in the plan or roadmap the doc map names until their doc is written. `now.md` links the active one. Size each PR to finish in one session.
 ```
 
 ## With host capabilities

@@ -28,8 +28,8 @@ Working agreements for AI agent sessions on this repository. Read this at the st
 
 ## While working: save as you go
 
-- A decision is made → write the ADR (or an ADR stub) now, in `docs/decisions/`.
-- A lesson is learned → route it to where the next mistake would happen (test, skill, code comment, this file), not to a lessons file. See plan §6.
+- A decision is made → write the ADR (or an ADR stub) now, in `docs/decisions/` (`adr` skill).
+- A lesson is learned → route it to where the next mistake would happen (test, skill, code comment, this file), not to a lessons file (`lesson` skill). See plan §6.
 - The project's state changes (next step, blocker, work in flight) → one-line update to `now.md`.
 - Writing an explanation → put it where the doc map ([`docs/doc-map.md`](docs/doc-map.md)) says; if no row fits, add one. The map also says which homes a change must keep true (for example, the README **Requirements** list); the wrap checks it.
 - Heavy reading or research → delegate to a subagent and keep only the summary.
