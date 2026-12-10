@@ -2,6 +2,10 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.4 (2026-12-09)
+
+- **The guide has moved to https://aips.joncrenshaw.net/**. The README links the new address. Links to the old `joncrenshaw.github.io/AIProjectSetup/` address are expected to redirect, but update any you saved.
+
 ## 0.6.3 (2026-12-09)
 
 - **Turn on auto-update:** auto-update is off by default for marketplaces other than Anthropic's, so installed copies fell behind. The tutorial and the Claude Code page now say how to turn it on once (the terminal's `/plugin` → Marketplaces → `aips`, or `"autoUpdate": true` on the `aips` entry under `extraKnownMarketplaces` in your user settings, which also works in the desktop app), and `new-project`'s closing report adds a line about it where the host has such a switch.

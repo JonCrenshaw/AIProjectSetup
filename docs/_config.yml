@@ -1,9 +1,11 @@
 # GitHub Pages site for the guide (ADR 0033). Pages builds this folder from
 # the main branch with its built-in Jekyll; there is no build workflow.
+# Served at the custom domain in docs/CNAME (M6 PR 2): Pages reads the domain
+# from that file, so url, baseurl and CNAME change together.
 title: AIProjectSetup
 description: A plugin and guide for setting up and running projects with an AI coding agent.
-url: https://joncrenshaw.github.io
-baseurl: /AIProjectSetup
+url: https://aips.joncrenshaw.net
+baseurl: ""
 
 # Theme, pinned to a release. Bump by hand (the M6 refresh can pick it up).
 remote_theme: just-the-docs/just-the-docs@v0.12.0
