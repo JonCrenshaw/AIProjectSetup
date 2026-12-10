@@ -3,7 +3,7 @@ id: P-docs
 title: Documentation standard (doc map)
 tier: core
 summary: A doc map says, for each kind of explanation the project needs, where it lives and when to check it; the wrap checks every change against it.
-skills: [wrap, new-project]
+skills: [wrap, new-project, milestone]
 capabilities: [Fresh-context subagent]
 requires: [P-wrap, P-instructions]
 config: [paths.doc_map]
@@ -53,11 +53,12 @@ Never skip it. Minimal version: the five starter rows (instructions file, `now.m
 Data-heavy is an add-on: a data project also gets the code or non-code rows that fit. Its rows start on day one, because describing tables and metrics later costs far more than describing them as they're made. A row's **Checked by** can name a project's own check (for example, one that fails when a column has no description); writing that check is project work.
 
 ### Rows by pattern
-Some recommended patterns create a home of their own. When the pattern is on, `new-project` adds its row next to the starter rows without asking (the user can still drop it). Paths follow `paths.*`.
+Some recommended patterns create a home of their own. When the pattern is on, `new-project` adds its rows next to the starter rows without asking (the user can still drop them), except the roadmap row, whose path comes from a question at setup. Paths follow `paths.*`.
 
 | Pattern | Kind | Home | Check when |
 |---|---|---|---|
 | `P-milestones` | A milestone's goal, scope and PR table | `docs/milestones/`, one file per milestone | A PR in its table finishes or changes scope |
+| `P-milestones` | Design and roadmap: later milestones, as rows until their doc is written | The plan or roadmap file the user names at setup (`new-project` asks); no answer, no row, and the `milestone` skill asks when it first needs one | A milestone is added, moved, dropped or closed |
 | `P-ideas` | Ideas worth keeping but not committed to | `docs/ideas/`, one file per idea | An idea is committed to a milestone (delete its file; links to it become plain text) or dropped. Part of one committed: trim the file to what's left and say where the rest went |
 | `P-permissions` | Host settings: permission allowlist, plugin auto-enable | Each host's settings file (the host adapter names it) | `gates` or `permissions.allow` changes: the allowlist doesn't follow by itself |
 

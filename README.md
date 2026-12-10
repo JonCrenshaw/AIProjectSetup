@@ -2,7 +2,7 @@
 
 A plugin and guide for setting up and running projects with an AI coding agent: how to start, keep context across sessions, record decisions and lessons, finish sessions cleanly, and keep improving the setup over time.
 
-> **Status: early (M3, M3.5 and M4 done).** The core session skills and the setup interview install in Claude Code; hooks, the recovery agent and settings templates ship in 0.4.0, and sending process feedback upstream (previewed and approved) in 0.5.0. The guide is at **https://joncrenshaw.github.io/AIProjectSetup/** (being written in M5); new users start with its [tutorial](https://joncrenshaw.github.io/AIProjectSetup/tutorial.html). The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
+> **Status: early (M3 to M5 done).** The core session skills and the setup interview install in Claude Code; hooks, the recovery agent and settings templates ship in 0.4.0, and sending process feedback upstream (previewed and approved) in 0.5.0, and the `milestone` skill in 0.6.0. The guide is at **https://joncrenshaw.github.io/AIProjectSetup/**; new users start with its [tutorial](https://joncrenshaw.github.io/AIProjectSetup/tutorial.html). The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
 
 ## What it will be
 
@@ -60,7 +60,7 @@ Installing from the desktop app, for one project only, checking it worked, and u
 - `/aips:new-project`: setup interview for a new, empty project.
 - `/aips:start`, `/aips:checkpoint`, `/aips:wrap`: start, save and finish a session.
 - `/aips:adr`, `/aips:lesson`: record a decision; route a lesson to where it belongs.
-- `/aips:milestone`: plan the next milestone (a review of the whole roadmap and the parked ideas, then the doc) or close the current one (doc map pass, ideas pruned, instructions file size, unused skills and skill candidates, feedback summary). Ships after 0.5.1.
+- `/aips:milestone`: plan the next milestone (a review of the whole roadmap and the parked ideas, then the doc) or close the current one (doc map pass, ideas pruned, instructions file size, unused skills and skill candidates, feedback summary). Since 0.6.0.
 - `/aips:send-feedback`: send the project's process feedback here as one public issue, after you approve the exact text. `start` and `wrap` offer it when enough has built up.
 
 This is early and changing; see [`docs/now.md`](docs/now.md) for current status. Install steps follow the [Claude Code plugin docs](https://code.claude.com/docs/en/discover-plugins); check there if a menu has moved.

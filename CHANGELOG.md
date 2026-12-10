@@ -2,6 +2,13 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.1 (2026-12-09)
+
+- **The guide is complete:** a tutorial that takes a first-time user from install (every route: CLI, desktop app, one-project scopes, updating) through `new-project` to a first wrap; a full "why" page for every pattern; tool pages for Claude Code, Codex (a stub until M7) and other tools; and a page on how the plugin fits with EGM. A newcomer test on the live site found gaps, now fixed (ADR 0033).
+- **`wrap`:** the consistency pass's fresh-context reviewer lists the project's files from version control, not a directory listing, so files in hidden folders aren't reported as missing.
+- **`new-project`:** with milestones on, it asks where later milestones will be listed and adds that roadmap row to the doc map (`P-docs`, "Rows by pattern"), so the `milestone` skill doesn't have to ask at its first planning. Projects set up earlier: the skill still asks and offers to add the row.
+- `P-ideas` lists `milestone` and `start` among its skills, and `P-docs` lists `milestone`. `P-milestones`' instructions-file line says later milestones are rows in the plan or roadmap the doc map names.
+
 ## 0.6.0 (2026-12-08)
 
 - **`milestone` skill**: runs a milestone's planning review and its close from steps. Plan mode reviews the whole remaining roadmap, every idea and the project's unsent planning feedback (so a logged planning mistake isn't repeated while waiting for a release), then writes the doc with the review in its first log line. Close mode checks the whole doc map, prunes ideas, and adds three checks: the instructions file against its size budget, skills nobody used, and skill candidates. `P-milestone-review` retires into `P-milestones`' close; `wrap` and `start` hand over to the skill (ADR 0034, #51).
