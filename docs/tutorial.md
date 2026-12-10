@@ -33,7 +33,21 @@ claude plugin install aips@aips --scope user
 
 **Check it worked:** open a new Claude Code session, in any folder (or run `/reload-plugins` in an open one), and type `/aips:`. You should see eight skills listed: `new-project`, `start`, `checkpoint`, `wrap`, `adr`, `lesson`, `milestone` and `send-feedback`. If they're missing, the install didn't take; run the commands again and read what they print.
 
-**Turn on auto-update.** An installed plugin is a cached copy, replaced only when the plugin's version changes, and auto-update is off by default for marketplaces other than Anthropic's. Turn it on once: run `/plugin` in a session, open the **Marketplaces** tab, select `aips` and turn auto-update on. Claude Code then refreshes the marketplace after a session starts, and the new version loads at your next launch (or run `/reload-plugins` when it says a plugin was updated) ([discover plugins](https://code.claude.com/docs/en/discover-plugins)).
+**Turn on auto-update.** An installed plugin is a cached copy, replaced only when the plugin's version changes, and auto-update is off by default for marketplaces other than Anthropic's. Turn it on once, in either of two ways:
+
+- **In the terminal:** run `/plugin`, open the **Marketplaces** tab, select `aips` and turn auto-update on. (The desktop app's plugin menu has no Marketplaces tab.)
+- **In your settings file** (works everywhere, including the desktop app): in your user settings, `~/.claude/settings.json`, add an `aips` entry with `"autoUpdate": true` under `extraKnownMarketplaces`:
+
+  ```json
+  "extraKnownMarketplaces": {
+    "aips": {
+      "source": { "source": "github", "repo": "JonCrenshaw/AIProjectSetup" },
+      "autoUpdate": true
+    }
+  }
+  ```
+
+Claude Code then refreshes the marketplace a few minutes into each session, and the new version loads at your next launch (or run `/reload-plugins` when it says a plugin was updated) ([discover plugins](https://code.claude.com/docs/en/discover-plugins), [settings reference](https://code.claude.com/docs/en/settings-reference.md)).
 
 **Updating by hand.** `claude plugin marketplace update aips`, then `claude plugin update aips@aips`. In the desktop app, use **+** → **Plugins** → **Manage plugins**. The `claude` command needs the CLI installed; the desktop app doesn't add it to your PATH.
 
