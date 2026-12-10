@@ -2,7 +2,7 @@
 
 A plugin and guide for setting up and running projects with an AI coding agent: how to start, keep context across sessions, record decisions and lessons, finish sessions cleanly, and keep improving the setup over time.
 
-> **Status: early (M3 to M5 done).** The core session skills and the setup interview install in Claude Code; hooks, the recovery agent and settings templates ship in 0.4.0, and sending process feedback upstream (previewed and approved) in 0.5.0, and the `milestone` skill in 0.6.0. The guide is at **https://joncrenshaw.github.io/AIProjectSetup/**; new users start with its [tutorial](https://joncrenshaw.github.io/AIProjectSetup/tutorial.html). The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
+> **Status: early (M3 to M5 done).** The core session skills and the setup interview install in Claude Code; hooks, the recovery agent and settings templates ship in 0.4.0, and sending process feedback upstream (previewed and approved) in 0.5.0, and the `milestone` skill in 0.6.0. The guide is at **https://aips.joncrenshaw.net/**; new users start with its [tutorial](https://aips.joncrenshaw.net/tutorial.html). The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
 
 ## What it will be
 
@@ -53,7 +53,7 @@ claude plugin marketplace add JonCrenshaw/AIProjectSetup
 claude plugin install aips@aips --scope user
 ```
 
-Installing from the desktop app, for one project only, checking it worked, and updating later: the guide's [tutorial, step 2](https://joncrenshaw.github.io/AIProjectSetup/tutorial.html#2-install-the-plugin).
+Installing from the desktop app, for one project only, checking it worked, and updating later: the guide's [tutorial, step 2](https://aips.joncrenshaw.net/tutorial.html#2-install-the-plugin).
 
 ### Skills
 
