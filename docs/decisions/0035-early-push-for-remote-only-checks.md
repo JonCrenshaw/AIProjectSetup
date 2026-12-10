@@ -1,6 +1,6 @@
 # 0035. An early push and draft PR before the wrap, for checks that run only remotely
 
-- Status: Accepted
+- Status: Accepted; partly superseded by 0037 (a second exception: the scheduled practices refresh)
 - Date: 2026-12-08
 
 ## Context

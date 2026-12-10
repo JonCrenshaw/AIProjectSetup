@@ -41,13 +41,13 @@ Offer to wrap when a piece of work looks finished or the maintainer signals they
 
 Wrap = update `now.md` (replace, don't append; exactly one next step) → check docs are consistent with what changed → triage notes → commit → push → PR → merge → `main` clean.
 
-Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely (ADR 0035). Merges happen only in the wrap.
+Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely (ADR 0035), and the scheduled practices refresh, which commits, pushes and opens a draft PR on its own `claude/` branch for the maintainer to review (ADR 0037). Merges happen only in the wrap.
 
 ---
 
 ## Conventions
 
-- **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`…). Branches: `<type>/m<N>-<slug>` (N may be a point milestone like `3.5`, inserted without renumbering later ones).
+- **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`…). Branches: `<type>/m<N>-<slug>` (N may be a point milestone like `3.5`, inserted without renumbering later ones). A scheduled task uses its host's prefix instead (`claude/refresh-YYYY-MM-DD`; ADR 0037).
 - **ADRs** are numbered and append-only: supersede, never rewrite. What needs one: the doc map's "why" row.
 - **Patterns** have stable IDs (`P-…`). Each has a catalog file and a guide page (doc map).
 - **Gates and CI:** the wrap runs the gates in `.setup/config.yml`; CI runs the same commands plus one CI-only check, the link check (`sh scripts/check-links.sh`, which skips without lychee).

@@ -1,0 +1,34 @@
+# M6 verification: cloud scheduled tasks and fetching docs
+
+*Checked 2026-12-10 against code.claude.com docs: a research subagent read them, then the quotes the design rests on were rechecked with `curl`. Scheduled tasks are a research preview, so recheck before relying on anything here (each practices review does). Decisions that follow are in [ADR 0037](../decisions/0037-practices-refresh-design.md).*
+
+Sources: [scheduled tasks](https://code.claude.com/docs/en/routines.md) (formerly routines), [cloud environments](https://code.claude.com/docs/en/cloud-environments.md), [skills](https://code.claude.com/docs/en/skills.md), [installing plugins](https://code.claude.com/docs/en/plugins/install.md).
+
+**How sure:** *confirmed* means quoted from the page with `curl`. *Subagent* means it was read by the subagent and not rechecked.
+
+## Scheduled tasks
+
+| Fact | Detail | How sure | Effect |
+|---|---|---|---|
+| Setup and triggers | Created from the web, the desktop app or `/schedule` in the CLI. Triggers: a schedule (cron in UTC, or one-off), an API call, GitHub events. Each run clones the chosen repositories and starts in auto mode. Commits and PRs appear as the task's owner. | Subagent | PR 8 sets it up; the prompt points at the skill file. |
+| Interval | Cron expressions running "more often than once per hour are rejected". | Confirmed | Every 14 days is far inside it. |
+| Cost | Runs "draw down subscription usage the same way interactive sessions do". There are hourly caps on runs, and no daily cap. | Confirmed (usage); subagent (caps) | Cost is small at one run per 14 days. |
+| Branches | "Claude pushes its work to a branch prefixed with `claude/` unless your prompt directs it to push to another branch." The proxy "doesn't limit which branches a push can update" and rejects deletions and tag pushes. GitHub rules apply to the owner's access, so "a rule that access can bypass doesn't block a run's push". | Confirmed | `claude/` is a default, not a guard. PR 8 decides a no-bypass ruleset on `main`. |
+| `gh` in a cloud task | `gh pr` and `gh issue` get a 403, because GraphQL is blocked. The REST fallback, `gh api repos/{owner}/{repo}/...`, works. | Confirmed | The skill opens PRs through REST. |
+| Other repositories | "An API request for another repository gets a 403", including archive downloads of public repos. | Confirmed | Release notes come from `raw.githubusercontent.com`, and EGM from its `.atom` feed (`maintainer/sources.md`). |
+| Network | New environments start at "Limited". The default allowlist includes `code.claude.com`, `github.com` and `raw.githubusercontent.com`. Other hosts go in the environment's allowed domains (`*.` wildcards work). | Confirmed (Limited); subagent (allowlist contents) | PR 8 adds the remaining hosts from `sources.md`. |
+| What loads | The repo's `CLAUDE.md`, `.claude/skills/` and the `.claude/settings.json` hooks load as "part of the clone". Skills are found only under `.claude/skills/` (or nested ones, or `--add-dir`). Marketplaces declared in the repo's settings don't load in Anthropic-hosted environments; plugins for cloud sessions are added at claude.ai. | Confirmed (clone); subagent (skills, marketplaces) | The prompt says to read `maintainer/refresh-practices/SKILL.md`. This plugin's hooks, the merge guard included, don't run there. |
+| Merging | No page documents a merge capability or a guard against merging. | Not found | The skill never merges; the PR review is the check. |
+
+## Plain-text forms of doc pages
+
+Each form below was fetched with `curl` and returned 200 on 2026-12-10.
+
+| Site | Form |
+|---|---|
+| Claude Code docs | `https://code.claude.com/docs/en/<page>.md`; index at `https://code.claude.com/docs/llms.txt`; changelog at `https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md` |
+| GitHub docs | `https://docs.github.com/api/article/body?pathname=/en/<path>` (listed in `https://docs.github.com/llms.txt`). Appending `.md` gives a 404. |
+| Codex | `https://learn.chatgpt.com/docs/<slug>.md` (index at `https://learn.chatgpt.com/docs/llms.txt`). Old `developers.openai.com/codex/` links redirect to new slugs. |
+| Gemini CLI | `https://geminicli.com/docs/<path>.md`; `https://geminicli.com/llms.txt` |
+| AGENTS.md spec | `https://raw.githubusercontent.com/agentsmd/agents.md/main/README.md` (`agents.md/llms.txt` is a 404) |
+| EGM history | `https://github.com/google/elephant-goldfish-model/commits/main.atom` |
