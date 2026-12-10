@@ -7,3 +7,7 @@
 **Why it might matter:** A user who opts a 1M model out of `auto` (`/autocompact 1m`, about 967K) gets the 60% and 90% flags at about 240K and 360K, when they're really about a quarter and a third of the way. That's early and noisy but not harmful. Once usage passes 400K, the nudge switches to measuring against 1M. Claude Code's one-time "Autocompact now defaults to 400k tokens" prompt lets users choose per model, which makes this case more likely.
 
 **Worth doing when:** someone reports early flags after changing their auto-compact window, or the M6 upstream-changes check finds that the setting has moved somewhere the hook can read.
+
+**Related ([practices review 2026-12-09](../verification/practices-review-2026-12-09.md)):** two more ways the nudge can measure against the wrong window.
+- **A model switched mid-session** isn't seen (ADR 0027). Claude Code has a `PostModelSwitch` hook event (since v2.1.251) that receives `from_model` and `to_model`; a hook could update `.setup/local/model.json` when it fires.
+- **The 400K default has exceptions** (model configuration docs, 2026-12-09): a resumed conversation already past 400K, more than about 180K tokens of system prompt, tools and instruction files, scheduled tasks (desktop and cloud), and Claude Code versions before v2.1.334 keep a larger window. The flags then fire early, never late.

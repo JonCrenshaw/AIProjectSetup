@@ -49,7 +49,7 @@ Two modes: **plan** and **close**. Ask which if the request doesn't say. **No gi
 
 Runs in the wrap of the milestone's last PR (wrap step 2), or on its own before that wrap. Read the milestone doc's log first: earlier PRs may have left notes for the close.
 
-1. **Doc map:** one pass over the whole map, not only the rows this milestone touched. Is each home still true? Are any docs dead? Is a planned home that's still unwritten still wanted? If the host offers a fresh-context subagent, give it the map and the milestone's diff and check each finding against the files before acting on it.
+1. **Doc map:** one pass over the whole map, not only the rows this milestone touched. Is each home still true? Are any docs dead? Is a planned home that's still unwritten still wanted? If the host offers a fresh-context subagent, give it the map and the milestone's diff, ask it to cite each finding (the file plus a heading or a short quote, or "unverified"), and check each finding against the files before acting on it.
 
 2. **Ideas:** prune the ideas folder. Drop what's no longer true; flag ideas untouched over several milestones.
 

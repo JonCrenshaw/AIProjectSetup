@@ -8,14 +8,14 @@ nav_order: 10
 
 *Tier: core · Pattern file: [`catalog/patterns/P-context.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-context.md) · Skills: [`checkpoint`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/checkpoint/SKILL.md)*
 
-Nothing important lives only in the conversation. Heavy reading goes to a helper agent, steps are sized to fit one session, and at a step boundary in a long session it's better to save and start fresh than to let the conversation be summarized.
+Nothing important lives only in the conversation. Parallel work, noisy output and fresh-eyes review go to a helper agent, steps are sized to fit one session, and at a step boundary in a long session it's better to save and start fresh than to let the conversation be summarized.
 
 ## What it is
 
 A few working habits, two of them written into the instructions file:
 
 ```markdown
-- Heavy reading or research → delegate it and keep only the summary.
+- Parallel work, long or noisy output, or a review that needs fresh eyes → delegate it and keep only the summary.
 - At a step boundary in a long session → offer to checkpoint and continue in a fresh session.
 ```
 
@@ -23,7 +23,7 @@ The others come from other patterns: state is saved as you go ([`P-capture`](P-c
 
 Where the tool supports it, the plugin adds some automation:
 
-- **A fresh-context helper agent** (a subagent) does the heavy reading: a large log, a long spec, a sweep of the codebase. Only its summary comes back into the session.
+- **A fresh-context helper agent** (a subagent) takes work that runs in parallel, produces long or noisy output (a large log, a sweep of the codebase), or needs a reviewer who hasn't seen the work. Only its summary comes back into the session. It isn't worth it just to save context: it costs tokens and time, and Claude Code's best-practices page now lists it as advice you can stop following.
 - **Before a conversation is summarized**, `checkpoint` runs, so `now.md` is current. **After**, the agent rereads `now.md` and the milestone doc.
 - **Context usage is shown**, and the agent speaks up twice as it climbs, measured as how far the session is toward the point where the tool summarizes it: at 60% it offers to checkpoint and continue fresh at the next step boundary; at 90% it offers that now. The levels are `context.nudge_at` and `context.urgent_at` in `.setup/config.yml` ([ADR 0025](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0025-two-level-context-nudge.md)).
 

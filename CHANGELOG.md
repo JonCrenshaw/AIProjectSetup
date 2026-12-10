@@ -2,6 +2,15 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.2 (2026-12-09)
+
+From a best-practices review of current Claude Code, Codex and practitioner guidance.
+
+- **Permissions follow your tool's permission mode.** Claude Code's terminal and VS Code sessions now start in auto mode, where a command off the allowlist goes to a classifier instead of a prompt. `P-permissions` no longer promises that push and merge always prompt: outward-facing commands are still never allowlisted, the plugin adds no `ask` or `deny` rules, and the approval is the yes the wrap asks for in chat. Your settings files don't change; to be prompted for every push in every mode, add an `ask` rule to your own settings (ADR 0036).
+- **Subagents are for parallel work, long or noisy output, and fresh-eyes review**, not for saving context on their own: they cost tokens and time, and Claude Code's best-practices page now lists context protection as outdated advice. `P-context` and the `AGENTS.md` template say so. Projects set up earlier may copy the new line from `P-context`'s snippet.
+- **Review findings cite their source:** the wrap's fresh-context reviewer and the `milestone` close ask for each finding to name the file plus a heading or a short quote, or to be marked "unverified" and checked before acting on it (after EGM's same rule).
+- `new-project` gives a corrected reason for keeping outward-facing commands off the allowlist. The Claude Code page and adapter notes are updated: auto mode, the `SessionEnd` budget (a per-hook timeout can raise it), hook output saved in the transcript, local settings needing trust, and the fields plugin agents ignore.
+
 ## 0.6.1 (2026-12-09)
 
 - **The guide is complete:** a tutorial that takes a first-time user from install (every route: CLI, desktop app, one-project scopes, updating) through `new-project` to a first wrap; a full "why" page for every pattern; tool pages for Claude Code, Codex (a stub until M7) and other tools; and a page on how the plugin fits with EGM. A newcomer test on the live site found gaps, now fixed (ADR 0033).

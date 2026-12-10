@@ -2,7 +2,7 @@
 id: P-permissions
 title: Permission allowlist template
 tier: recommended
-summary: Read-only and gate commands run without a prompt; outward-facing commands are left off the allowlist on purpose, so the prompt is the approval.
+summary: Read-only and gate commands run without a prompt; outward-facing commands are never allowlisted, and the host's own permission mode decides whether they prompt. The wrap's yes is the approval.
 skills: [new-project]
 capabilities: [Permission model]
 requires: []
@@ -11,10 +11,10 @@ guide: docs/patterns/P-permissions.md
 ---
 
 ## What
-The project ships a permission allowlist for its AI tool: commands that only read (status, diff, log, listing files) and the project's gate commands are allowed; commands that publish, push, merge, send or delete are not. The tool then asks before every outward-facing action.
+The project ships a permission allowlist for its AI tool: commands that only read (status, diff, log, listing files) and the project's gate commands are allowed; commands that publish, push, merge, send or delete are not. Whether those then prompt is up to the host's permission mode: a manual mode asks, an automatic mode may let its own checks decide. The plugin adds no rules to change that (ADR 0036).
 
 ## Why
-Too many prompts train the user to approve without reading, and a blanket allow removes the check entirely. Allowing the safe, frequent commands keeps prompts rare enough to read; leaving outward-facing ones off means the prompt the user sees is the approval the instructions file already asks for, enforced by the tool rather than by the agent's good behavior.
+Too many prompts train the user to approve without reading, and a blanket allow removes the check entirely. Allowing the safe, frequent commands keeps prompts rare enough to read; leaving outward-facing ones off keeps the host's own check (its prompt, or its automatic review) in place. The approval itself is the yes the wrap asks for in chat; where the host prompts too, that's a second yes.
 
 ## When you don't need it
 Tools with no permission model, or users who prefer to approve every command. Then the instructions file's "never run git steps without a yes" rule is the only check.
@@ -22,7 +22,7 @@ Tools with no permission model, or users who prefer to approve every command. Th
 ## Implementation
 - Allow: read-only version-control and file commands (beyond what the tool already allows without asking); one exact rule per command under `gates`; the commands under `permissions.allow`.
 - Never allow, in any shipped template or from `permissions.allow`: push, merge, release, publishing a package, creating issues or posting comments, creating repositories or changing their visibility, sending messages, deleting remote data. Local commits stay off too, in templates and from `permissions.allow`: they happen only in a wrap, with a yes.
-- No deny rules: a deny blocks the action even after the user approves it, and the prompt is meant to be the approval.
+- No `ask` or `deny` rules: the host's permission mode is the user's choice of how much to be asked, and the plugin doesn't override it (ADR 0036). A deny would also block the action after the user's yes. A user who wants a prompt for every push adds their own `ask` rule.
 - Plugin auto-enable (`permissions.auto_enable`): the host settings turn the plugin on for everyone who opens the folder. Suggested for shared or public projects.
 - Written into the project only with the user's approval (`new-project` step 10), since it changes how the tool behaves for everyone who opens the folder.
 - Config keys: `permissions.allow`, `permissions.auto_enable`, and `gates` ([`config.md`](../config.md), ADR 0024). They're tool-neutral; each host adapter builds its own file from them.
@@ -30,7 +30,7 @@ Tools with no permission model, or users who prefer to approve every command. Th
 
 ## With host capabilities
 - **Permission model:** the host adapter supplies the allowlist file in the tool's own format and says where it goes and how to build it.
-- Fallback: none. Without a permission model the tool either asks for everything or nothing, and the instructions file carries the rule alone.
+- Fallback: none. Without a permission model the tool either asks for everything or nothing, and the instructions file carries the rule alone, as it does in any mode where the host doesn't prompt.
 
 ## Signals to add it
 - The host has a permission model.
