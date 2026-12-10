@@ -1,6 +1,6 @@
 # 0009. The wrap is tied to shipping
 
-- Status: Partly superseded by 0035 (an early push and draft PR before the wrap, for checks that run only remotely; merges stay in the wrap)
+- Status: Partly superseded by 0035 (an early push and draft PR before the wrap, for checks that run only remotely; merges stay in the wrap) and 0037 (the scheduled practices refresh commits, pushes and opens a draft PR without a wrap; merges stay in the wrap)
 - Date: 2026-11-29
 
 ## Context

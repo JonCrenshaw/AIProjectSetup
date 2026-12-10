@@ -1,11 +1,11 @@
 ---
 name: release
-description: Maintainer only, not shipped. Prepare a plugin release on the current branch. Picks the version, writes the changelog entry covering everything since the last release (citing ADRs and feedback issues), bumps every manifest and runs the version check. Use at a milestone's end, from triage-feedback or refresh-practices, or when the maintainer asks for a release. The wrap ships it.
+description: Maintainer only, not shipped. Prepare a plugin release on the current branch. Picks the version, writes the changelog entry covering everything since the last release (citing ADRs and feedback issues), bumps every manifest and runs the version check. Use at a milestone's end, from triage-feedback, in the wrap of a refresh PR, or when the maintainer asks for a release. The wrap ships it.
 ---
 
 # Release
 
-The release steps that `triage-feedback`, `refresh-practices` and a milestone's end share (plan §10, §13; ADR 0030). This skill edits files on the current branch. It never commits, tags, pushes or merges: the wrap that follows does the git steps, with the maintainer's yes.
+The release steps that `triage-feedback`, a refresh PR's wrap and a milestone's end share (plan §10, §13; ADR 0030, ADR 0037). This skill edits files on the current branch. It never commits, tags, pushes or merges: the wrap that follows does the git steps, with the maintainer's yes.
 
 ## Steps
 
