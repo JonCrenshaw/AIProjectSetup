@@ -27,29 +27,33 @@ claude plugin marketplace add JonCrenshaw/AIProjectSetup
 claude plugin install aips@aips --scope user
 ```
 
-`--scope user` turns it on in every project. Then open a new Claude Code session, in any folder, and type `/aips:`. You should see eight skills listed: `new-project`, `start`, `checkpoint`, `wrap`, `adr`, `lesson`, `milestone` and `send-feedback`.
+`--scope user` turns it on in every project. To turn it on for one project only, run the install from that project's folder with `--scope project` (shared with others through `.claude/settings.json`) or `--scope local` (only for you).
 
-No terminal, or only the desktop app? The README's [Install](https://github.com/JonCrenshaw/AIProjectSetup#install-claude-code) section has the desktop app's menus, installing for one project only, and updating later.
+**Only the desktop app (Code tab)?** The docs don't describe a desktop menu for adding a marketplace, so type `/plugin marketplace add JonCrenshaw/AIProjectSetup` in any session. Then click **+** next to the prompt box → **Add plugins** (or **Plugins** → **Browse plugins**), pick `aips`, and choose a scope: user, this project, or local.
+
+**Check it worked:** open a new Claude Code session, in any folder (or run `/reload-plugins` in an open one), and type `/aips:`. You should see eight skills listed: `new-project`, `start`, `checkpoint`, `wrap`, `adr`, `lesson`, `milestone` and `send-feedback`. If they're missing, the install didn't take; run the commands again and read what they print.
+
+**Updating later.** An installed plugin is a cached copy, replaced only when the plugin's version changes, and auto-update is off for marketplaces other than Anthropic's. Update by hand: `claude plugin marketplace update aips`, then `claude plugin update aips@aips`. In the desktop app, use **+** → **Plugins** → **Manage plugins**.
 
 ## 3. Set up a project
 
-Make a new, empty folder for the project and open a Claude Code session in it (in the CLI, run `claude` from that folder; in the desktop app, pick the folder for a new session). A README, a licence, a `.gitignore` or an empty git repository already there is fine; you don't need to run `git init` first. The setup is for new projects only: if the folder already has an `AGENTS.md`, a `CLAUDE.md` or a `.setup/` folder, the interview says what it found and stops. Adding the plugin to an existing project is a later skill, `retrofit`, which isn't available yet.
+Make a new, empty folder for the project and open a Claude Code session in it (in the CLI, run `claude` from that folder; in the desktop app, pick the folder for a new session). If Claude Code asks whether you trust the folder, say yes: the settings the setup writes into the project (`.claude/settings.json`) apply only in a trusted folder. A README, a licence, a `.gitignore` or an empty git repository already there is fine; you don't need to run `git init` first. The setup is for new projects only: if the folder already has an `AGENTS.md`, a `CLAUDE.md` or a `.setup/` folder, the interview says what it found and stops. Adding the plugin to an existing project is a later skill, `retrofit`, which isn't available yet.
 
 Type `/aips:new-project`. The agent interviews you one short question at a time, usually with a suggested answer. You can say "skip" to any question; a skipped answer is left out of the files.
 
-1. **Basics:** what the project is and who it's for, its name, whether it's code, solo or shared, which AI tools will work on it, and where the repository will live: local only, a private remote, or a public one ("decide later" is fine). No remote is created now; the first wrap acts on this answer, and asks again if you said "decide later".
+1. **Basics:** what the project is and who it's for, its name, whether it's code, solo or shared, which AI tools will work on it, and where the repository will live: local only, a private remote, or a public one ("decide later" is fine). If the project makes something an audience will see, such as a site or an app, it also asks how that reaches people. No remote is created now; the first wrap acts on this answer, and asks again if you said "decide later".
 2. **Time pattern:** most days, or bursts with weeks away? This sets how long a gap gets a recap at the next start: 14 days by default, 7 for bursty projects.
 3. **Expertise:** where you're strong and where you're new.
 4. **Where wrong answers would hurt:** costly or hard-to-spot mistakes, each turned into a rule the agent can check its work against, written into `AGENTS.md`. If anything sounds confidential, it asks a few privacy questions too.
 5. **Who decides what:** what's your call, and what the agent should research and bring sources for ([`P-authority`](patterns/P-authority.md)).
 6. **The load-bearing principle:** the one design rule that, if broken, makes the project hard to change later ([`P-principle`](patterns/P-principle.md)).
 7. **Doc map:** what will need explaining, and where each kind of explanation lives ([`P-docs`](patterns/P-docs.md)).
-8. **Patterns:** the twelve core patterns are always on: the instructions file, principle, authority, current state, start, saving as you go, wrap, decision records, lessons, context, feedback and the doc map. For each of the five recommended ones (notes inbox, milestones, ideas, check commands, permissions) it proposes on or off with a reason, and asks for your check commands if you have any. It also offers a status line showing how full the conversation is. All of them: [Patterns](patterns/README.md).
+8. **Patterns:** the twelve core patterns are always on: the instructions file, principle, authority, current state, start, saving as you go, wrap, decision records, lessons, context, feedback and the doc map. For each of the five recommended ones (notes inbox, milestones, ideas, check commands, permissions) it proposes on or off with a reason, and asks for your check commands if you have any. They run only at each wrap, so one may name a file you haven't written yet. It also offers a status line showing how full the conversation is. All of them: [Patterns](patterns/README.md).
 9. **Feedback:** you pick a feedback mode (section 6 lists them).
 10. **Generate:** your first concrete step, which becomes the next step in `docs/now.md`, and a first milestone if you have one. It reads back your conventions: commit message style (Conventional Commits unless you have one) and branch names, which every wrap uses. Then it **shows the full file list**. Nothing is written until you say yes; say no, or change any answer, and it adjusts the list first.
 11. **Retrospective:** three short questions about the interview itself, logged as process feedback in the file it just wrote (skipped in `never` mode).
 
-Last, it offers one commit of the setup files, the feedback log included, and offers to create the local git repository first if there isn't one. Say yes to both: `start` and `wrap` need a git repository with at least one commit. This is the only commit the plugin makes outside a wrap, and it pushes nothing. If you decline the commit, the files stay uncommitted, your first `start` reports them as uncommitted work (decline the recovery checkpoint it offers), and your first wrap commits them.
+Last, it offers one commit of the setup files, the feedback log included, and offers to create the local git repository first if there isn't one. Say yes to both: `start` and `wrap` need a git repository with at least one commit. This is the only commit the plugin makes outside a wrap, and it pushes nothing. If you decline the commit, the files stay uncommitted, your first `start` reports them as uncommitted work and offers a recovery checkpoint. Decline it: those files are the setup's own, not work a lost session left behind. Your first wrap commits them.
 
 ## 4. What the files are for
 
@@ -83,7 +87,7 @@ Every session follows the same shape: **start**, work, **wrap**. The next sessio
 
 ### Start
 
-A fresh session is cleanest, though you can also carry on in the setup session. Type `/aips:start` (or just "start"). On Claude Code, the plugin's session-start hook has already put a short status in front of the agent, such as the branch and how old `now.md` is. The agent then:
+A fresh session is cleanest, though you can also carry on in the setup session. Type `/aips:start` (or just "start"). On Claude Code, the plugin's session-start hook has already put a short status in front of the agent, such as the branch and how old `now.md` is. It shows from the first session opened after setup; in the setup session itself, `start` runs the same checks without it. The agent then:
 
 1. Reads `AGENTS.md`, `docs/now.md` and the active milestone doc, if there is one. If the project has a remote, it fetches first and offers to pull if your copy is behind.
 2. Checks for stale state: a pull request `now.md` calls in flight that has already merged, or a gap longer than the recap setting from interview step 2 (then it opens with a three-line recap).
@@ -96,7 +100,7 @@ Why: [`P-start`](patterns/P-start.md).
 
 ### Work
 
-Work with the agent as usual. Things get saved as they happen, not at the end ([`P-capture`](patterns/P-capture.md)):
+Work with the agent on the goal you agreed, as you would without the plugin. On a first try, keep it small (a README line, one function) so you see a whole wrap soon. Things get saved as they happen, not at the end ([`P-capture`](patterns/P-capture.md)):
 
 - A decision is made: the agent writes a decision record in `docs/decisions/` right away (`/aips:adr`). It's an ordinary file; you see it in the wrap's commit list before anything is committed.
 - A lesson is learned: the agent proposes putting it where the next mistake would happen, such as a test, a skill or the instructions file, and asks before writing (`/aips:lesson`).
@@ -105,18 +109,18 @@ Work with the agent as usual. Things get saved as they happen, not at the end ([
 
 ### Wrap
 
-When the work looks done, the agent offers to wrap, or you type `/aips:wrap`. Steps 1–5 only change docs. **Steps 6–10 run only after your yes**: one yes covers them all, for this wrap only. When it asks, the agent lists the files the commit will hold, and, on the first wrap with no remote, names the remote it would create.
+When the work looks done, the agent offers to wrap, or you type `/aips:wrap`. Steps 1–5 only change docs. **Steps 6–10 run only after your yes**: one yes covers them all, for this wrap only. When it asks, the agent lists the files the commit will hold, and, on the first wrap of a project set for a private or public remote that doesn't exist yet, names the remote it would create. "The main branch" below is your repository's default branch (`main`, or `master` in an older setup).
 
 1. **Checkpoint:** `now.md` is rewritten to describe the state after this wrap, with exactly one next step.
 2. **Consistency pass:** the change is checked against the doc map and the other docs. Anything that should have changed and didn't is listed for you to fix or explain.
 3. **Notes triage:** a home for each line in `notes.txt`.
 4. **Feedback:** friction with the plugin's process from this session is logged (section 6).
-5. **Checks:** each check command (the `gates` list in `.setup/config.yml`, such as your test or lint command) must pass. If one fails, the wrap stops here, nothing is committed, and the failure is noted in `now.md`. No check commands yet? It offers to add one once your project has a test or lint command ([`P-gates`](patterns/P-gates.md)).
+5. **Checks:** each check command (the `gates` list in `.setup/config.yml`, such as your test or lint command) must pass. If one fails, the wrap stops here, nothing is committed, and the failure is noted in `now.md`. No check commands yet? The wrap carries on without them, and offers to add one once your project has a test or lint command ([`P-gates`](patterns/P-gates.md)).
 6. **Commit** on a new branch named by your conventions (if you're already on a work branch, it commits there), with a message in your commit style.
-7. **Push.** The first wrap with no remote creates one if you chose a private or public remote, using `gh` (covered by that same yes). Without `gh`, or for a local-only project, the wrap ends here: you stay on the work branch, and merging it into the main branch is up to you. (Without `gh` you can create the remote yourself, add it with `git remote add`, and the next wrap pushes.)
+7. **Push.** The first wrap with no remote creates one if you chose a private or public remote, using `gh` (covered by that same yes). Without `gh`, or for a local-only project, the wrap ends here and steps 8–10 are skipped: it tells you so, and you stay on the work branch. Merging is up to you; to merge locally, `git switch main` (or your main branch's name), then `git merge <work-branch>`. (Without `gh` you can create the remote yourself, add it with `git remote add`, and the next wrap pushes.)
 8. **Pull request**, opened with `gh`. Without it, you get a link to open one yourself, and the wrap ends on the work branch; merge the pull request on the website, then switch back to the main branch and pull.
 9. **Merge** (squash by default, `wrap.merge_method` in the config), then delete the branch. If the pull request needs a review or a passing check first, the agent leaves it open and says so.
-10. **Back to a clean main branch.** It reports the PR link and the next step, and suggests doing it in this session or a fresh one.
+10. **Back to a clean main branch** (projects with a remote). It reports the PR link and the next step, and suggests doing it in this session or a fresh one.
 
 Why: [`P-wrap`](patterns/P-wrap.md).
 
