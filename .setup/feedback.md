@@ -72,3 +72,8 @@ Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective 
   What happened (process only): A change could only be verified remotely (CI runs on pull requests; a hosted preview builds from a pushed branch), but the working agreement says commits, pushes and PRs happen only inside the wrap. The session had to stop, ask for an exception, then commit, push and open a draft PR mid-work, with planted test commits to revert. Nothing in the wrap pattern says how that early push relates to the wrap.
   Suggestion: In the wrap pattern and the instructions template: allow pushing the work branch and opening a draft PR before the wrap when a check runs only remotely, with the user's yes; the wrap then checkpoints, commits the rest, marks the PR ready and merges (squash keeps the test commits out of main).
   Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/51 · 2026-12-08
+
+- 2026-12-09 · P-wrap · 0.6.0 · Claude Code · friction
+  What happened (process only): In a first wrap, the fresh-context reviewer for the consistency pass listed the project's files with a plain directory listing, missed a dot-folder, and reported a mapped home as possibly missing though it was tracked. The session had to check and dismiss the finding.
+  Suggestion: In the wrap's consistency pass, tell the reviewer to list the project's files from version control (tracked and changed files), not from a directory listing, so hidden folders count.
+  Sent: no

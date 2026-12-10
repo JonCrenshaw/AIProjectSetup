@@ -46,33 +46,14 @@ Nothing else: no Node, Python or jq.
 
 ## Install (Claude Code)
 
-The plugin and its marketplace are both called `aips`. You add the marketplace once per machine, then install the plugin either for every project or for one project.
-
-### From the command line
+The plugin and its marketplace are both called `aips`. From a terminal, add the marketplace once per machine, then install the plugin for every project:
 
 ```
 claude plugin marketplace add JonCrenshaw/AIProjectSetup
 claude plugin install aips@aips --scope user
 ```
 
-`--scope user` turns it on in every project. To turn it on for one project, run the install from that project's folder with `--scope project` (shared through `.claude/settings.json`) or `--scope local` (only for you). Then start a new session, or run `/reload-plugins` in an open one.
-
-### From the desktop app (Code tab)
-
-1. **Add the marketplace once.** The docs don't describe a desktop menu for adding a marketplace. Either run the first command above from a terminal, or type `/plugin marketplace add JonCrenshaw/AIProjectSetup` in a session.
-2. **Install the plugin.** Click **+** next to the prompt box → **Add plugins** (or **Plugins** → **Browse plugins**), pick `aips`, and choose a scope: user, this project, or local.
-3. Open a new session in the project and type `/aips:` to check that the skills are listed.
-
-### Updating
-
-Installed plugins load from a cached copy, which only changes when the plugin's `version` changes. Auto-update is off for third-party marketplaces, so update by hand:
-
-```
-claude plugin marketplace update aips
-claude plugin update aips@aips
-```
-
-In the desktop app, use **+** → **Plugins** → **Manage plugins**.
+Installing from the desktop app, for one project only, checking it worked, and updating later: the guide's [tutorial, step 2](https://joncrenshaw.github.io/AIProjectSetup/tutorial.html#2-install-the-plugin).
 
 ### Skills
 
