@@ -95,7 +95,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 ## Finish
 
 1. **Setup commit**, after the retrospective so the feedback log goes in with it. `start` and `wrap` need a main branch with at least one commit. Not a git repository? Offer to initialise one (local only). Then, with the user's yes, make one commit of the setup files on the main branch (`chore: set up project with AIProjectSetup`, or the project's style). This is the only commit made outside a wrap (ADR 0018 in the plugin repo); push nothing. If the user declines, say that the first `start` will see the setup as uncommitted work.
-2. Report in a few lines: files written, patterns on, the feedback mode, where the repository will live (and that the first wrap offers to create a missing remote), and the next step from `now.md`. Suggest starting the first real session with the `start` skill.
+2. Report in a few lines: files written, patterns on, the feedback mode, where the repository will live (and that the first wrap offers to create a missing remote), and the next step from `now.md`. If the host adapter's notes say how to keep the plugin up to date (an auto-update switch), add one line telling the user how to turn it on. Suggest starting the first real session with the `start` skill.
 
 ## Never
 
