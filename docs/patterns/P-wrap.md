@@ -26,7 +26,7 @@ It ends with the next step and a suggestion: carry on in this session, or start 
 
 If tidying up is a separate step you have to remember to ask for, it gets skipped whenever work is merged some other way, which is most of the time. Tying it to shipping means every merge made through the agent has passed the consistency pass: `now.md` is current, the docs match the code, and the gates passed ([ADR 0009](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0009-wrap-tied-to-shipping.md)).
 
-Asking before each git step keeps outward-facing actions in your hands. A push or a merge is visible to others and hard to take back. Where the tool has a permission system, push and merge are kept off its allowlist, so the tool asks too. Where it can guard commands, a merge is blocked if `now.md` wasn't updated on the branch.
+Asking before each git step keeps outward-facing actions in your hands. A push or a merge is visible to others and hard to take back. Where the tool has a permission system, push and merge are kept off its allowlist, so its own check stays in place, and in a mode that asks, the tool asks too. Where it can guard commands, a merge is blocked if `now.md` wasn't updated on the branch.
 
 ### In a session
 

@@ -51,6 +51,6 @@ These are the [host contract](https://github.com/JonCrenshaw/AIProjectSetup/blob
 | A view of how full the context is | Keep steps small enough to finish in one session ([`P-context`](../patterns/P-context.md)). |
 | A guard that blocks a merge without a `now.md` update | The rule in `AGENTS.md` and the wrap's steps; you're the check. |
 | A fresh-context reviewer | The agent does the review itself, or you open a new session with a short handover prompt and ask it to review: a reader that hasn't seen the work catches more. |
-| A permission allowlist | Whatever your tool offers; keep push and merge commands asking for approval. |
+| A permission allowlist | Whatever your tool offers; allow read-only and test commands, and never allow push or merge commands. |
 
 Process feedback still works: log friction in `.setup/feedback.md` as [`P-feedback`](../patterns/P-feedback.md) describes, and send it as an issue on the repository. The [`send-feedback`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/send-feedback/SKILL.md) steps build a prefilled issue link when the agent can't post it.

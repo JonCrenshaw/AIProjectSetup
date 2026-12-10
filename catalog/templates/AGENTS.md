@@ -33,7 +33,7 @@ Run the `start` skill. Without it: fetch and pull the main branch if the remote 
 - A lesson is learned → route it to where the next mistake would happen (`lesson` skill): a test, a skill, a code comment, this file. Not a lessons file.
 - The project's state changes (next step, blocker, work in flight) → update `{{paths.now}}` (`checkpoint` skill).
 - Writing an explanation → put it where the doc map ([`{{paths.doc_map}}`]({{paths.doc_map}})) says; if no row fits, add one.
-- Heavy reading or research → delegate it and keep only the summary.
+- Parallel work, long or noisy output, or a review that needs fresh eyes → delegate it and keep only the summary.
 - At a step boundary in a long session → offer to checkpoint and continue in a fresh session.
 
 ## Finishing: wrap

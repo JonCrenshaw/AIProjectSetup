@@ -37,8 +37,8 @@ Commits, PRs and merges happen only as part of a wrap, except an early push of t
 
 ## With host capabilities
 - **Pre-command guard:** block a merge command when `now.md` wasn't updated on the branch.
-- **Fresh-context subagent:** run the consistency pass with a reviewer that hasn't seen the session.
-- **Permission model:** keep push and merge off the allowlist, so the host's prompt is a second approval.
+- **Fresh-context subagent:** run the consistency pass with a reviewer that hasn't seen the session. Each finding cites the file plus a heading or a short quote, or is marked unverified and checked before acting on it.
+- **Permission model:** keep push and merge off the allowlist, so the host's own check stays in place; where its mode prompts, that's a second approval (ADR 0036).
 
 ## Signals to add it
 Always.
