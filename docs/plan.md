@@ -85,7 +85,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   │   └── notes.md            # how Claude Code provides each CONTRACT.md capability (feature + file)
 │   └── codex/                  # STUB in v1: manifest + list of gaps against CONTRACT.md
 ├── maintainer/                 # NOT shipped in the plugin: used only in this repo
-│   ├── refresh-practices/      # M6
+│   ├── refresh-practices/      # the practices refresh (ADR 0037)
 │   ├── sources.md              # what the refresh reads (ADR 0037)
 │   ├── triage-feedback/
 │   └── release/
@@ -355,7 +355,7 @@ Each entry in `.setup/feedback.md` records: pattern ID, plugin version, tool, ty
 
 ## 11. Best-practices refresh
 
-- **The `refresh-practices` maintainer skill** reads the sources in [`maintainer/sources.md`](../maintainer/sources.md), compares them with the catalog, and proposes changes as a PR. Sources come in two groups. *Upstream*: Claude Code release notes and docs, the AGENTS.md and Agent Skills specs, Codex and Gemini CLI docs. *Practice*: Anthropic engineering, the EGM repo, and a few practitioners. Each source has a cadence: every run, monthly, or per new volume. Design: [ADR 0037](decisions/0037-practices-refresh-design.md).
+- **The [`refresh-practices`](../maintainer/refresh-practices/SKILL.md) maintainer skill** reads the sources in [`maintainer/sources.md`](../maintainer/sources.md), compares them with the catalog, and proposes changes as a PR. Sources come in two groups. *Upstream*: Claude Code release notes and docs, the AGENTS.md and Agent Skills specs, Codex and Gemini CLI docs. *Practice*: Anthropic engineering, the EGM repo, and a few practitioners. Each source has a cadence: every run, monthly, or per new volume. Design: [ADR 0037](decisions/0037-practices-refresh-design.md).
 - **Upstream changes that break us:** every run rereads each doc page the repo cites, from a list a script gathers from the citations themselves (not a hand-kept list). It checks that the claim next to each link still holds. A changed or missing claim becomes a finding naming every file that cites it, since the citing file stands for the feature.
 - **The PR:** a dated record (`docs/verification/practices-review-YYYY-MM-DD.md`: finding, source, how sure, action, pattern IDs, risk to existing projects) plus the drafted changes, as a draft PR. The run edits Markdown only. Changes to hooks, CI, settings templates, manifests and scripts are described, not made. The maintainer approves each finding and merges through a wrap; `release` runs there if user-facing files changed.
 - **Scheduled:** a cloud scheduled task (formerly "routine") runs it every 14 days on a `claude/refresh-YYYY-MM-DD` branch and opens the draft PR. This avoids slowing every session. Its setup lives in `hosts/claude/notes.md`.
