@@ -84,13 +84,14 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 11. **Retrospective.** Ask three short questions: which questions were unclear? What did you override from my suggestions? What was missing? Skip if `feedback.mode` is `never`. Append one entry per point to the feedback log, process only (no names, paths, code or project details):
 
     ```markdown
-    - YYYY-MM-DD · new-project.<step> · <plugin version> · <host> · friction|missing|unused|bug
+    - YYYY-MM-DD · new-project.<step> · <plugin version> · <host> · friction|missing|unused|bug|outdated
       What happened (process only): ...
+      Source: <public URL> · <what the page says>
       Suggestion: ...
       Sent: no
     ```
 
-    `<step>` is the interview step number (1–11) the point is about, or `new-project` alone if it's about the whole interview. Nothing to log is fine.
+    `<step>` is the interview step number (1–11) the point is about, or `new-project` alone if it's about the whole interview. The `Source` line is only for `outdated` (a public page that contradicts the step); other types leave it out. Nothing to log is fine.
 
 ## Finish
 

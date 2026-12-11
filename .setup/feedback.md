@@ -5,11 +5,14 @@ Friction with the *setup process* (the AIProjectSetup skills and patterns), not 
 Mode: `feedback.mode` in `.setup/config.yml`. Entry format (setup retrospective entries use `new-project.<step>` in place of `P-<id>`):
 
 ```markdown
-- YYYY-MM-DD · P-<id> · <plugin version> · <host> · friction|missing|unused|bug
+- YYYY-MM-DD · P-<id> · <plugin version> · <host> · friction|missing|unused|bug|outdated
   What happened (process only): ...
+  Source: <public URL> · <what the page says>
   Suggestion: ...
   Sent: no
 ```
+
+The `Source` line is only for `outdated` (the process contradicts current practice or a tool's docs): a public page and what it says instead. Other types leave it out.
 
 ## Entries
 

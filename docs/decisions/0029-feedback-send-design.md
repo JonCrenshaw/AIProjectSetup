@@ -1,6 +1,6 @@
 # 0029. How process feedback is counted, snoozed and sent
 
-- Status: Accepted; partly superseded by 0030 (who adds the label to a tool-made issue, and when triage reads it)
+- Status: Accepted; partly superseded by 0030 (who adds the label to a tool-made issue, and when triage reads it); amended by 0039 (the `outdated` type, its `Source` line, and the public source link `send-feedback` keeps)
 - Date: 2026-12-03
 
 ## Context

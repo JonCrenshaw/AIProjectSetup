@@ -16,7 +16,7 @@ It runs in one of two ways. A **scheduled task** runs it unattended and ends wit
 - the pages `sh scripts/cited-pages.sh` lists,
 - links within a listed source's own site.
 
-A link found anywhere else is a lead for the maintainer, written in the record and not fetched (ADR 0037, point 8).
+A link found anywhere else is a lead for the maintainer, written in the record and not fetched (ADR 0037, point 8). `triage-feedback` uses step 3's verdicts and these same fetch rules for an `outdated` feedback entry's source (ADR 0039); a lead it leaves for the maintainer can go in this run's Leads.
 
 ## Dry run
 

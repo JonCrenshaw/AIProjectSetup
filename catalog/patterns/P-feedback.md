@@ -26,11 +26,14 @@ Opt out at setup (`feedback.mode: never`: nothing is logged). Confidential or em
 - Entry format:
 
 ```markdown
-- YYYY-MM-DD · P-<id> · <plugin version> · <host> · friction|missing|unused|bug
+- YYYY-MM-DD · P-<id> · <plugin version> · <host> · friction|missing|unused|bug|outdated
   What happened (process only): ...
+  Source: <public URL> · <what the page says>
   Suggestion: ...
   Sent: no
 ```
+
+Types: `friction` (a step got in the way), `missing` (the process lacked something), `unused` (a pattern or skill was skipped by choice), `bug` (a skill or pattern did something wrong as written), `outdated` (it contradicts current practice or a tool's current behavior). An `outdated` entry needs its `Source` line: a public page (a tool's docs or changelog, a public spec or article) and, in a few words, what it says instead. Other types have no `Source` line (ADR 0039).
 
 Entries from the `new-project` retrospective use `new-project.<step>` (the interview step number) in place of `P-<id>`, or `new-project` for the interview as a whole.
 
@@ -45,7 +48,10 @@ An unsent entry is a line that is exactly `  Sent: no` (two-space indent, nothin
 - **"Never"** offers to set `feedback.mode: private`, with the user's yes: entries are still logged, never offered. `never` is for not logging at all.
 
 ### Sending
-The `send-feedback` skill: rewrites project details into generic wording, shows the exact final text, and creates one public issue in the plugin manifest's `repository`, laid out like the `process-feedback` issue form renders, with no label. Without the PR host's tool it gives a prefilled form link (or the form link and text to paste, past 6,000 characters). Sent entries are marked in place: `  Sent: yes · <issue link> · YYYY-MM-DD`. A send deletes the snooze file.
+The `send-feedback` skill: rewrites project details into generic wording (an `outdated` entry's public source link is kept; any other URL is removed), shows the exact final text, and creates one public issue in the plugin manifest's `repository`, laid out like the `process-feedback` issue form renders, with no label. Without the PR host's tool it gives a prefilled form link (or the form link and text to paste, past 6,000 characters). Sent entries are marked in place: `  Sent: yes · <issue link> · YYYY-MM-DD`. A send deletes the snooze file.
+
+### Triage (maintainer side)
+Entries are weighed by how many senders report the same thing, except `outdated`: its source is checked instead (a page the practices refresh already reads is fetched and the claim compared; any other link is a lead the maintainer opens). A confirmed contradiction is enough for a change on one report (ADR 0039).
 
 ## With host capabilities
 - **Session-start event:** raise the send offer at the threshold, covering sessions that never wrap.

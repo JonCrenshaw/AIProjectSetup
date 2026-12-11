@@ -2,6 +2,10 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.6 (2026-12-11)
+
+- **A feedback type for "this is out of date":** when a pattern or skill contradicts current practice or a tool's current docs, the wrap can log an `outdated` entry with a `Source` line: a public page and what it says instead. `send-feedback` keeps that one public link (every other URL is still removed, and a private or tokened link turns the entry back into `friction`), and lists the kept links in its preview. On the maintainer side, such an entry is checked against its source instead of waiting for more senders to report the same thing (ADR 0039). Projects set up earlier can copy the new entry format into their feedback log's header; it isn't required, since the wrap writes entries from the installed skill.
+
 ## 0.6.5 (2026-12-10)
 
 - **Context nudge with 1M context turned off:** with `CLAUDE_CODE_DISABLE_1M_CONTEXT` set (`1`, `true`, `yes` or `on`, in the shell or a settings file's `env`), models with a native 1M window compact at 200K. The nudge assumed 400K for them, so both flags came after compaction. It now uses 200K whenever the variable is set; `context.window` and `CLAUDE_CODE_AUTO_COMPACT_WINDOW` still win (ADR 0038).
