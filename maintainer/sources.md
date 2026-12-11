@@ -15,7 +15,7 @@ A change here can break what the plugin relies on, so a finding needs a URL and 
 | Source | Fetch | Read for | How often |
 |---|---|---|---|
 | Claude Code release notes | `https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`, the versions since the last record | New, changed or removed behavior we rely on: hooks, skills, plugins, settings, permissions, context | Every run |
-| Pages this repo cites | The list the cited-pages script prints (PR 4), each page with the files that cite it. Claude Code pages: add `.md` to the URL. GitHub docs: `https://docs.github.com/api/article/body?pathname=/en/<path>` | Whether each cited claim is still true (ADR 0037, point 3) | Every run |
+| Pages this repo cites | The list `sh scripts/cited-pages.sh` prints, each page with the files that cite it. Claude Code pages: add `.md` to the URL. GitHub docs: `https://docs.github.com/api/article/body?pathname=/en/<path>` | Whether each cited claim is still true (ADR 0037, point 3) | Every run |
 | Claude Code best practices and memory | [best practices](https://code.claude.com/docs/en/best-practices.md), [memory](https://code.claude.com/docs/en/memory.md) | Official guidance, including its "What you can stop doing" list, compared with `P-context`, `P-instructions` and the templates | Every run |
 | AGENTS.md | [spec source](https://raw.githubusercontent.com/agentsmd/agents.md/main/README.md) ([site](https://agents.md/)) | The instructions-file format that `P-instructions` and `new-project` write | Monthly |
 | Agent Skills | [specification](https://agentskills.io/specification) | The `SKILL.md` format our skills use | Monthly |

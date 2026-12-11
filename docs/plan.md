@@ -103,7 +103,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
 │   ├── doc-map.md              # this repo's own doc map (P-docs)
 │   ├── now.md                  # this repo's own current state
 │   └── plan.md                 # this file
-├── scripts/                    # version check (check-version.sh, a gate), link check (check-links.sh, CI), later packaging and skill lint
+├── scripts/                    # version check (check-version.sh, a gate), link check (check-links.sh, CI), cited pages (cited-pages.sh, the refresh's dependency list), later packaging and skill lint
 ├── tests/                      # hook tests (tests/hooks/), script tests (tests/scripts/), triage dry-run file (tests/maintainer/); the run.sh files are gates
 └── .github/
     ├── ISSUE_TEMPLATE/process-feedback.yml
