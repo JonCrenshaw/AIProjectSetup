@@ -146,7 +146,7 @@ Open a new session (or stay in this one) and type "start" again. `docs/now.md` i
 
 ## 6. Where feedback goes
 
-The plugin learns from how its process works for you. During the setup retrospective and each wrap, the agent logs friction with the *process* (a step that didn't fit, a default you overrode) in `.setup/feedback.md`, in generic wording with no names, paths, code or project details. It's a plain file: you can read, edit or add to it yourself.
+The plugin learns from how its process works for you. During the setup retrospective and each wrap, the agent logs friction with the *process* (a step that didn't fit, a default you overrode) in `.setup/feedback.md`, in generic wording with no names, paths, code or project details (the one link that can go out is a public page, such as a tool's docs, cited by an entry saying a pattern is out of date). It's a plain file: you can read, edit or add to it yourself.
 
 What happens next depends on the mode you picked in the interview (`feedback.mode` in `.setup/config.yml`):
 

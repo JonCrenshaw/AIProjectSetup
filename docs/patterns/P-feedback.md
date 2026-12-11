@@ -21,9 +21,19 @@ A log at `.setup/feedback.md`, committed with the project. Each entry is about t
   Sent: no
 ```
 
+Entries have a type: `friction`, `missing`, `unused`, `bug`, or `outdated` when a pattern contradicts current practice or a tool's current docs. An `outdated` entry adds a line with the public page that says so:
+
+```markdown
+- 2026-12-12 · P-context · 0.6.6 · <host> · outdated
+  What happened (process only): the pattern says to keep a rule in the instructions file that the tool now applies by default.
+  Source: https://example.com/tool-docs/memory · the docs list this rule under "what you can stop doing"
+  Suggestion: drop the rule from the instructions template.
+  Sent: no
+```
+
 Entries are written during the work, mostly at the wrap: an instruction the user had to repeat, a skill nobody used, a default the user overrode, a step that confused. They're written without asking, since writing one costs nothing and changes nothing outside the project.
 
-Sending is the step that asks. When there are enough unsent entries (5 by default, or the oldest is 30 days old), `start` or `wrap` offers to send them. `send-feedback` rewrites any project details into generic wording, shows the final text, and posts it as one public issue only after your yes. "Not now" snoozes the offer until a new entry arrives or the time runs out.
+Sending is the step that asks. When there are enough unsent entries (5 by default, or the oldest is 30 days old), `start` or `wrap` offers to send them. `send-feedback` rewrites any project details into generic wording (an `outdated` entry's public source link stays; every other link goes), shows the final text, and posts it as one public issue only after your yes. "Not now" snoozes the offer until a new entry arrives or the time runs out.
 
 Set `feedback.mode` in `.setup/config.yml` to choose how it behaves:
 
@@ -60,3 +70,4 @@ Keep a short file of process gripes: the date, which step, what happened. When i
 - [`P-start`](P-start.md): offers the send at the threshold, covering sessions that never wrap.
 - [`P-milestones`](P-milestones.md): the milestone close summarizes the milestone's feedback, and planning reads the unsent entries.
 - [ADR 0029](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0029-feedback-send-design.md): counting, snooze and how a send works.
+- [ADR 0039](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0039-outdated-feedback-type.md): the `outdated` type, and how its source is checked instead of counted.

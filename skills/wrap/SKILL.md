@@ -55,13 +55,14 @@ Also follow the project's own conventions from its instructions file: commit mes
 4. **Feedback capture** (about the plugin, not the project; see step 2). Skip if `feedback.mode` is `never`. Look back over the session for friction with the *process* (not the project): an instruction the user had to repeat, a skill step that didn't fit, a default they overrode, a step that confused. Append one entry per item to the feedback log, describing the process only (no names, paths, code or project details):
 
    ```markdown
-   - YYYY-MM-DD · P-<pattern id> · <plugin version> · <host> · friction|missing|unused|bug
+   - YYYY-MM-DD · P-<pattern id> · <plugin version> · <host> · friction|missing|unused|bug|outdated
      What happened (process only): ...
+     Source: <public URL> · <what the page says>
      Suggestion: ...
      Sent: no
    ```
 
-   Plugin version: from the plugin's manifest. Host: the agent product's name. Pattern IDs are in the plugin's `catalog/patterns/`. Nothing to log is fine.
+   Plugin version: from the plugin's manifest. Host: the agent product's name. Pattern IDs are in the plugin's `catalog/patterns/`. The `Source` line is only for `outdated`: a step contradicts current practice or a tool's current docs, and the user or the session read a public page that says so (its URL and what it says instead). Without such a page, use another type and leave the line out. Nothing to log is fine.
 
    Then, unless `feedback.mode` is `private`, `never` or a value `P-feedback` doesn't list, count unsent entries by `P-feedback`'s rule (as in `start` step 4) and offer `send-feedback` when the threshold is reached, or, in `ask-every-wrap` mode, whenever there's at least one unsent entry. Not while a snooze in `.setup/local/feedback.json` is running. Answers as in `start` step 4. On a yes, run it now, before step 6, so the log's `Sent: yes` lines go into this wrap's commit.
 

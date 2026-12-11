@@ -36,11 +36,13 @@ From the plugin, not the project: `version` and `repository` in the plugin's man
    - credentials, tokens and keys
    - emails, names of people, and user handles
    - file paths, especially ones containing a user name (a file name the plugin itself ships, like `now.md`, is fine)
-   - hostnames, IP addresses, and internal or project URLs
+   - hostnames, IP addresses, and internal or project URLs (one exception below)
    - organization, repository, product, client and employer names
    - code and quoted file contents from the project
    - anything the project's privacy rules say must never leave
-   Keep the plugin's own names (pattern IDs, skill names, config keys, file names the plugin ships): triage needs them. Keep each entry's header line and its `What happened` / `Suggestion` structure. Drop each entry's `Sent:` line; the body doesn't carry it.
+   Keep the plugin's own names (pattern IDs, skill names, config keys, file names the plugin ships): triage needs them. Keep each entry's header line and its `What happened` / `Source` / `Suggestion` structure. Drop each entry's `Sent:` line; the body doesn't carry it.
+
+   **An `outdated` entry's source link is kept** (ADR 0039), when it's public: a page anyone can open without signing in, such as a tool's docs or changelog, a public spec or a public article. Remove a query string or fragment that isn't needed to find the passage. The link is redacted like any URL if it points at the project, a private repository, an intranet or a signed-in page, or carries a token, a user name or an email. An `outdated` entry left with no public source goes as `friction` (change the type in its header line) with its `Source` line dropped; the preview says so. The log keeps the entry as written: it is local. The `Source` line's text after the link is redacted like the rest of the entry. A link anywhere else in an entry, even a public one, is removed.
 
 5. **Build the issue.**
    - **Title:** `Process feedback: <N> entries (<plugin version>)`, or `1 entry` for one. Keep the `Process feedback: ` prefix exactly: triage finds tool-made issues by it.
@@ -68,6 +70,7 @@ From the plugin, not the project: `version` and `repository` in the plugin's man
    - the destination: `<repository>/issues`
    - the title and body **exactly as they will be posted**
    - a list of what step 4 changed (before → after, in a few words each), or "no changes"
+   - each source link kept on an `outdated` entry, so the user sees exactly which links go out
    - that the issue is public, shows the sender's username, and that edits stay in its history
    Ask for a yes. If the user edits anything, show the whole text again and ask again. "Not now" stops here: write the snooze ("Offer and snooze" in `P-feedback`) and change nothing else.
 
@@ -84,6 +87,7 @@ From the plugin, not the project: `version` and `repository` in the plugin's man
 - Post anything the user hasn't seen in its final form and approved.
 - Send in `private` or `never` mode, or send an entry the user left out.
 - Add anything about the project beyond the approved entries: no repository name, branch, file list or session details.
+- Keep a link other than an `outdated` entry's public source.
 - Add a label to a tool-made issue, or a `labels=` parameter to a link.
 - Mark an entry sent before its issue exists.
 - Commit: the log change goes into the next wrap.

@@ -22,14 +22,14 @@ body:
       value: |
         This form is for feedback on the **setup process**: the plugin's skills and patterns, not your project. `send-feedback` normally fills it in for you from `.setup/feedback.md`.
 
-        **Issues here are public.** Describe the process only: no names, paths, URLs, code, or project, client or employer details. Edits to an issue stay in its history.
+        **Issues here are public.** Describe the process only: no names, paths, URLs, code, or project, client or employer details. The one link allowed is an outdated entry's public source (a tool's docs, a public spec or article). Edits to an issue stay in its history.
 
   - type: input
     id: plugin-version
     attributes:
       label: Plugin version
       description: The plugin version that sent these entries (from its manifest).
-      placeholder: "0.6.5"
+      placeholder: "0.6.6"
 
   - type: input
     id: host
@@ -42,10 +42,15 @@ body:
     id: entries
     attributes:
       label: Entries
-      description: One or more entries, each in the feedback log's format, separated by a blank line. The type is one of friction, missing, unused or bug.
+      description: One or more entries, each in the feedback log's format, separated by a blank line. The type is one of friction, missing, unused, bug or outdated. An outdated entry (the process contradicts current practice or a tool's docs) adds a Source line with a public link and what the page says.
       placeholder: |
         - YYYY-MM-DD · P-<id> · <plugin version> · <host> · friction
           What happened (process only): ...
+          Suggestion: ...
+
+        - YYYY-MM-DD · P-<id> · <plugin version> · <host> · outdated
+          What happened (process only): ...
+          Source: <public URL> · <what the page says>
           Suggestion: ...
     validations:
       required: true

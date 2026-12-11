@@ -1,6 +1,6 @@
 # 0030. Which feedback issues triage reads, and the release steps
 
-- Status: Accepted; partly superseded by 0037 (`refresh-practices` doesn't call `release`: it runs in the refresh PR's wrap)
+- Status: Accepted; partly superseded by 0037 (`refresh-practices` doesn't call `release`: it runs in the refresh PR's wrap); amended by 0039 (an `outdated` entry goes to a source check instead of being counted)
 - Date: 2026-12-04
 
 ## Context
