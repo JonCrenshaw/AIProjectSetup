@@ -8,7 +8,7 @@ hooks="$root/hosts/claude/hooks"
 fx="$root/tests/hooks/fixtures"
 work=$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/aips-hooks.$$")
 pass=0 fail=0
-unset CLAUDE_CODE_AUTO_COMPACT_WINDOW  # the nudge reads it (ADR 0027); set only by the cases that test it
+unset CLAUDE_CODE_AUTO_COMPACT_WINDOW CLAUDE_CODE_DISABLE_1M_CONTEXT  # the nudge reads them (ADR 0027, 0038); set only by the cases that test them
 day=86400 now_s=$(date +%s)
 
 # new_repo [setup]: fresh repo with a committed now.md (dated 3 days ago) and, if
@@ -447,6 +447,21 @@ check "compaction: context.window wins over the env var and the model (30%, sile
 new_repo setup; CLAUDE_CODE_AUTO_COMPACT_WINDOW=lots; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
 tnudge 1000 120000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
 check "compaction: unreadable env var ignored → 200k default" eval 'ok && has "60% of the way"'
+# CLAUDE_CODE_DISABLE_1M_CONTEXT holds native 1M models at 200k (ADR 0038).
+d1m() { CLAUDE_CODE_DISABLE_1M_CONTEXT=$1; export CLAUDE_CODE_DISABLE_1M_CONTEXT; shift; tnudge "$@"; unset CLAUDE_CODE_DISABLE_1M_CONTEXT; }
+new_repo setup; mdl claude-opus-5-5; d1m 1 0 130000
+check "disable 1M: =1 on Opus 5.5 → 200k, 130k is 65%" eval 'ok && has "65% of the way"'
+new_repo setup; d1m true 0 185000 claude-fable-5-2
+check "disable 1M: =true on a transcript Fable model → 200k, 185k is urgent" eval 'ok && has "92% of the way" && has "past the 90% mark"'
+new_repo setup; mdl claude-opus-5-5; d1m 0 0 130000
+check "disable 1M: =0 → still 400k, 130k silent" silent
+new_repo setup; mdl claude-opus-5-5; CLAUDE_CODE_AUTO_COMPACT_WINDOW=500k; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
+d1m 1 0 300000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
+check "disable 1M: CLAUDE_CODE_AUTO_COMPACT_WINDOW still wins (300k of 500k, 60%)" eval 'ok && has "60% of the way"'
+new_repo setup; printf 'context:
+  window: 1000000
+' >> .setup/config.yml; mdl claude-opus-5-5; d1m 1 0 300000
+check "disable 1M: context.window still wins (30%, silent)" silent
 
 # The transcript line's own model (ADR 0028): the desktop app's SessionStart input has none.
 new_repo setup; tnudge 0 250000 claude-opus-5-5

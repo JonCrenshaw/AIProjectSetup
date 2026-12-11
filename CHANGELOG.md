@@ -2,6 +2,10 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.5 (2026-12-10)
+
+- **Context nudge with 1M context turned off:** with `CLAUDE_CODE_DISABLE_1M_CONTEXT` set (`1`, `true`, `yes` or `on`, in the shell or a settings file's `env`), models with a native 1M window compact at 200K. The nudge assumed 400K for them, so both flags came after compaction. It now uses 200K whenever the variable is set; `context.window` and `CLAUDE_CODE_AUTO_COMPACT_WINDOW` still win (ADR 0038).
+
 ## 0.6.4 (2026-12-09)
 
 - **The guide has moved to https://aips.joncrenshaw.net/**. The README links the new address. Links to the old `joncrenshaw.github.io/AIProjectSetup/` address are expected to redirect, but update any you saved.
