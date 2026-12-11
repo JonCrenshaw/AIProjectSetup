@@ -3,6 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-03
 - Partly supersedes: [0026](0026-context-nudge-from-transcript.md) (the window: `context.window`, else 200000 raised to 1000000)
+- Amended by: [0038](0038-nudge-reads-disable-1m-context.md) (the model step: 200000 for every model under `CLAUDE_CODE_DISABLE_1M_CONTEXT`)
 
 ## Context
 Right after 0.4.0, the nudge told the maintainer context was "63% full" in a 1M-token session at about 126k tokens: with `context.window` unset, ADR 0026 divides by 200k. Setting `context.window: 1000000` would be worse. Per the [model configuration docs](https://code.claude.com/docs/en/model-config.md), Claude Code compacts models with a native 1M window (Fable, Sonnet 5 and later, Haiku 5.5, Opus 4.7 and later) near 400k by default (about 367k tokens), and 200k models at 200k. So against 1M, the 60% and 90% flags (600k, 900k) would come after compaction, and the nudge exists to come before it. The status line's `used_percentage` is already measured against the auto-compact window, not the full window ([status line docs](https://code.claude.com/docs/en/statusline.md)).

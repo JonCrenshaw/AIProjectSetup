@@ -29,7 +29,7 @@ body:
     attributes:
       label: Plugin version
       description: The plugin version that sent these entries (from its manifest).
-      placeholder: "0.6.4"
+      placeholder: "0.6.5"
 
   - type: input
     id: host

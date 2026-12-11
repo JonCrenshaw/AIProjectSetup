@@ -57,7 +57,7 @@ hooks:
 context:
   nudge_at: 60                 # default 60 (% used): offer checkpoint + fresh session at the next step boundary; off to disable
   urgent_at: 90                # default 90: offer it now; off to disable
-  # window: 400000             # tokens that count as 100%; default: where Claude compacts (by model, or CLAUDE_CODE_AUTO_COMPACT_WINDOW); set only to override
+  # window: 400000             # tokens that count as 100%; default: where Claude compacts (CLAUDE_CODE_AUTO_COMPACT_WINDOW, else by model; 200000 under CLAUDE_CODE_DISABLE_1M_CONTEXT); set only to override
 
 # --- Permissions (host settings answers; the host adapter writes its own file from them) ---
 permissions:

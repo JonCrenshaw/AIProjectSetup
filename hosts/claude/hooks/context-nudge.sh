@@ -3,8 +3,8 @@
 # desktop app), works it out from the session transcript: the last assistant message's input
 # tokens (input + cache creation + cache read) over where compaction starts: context.window,
 # else CLAUDE_CODE_AUTO_COMPACT_WINDOW, else by model (near 400k for models with a native 1M
-# window, else 200k): the transcript line's own model, else the one session-start.sh recorded
-# (ADR 0027, 0028). Raised to 1000000 once usage passes it.
+# window, else 200k; 200k for all under CLAUDE_CODE_DISABLE_1M_CONTEXT): the transcript line's
+# own model, else the one session-start.sh recorded (ADR 0027, 0028, 0038). Raised to 1000000 once usage passes it.
 # At two levels it tells Claude to offer a checkpoint and a fresh session: context.nudge_at (default 60: at the next step boundary)
 # and context.urgent_at (default 90: now). Each level speaks once as usage climbs past it;
 # the level reached is kept per session_id in .setup/local/nudge.json. When usage falls back
@@ -30,9 +30,13 @@ tokens_of() {
   esac
 }
 # compact_for MODEL: where Claude Code compacts by default for this model: near 400k for the
-# families with a native 1M window, else 200k.
-# Source: https://code.claude.com/docs/en/model-config.md (checked 2026-12-03)
+# families with a native 1M window, else 200k. CLAUDE_CODE_DISABLE_1M_CONTEXT holds those at
+# the 200K boundary (ADR 0038); hooks run with Claude Code's environment, settings `env` included.
+# Source: https://code.claude.com/docs/en/model-config.md (checked 2026-12-10)
 compact_for() {
+  case ${CLAUDE_CODE_DISABLE_1M_CONTEXT:-} in
+    1|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|[Oo][Nn]) printf '200000'; return ;;
+  esac
   case $1 in
     *fable*|*claude-sonnet-[5-9]*|*claude-haiku-5-[5-9]*|*claude-haiku-[6-9]*|\
     *claude-opus-4-[7-9]*|*claude-opus-[5-9]*) printf '400000' ;;
