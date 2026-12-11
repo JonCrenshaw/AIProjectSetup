@@ -22,7 +22,7 @@ Working agreements for AI agent sessions on this repository. Read this at the st
 
 1. Read this file, `docs/now.md`, and the plan section or milestone relevant to today.
 2. Staleness checks: fetch first; if `origin/main` is ahead of local `main`, say so and offer to pull before trusting `now.md`. If `now.md` references a PR, check whether it merged. If `now.md` is more than ~2 weeks old, open with a 3-line recap.
-3. **Best-practices check:** if `last-reviewed` in `now.md` is more than 14 days ago, suggest a practices review before other work (manual until `refresh-practices` exists in M6).
+3. **Best-practices check:** if `last-reviewed` in `now.md` is more than 14 days ago, suggest a practices review before other work: `maintainer/refresh-practices/SKILL.md` (a scheduled task runs it every 14 days once M6 PR 8 sets it up).
 4. Triage `notes.txt` (gitignored inbox) if present: propose a home for each item (now, `now.md`, a milestone doc, the plan, an ADR, drop). When the maintainer says "note: …" mid-session, append it to `notes.txt` and carry on.
 5. Confirm the session goal before editing.
 
