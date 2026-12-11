@@ -29,8 +29,9 @@ tokens_of() {
     *) printf '%s' "$1" ;;
   esac
 }
-# compact_for MODEL: where Claude Code compacts by default for this model (model-config
-# docs, 2026-12-03): near 400k for the families with a native 1M window, else 200k.
+# compact_for MODEL: where Claude Code compacts by default for this model: near 400k for the
+# families with a native 1M window, else 200k.
+# Source: https://code.claude.com/docs/en/model-config.md (checked 2026-12-03)
 compact_for() {
   case $1 in
     *fable*|*claude-sonnet-[5-9]*|*claude-haiku-5-[5-9]*|*claude-haiku-[6-9]*|\

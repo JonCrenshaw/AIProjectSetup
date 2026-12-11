@@ -73,6 +73,40 @@ else
   echo "scripts tests: link check cases skipped (lychee not installed)"
 fi
 
+# Cited pages (ADR 0037): a throwaway tree with no git, so every file is read.
+dir="$work/cited"; mkdir -p "$dir/docs/milestones" "$dir/hooks"
+cat > "$dir/docs/a.md" <<'EOF'
+Compaction starts near 400k ([model configuration](https://code.claude.com/docs/en/model-config.md), checked 2026-12-03).
+The same page again, with an anchor: [models](https://code.claude.com/docs/en/model-config#aliases), checked 2026-12-03.
+- [hooks](https://code.claude.com/docs/en/hooks)
+Sources: [settings](https://code.claude.com/docs/en/settings.md), [skills](https://code.claude.com/docs/en/skills.md).
+A placeholder isn't a page: `https://code.claude.com/docs/en/<page>.md` is the twin form.
+The spec lives at https://agents.md/ and it defines the instructions file.
+Not a doc host: [repo](https://github.com/example/repo) holds the code.
+The 400K default has exceptions (model configuration docs, 2026-12-09).
+An old note said "model-config docs, 2026-12-03" without the page.
+EOF
+printf '## Install (docs checked 2026-11-30)\n' > "$dir/docs/b.md"
+printf 'Logged: [routines](https://code.claude.com/docs/en/routines.md) changed.\n' > "$dir/docs/milestones/m.md"
+printf '# compact_for: near 400k (model-config\n# docs, 2026-12-03)\n# Source: https://code.claude.com/docs/en/model-config.md (checked 2026-12-03)\n' > "$dir/hooks/x.sh"
+out=$(${AIPS_SH:-sh} "$root/scripts/cited-pages.sh" "$dir" 2>&1); code=$?
+pages=$(printf '%s\n' "$out" | sed '/^$/,$d')
+check "cited pages: exits 0" ok
+check "cited pages: a page's .md twin and anchor count as one page" eval '[ "$(printf "%s\n" "$pages" | grep -c "^https://code.claude.com/docs/en/model-config$")" -eq 1 ]'
+check "cited pages: the page lists each citing file" eval 'printf "%s\n" "$pages" | grep -A2 "model-config$" | grep -q "  docs/a.md" && printf "%s\n" "$pages" | grep -A2 "model-config$" | grep -q "  hooks/x.sh"'
+check "cited pages: a bare host keeps its .md" eval 'printf "%s\n" "$pages" | grep -qx "https://agents.md"'
+check "cited pages: placeholders are not pages" eval '! printf "%s\n" "$pages" | grep -q -e "<" -e "/docs/en\$"'
+check "cited pages: other hosts are not doc pages" eval '! has "github.com/example"'
+check "cited pages: milestone logs are skipped" eval '! has routines'
+check "cited pages: the count matches the list" has "Cited pages (5)"
+bare=$(printf '%s\n' "$out" | sed -n '/^== Bare/,/^$/p')
+check "cited pages: a link with no claim is bare" eval 'printf "%s" "$bare" | grep -q "docs/a.md:3$"'
+check "cited pages: a Sources line and claimed links are not bare" eval '[ "$(printf "%s\n" "$bare" | grep -c "docs/")" -eq 1 ]'
+named=$(printf '%s\n' "$out" | sed -n '/^== Named/,$p')
+check "cited pages: a page named with a date and no URL is reported" eval 'printf "%s" "$named" | grep -q "docs/a.md:8$"'
+check "cited pages: a wrapped name in a script comment is reported" eval 'printf "%s" "$named" | grep -q "hooks/x.sh:2$"'
+check "cited pages: quoted names and bare docs-checked dates are not" eval '! printf "%s" "$named" | grep -q -e "a.md:9" -e "b.md"'
+
 # Line endings: a CRLF script fails under dash (same check as tests/hooks/run.sh).
 out=$(grep -l "$(printf '\r')" "$root"/scripts/*.sh "$root"/tests/scripts/*.sh 2>/dev/null); code=0
 check "line endings: scripts and their tests are LF" eval '[ -z "$out" ]'
