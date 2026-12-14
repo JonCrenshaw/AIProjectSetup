@@ -2,7 +2,8 @@
 # project's status line records in .setup/local/context.json, or, where no status line runs (the
 # desktop app), works it out from the session transcript: the last assistant message's input
 # tokens (input + cache creation + cache read) over where compaction starts: context.window,
-# else CLAUDE_CODE_AUTO_COMPACT_WINDOW, else by model (near 400k for models with a native 1M
+# else CLAUDE_CODE_AUTO_COMPACT_WINDOW (at least 100000; at most 200000 on a 200K model or
+# under CLAUDE_CODE_DISABLE_1M_CONTEXT: ADR 0042), else by model (near 400k for models with a native 1M
 # window, else 200k; 200k for all under CLAUDE_CODE_DISABLE_1M_CONTEXT): the transcript line's
 # own model, else the one session-start.sh recorded (ADR 0027, 0028, 0038). Raised to 1000000 once usage passes it.
 # At two levels it tells Claude to offer a checkpoint and a fresh session: context.nudge_at (default 60: at the next step boundary)
@@ -33,10 +34,27 @@ tokens_of() {
 # families with a native 1M window, else 200k. CLAUDE_CODE_DISABLE_1M_CONTEXT holds those at
 # the 200K boundary (ADR 0038); hooks run with Claude Code's environment, settings `env` included.
 # Source: https://code.claude.com/docs/en/model-config.md (checked 2026-12-10)
-compact_for() {
+hold_1m() {
   case ${CLAUDE_CODE_DISABLE_1M_CONTEXT:-} in
-    1|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|[Oo][Nn]) printf '200000'; return ;;
+    1|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|[Oo][Nn]) return 0 ;;
   esac
+  return 1
+}
+# is_200k MODEL: true when the model's whole context window is 200K: every model under the hold,
+# else a recognized Claude model outside the 1M list (Opus, Sonnet and Haiku 4.5 and earlier,
+# Claude 3), with no [1m] suffix. Unknown or missing models: false (ADR 0042).
+# Source: https://platform.claude.com/docs/en/build-with-claude/context-windows.md (checked 2026-12-14)
+is_200k() {
+  hold_1m && return 0
+  case $1 in *\[[1][mM]\]*) return 1 ;; esac
+  case $1 in
+    *claude-3[-.]*|*claude-opus-4-[0-5]*|*claude-sonnet-4-[0-5]*|*claude-haiku-4-[0-5]*|\
+    *claude-opus-4|*claude-sonnet-4) return 0 ;;
+  esac
+  return 1
+}
+compact_for() {
+  hold_1m && { printf '200000'; return; }
   case $1 in
     *fable*|*claude-sonnet-[5-9]*|*claude-haiku-5-[5-9]*|*claude-haiku-[6-9]*|\
     *claude-opus-4-[7-9]*|*claude-opus-[5-9]*) printf '400000' ;;
@@ -67,12 +85,17 @@ if [ -z "$pct" ]; then
   # session-start.sh recorded.
   window=$(aips_config context window '')
   case $window in ''|*[!0-9]*)
+    model=$(aips_json_str model "$line")
+    [ -n "$model" ] || model=$(aips_json_str model "$(cat .setup/local/model.json 2>/dev/null)")
     window=$(tokens_of "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-}")
-    if [ -z "$window" ]; then
-      model=$(aips_json_str model "$line")
-      [ -n "$model" ] || model=$(aips_json_str model "$(cat .setup/local/model.json 2>/dev/null)")
-      window=$(compact_for "$model")
-    fi
+    # As Claude Code reads it (ADR 0042): 0 isn't a usable size (ignored); below 100000 is the
+    # 100k minimum; above 200000 is capped at a 200K model's whole window (and under the 1M hold).
+    # Source: https://code.claude.com/docs/en/model-config.md (checked 2026-12-14)
+    case $window in
+      ''|0) window=$(compact_for "$model") ;;
+      *) [ "$window" -lt 100000 ] && window=100000
+         is_200k "$model" && [ "$window" -gt 200000 ] && window=200000 ;;
+    esac
     # Past it: the compaction point was raised some other way (/autocompact).
     [ "$tokens" -gt "$window" ] && [ "$window" -lt 1000000 ] && window=1000000 ;;
   esac

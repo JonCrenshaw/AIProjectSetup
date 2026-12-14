@@ -2,6 +2,13 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.8 (2026-12-14)
+
+Two hook fixes from the 2026-12-14 practices review. Nothing for projects to change.
+
+- **Merge guard on Windows without Git Bash:** the guard couldn't run there, and Claude Code then blocked every `gh pr merge`, the wrap's own included. Both guard entries now set `"onFailure": "continue"` (Claude Code v2.1.295 or later): a guard that can't run lets the merge through with a `hook failed` notice, and a guard that runs still blocks a merge before the wrap. The wrap's yes is the check that always holds (ADR 0041).
+- **Context nudge reads `CLAUDE_CODE_AUTO_COMPACT_WINDOW` as Claude Code does:** with 1M context turned off, or on a model with a 200K window (Opus, Sonnet and Haiku 4.5 and earlier, Claude 3), a value above 200000 now counts as 200000, so the flags come before compaction. A value below 100000 counts as Claude Code's 100k minimum, and 0 is ignored. Opus 4.6, Sonnet 4.6 (1M through `[1m]`) and models the hook doesn't recognize aren't capped (ADR 0042).
+
 ## 0.6.7 (2026-12-14)
 
 From the first practices review run with the new refresh skill (2026-12-14). Nothing for projects to change.

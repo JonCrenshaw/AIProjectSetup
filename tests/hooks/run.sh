@@ -301,6 +301,8 @@ new_repo setup; feature; TOOL=PowerShell guard "Set-Location \$env:TEMP; & gh.ex
 check "guard: blocks a PowerShell-tool merge (call operator, gh.exe)" blocked
 out=$(cat "$hooks/hooks.json"); code=0
 check "guard: hooks.json runs it for both the Bash and PowerShell tools" eval 'has "\"matcher\": \"Bash|PowerShell\"" && has "Bash(gh pr merge \*)" && has "PowerShell(gh pr merge \*)"'
+out=$(grep 'merge-guard.sh' "$hooks/hooks.json"); code=0
+check "guard: both entries fail open, onFailure continue (ADR 0041)" eval '[ "$(printf "%s\n" "$out" | grep -c "\"onFailure\": \"continue\"")" -eq 2 ]'
 
 new_repo setup; feature; guard "git add \"f\" && gh pr merge -t \"a b\""
 check "guard: text between two quoted strings is not taken as quoted" blocked
@@ -456,8 +458,26 @@ check "disable 1M: =true on a transcript Fable model → 200k, 185k is urgent" e
 new_repo setup; mdl claude-opus-5-5; d1m 0 0 130000
 check "disable 1M: =0 → still 400k, 130k silent" silent
 new_repo setup; mdl claude-opus-5-5; CLAUDE_CODE_AUTO_COMPACT_WINDOW=500k; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
-d1m 1 0 300000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
-check "disable 1M: CLAUDE_CODE_AUTO_COMPACT_WINDOW still wins (300k of 500k, 60%)" eval 'ok && has "60% of the way"'
+d1m 1 0 130000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
+check "disable 1M: CLAUDE_CODE_AUTO_COMPACT_WINDOW=500k capped at 200k (130k is 65%, not 26%) (ADR 0042)" eval 'ok && has "65% of the way"'
+new_repo setup; mdl claude-opus-5-5; CLAUDE_CODE_AUTO_COMPACT_WINDOW=150000; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
+d1m 1 0 100000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
+check "disable 1M: CLAUDE_CODE_AUTO_COMPACT_WINDOW below 200k kept (100k of 150k, 66%)" eval 'ok && has "66% of the way"'
+new_repo setup; CLAUDE_CODE_AUTO_COMPACT_WINDOW=50000; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
+tnudge 0 65000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
+check "compaction: CLAUDE_CODE_AUTO_COMPACT_WINDOW below 100k read as 100k (65k is 65%) (ADR 0042)" eval 'ok && has "65% of the way"'
+aw() { CLAUDE_CODE_AUTO_COMPACT_WINDOW=$1; export CLAUDE_CODE_AUTO_COMPACT_WINDOW; shift; tnudge "$@"; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW; }
+new_repo setup; aw 500k 0 130000 claude-sonnet-4-5-20250929
+check "compaction: 500k on a 200K model (Sonnet 4.5) capped at 200k (130k is 65%) (ADR 0042)" eval 'ok && has "65% of the way"'
+new_repo setup; aw 500k 0 300000 us.anthropic.claude-opus-4-6-v1
+check "compaction: 500k on Opus 4.6 (1M with [1m]) not capped (300k is 60%)" eval 'ok && has "60% of the way"'
+new_repo setup; mdl 'claude-sonnet-4-5[1m]'; aw 500k 0 300000
+check "compaction: a [1m] model ID is not capped (60%)" eval 'ok && has "60% of the way"'
+new_repo setup; aw 500k 0 300000 claude-nova-1
+check "compaction: an unrecognized model is not capped (60%)" eval 'ok && has "60% of the way"'
+new_repo setup; CLAUDE_CODE_AUTO_COMPACT_WINDOW=0; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
+tnudge 1000 120000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
+check "compaction: CLAUDE_CODE_AUTO_COMPACT_WINDOW=0 ignored → 200k default (60%)" eval 'ok && has "60% of the way"'
 new_repo setup; printf 'context:
   window: 1000000
 ' >> .setup/config.yml; mdl claude-opus-5-5; d1m 1 0 300000
