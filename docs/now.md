@@ -2,7 +2,7 @@
 
 *Updated: 2026-12-11 · last-reviewed (best practices): 2026-12-09*
 
-**Active branch / PR:** none; M6 PR 6 merged (release 0.6.6): the `outdated` feedback type. Its entry carries a `Source` line; `send-feedback` keeps the link when it's public, and `triage-feedback` checks it against the source instead of counting it (ADR 0039).
+**Active branch / PR:** none; an inbox triage merged (`docs/m6-guide-why`, outside the PR table): the guide home page has a "Why use it" section and a "When you don't need it" line; plan §16 has a risk row for scaffolding going stale or being overtaken by built-in features; PR 7 now also adds a retirement check to `refresh-practices` (ADR amending 0037); M8 gained a design question on defining subagents. Before that, PR 6 (0.6.6) shipped the `outdated` feedback type (ADR 0039).
 
 **Milestone:** **M6 Refresh + retrofit**, active, PRs 1–6 of 13 done ([`milestones/m6-refresh-retrofit.md`](milestones/m6-refresh-retrofit.md)); M5 and earlier done. After M6: **M8 Unattended runs** (`P-unattended`), before M7 (it keeps its number).
 
@@ -16,4 +16,4 @@
 - Decide whether to rename the local folder from `ClaudeProjectSetup` to `AIProjectSetup` (cosmetic; the GitHub name is what matters).
 - Branch protection on `main` (plan §16): deferred until there are outside contributors, since requiring review would block a solo maintainer. A no-approval ruleset that only blocks direct pushes is a separate question, for M6 PR 8 (ADR 0037).
 
-**Next concrete step:** M6 PR 7, `chore/m6-first-refresh`: run `refresh-practices` for real (the review is due by 2026-12-23); this PR is the refresh PR (see the M6 doc's PR table).
+**Next concrete step:** M6 PR 7, `chore/m6-first-refresh`: run `refresh-practices` for real (the review is due by 2026-12-23); this PR is the refresh PR, and it also adds the retirement check with its ADR (see the M6 doc's PR table).
