@@ -7,3 +7,5 @@
 **Why it might matter:** a short interview lets the user skip thinking the whole project through. The opening instructions carry the most weight in runs nobody watches (M8, `P-unattended`), where no one is there to fill a gap mid-run.
 
 **Worth doing when:** M6 PR 9 decides which interview questions `retrofit` reuses (look at the questions then), or M8 planning, whichever comes first.
+
+**Related ([practices review 2026-12-14](../verification/practices-review-2026-12-14.md), practice reading):** the Radar (Vol. 35) puts "grilling", where the agent interviews you about a plan before acting, in Trial; Codex's best-practices guide shapes a prompt as goal, context, constraints and done-when. Both are shapes a deeper interview could take.

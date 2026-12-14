@@ -53,7 +53,7 @@ Runs in the wrap of the milestone's last PR (wrap step 2), or on its own before 
 
 2. **Ideas:** prune the ideas folder. Drop what's no longer true; flag ideas untouched over several milestones.
 
-3. **Instructions file size:** count its lines against its budget (about 150, or the one it states). Over budget: propose what moves out (checklists into skills, explanations to their doc map homes) and what goes.
+3. **Instructions file size:** count its lines against its budget (about 150, or the one it states). Over budget: propose what moves out (checklists into skills, explanations to their doc map homes) and what goes. If the host adapter names an instructions audit, suggest running it too.
 
 4. **Unused skills:** list the skills the project can use: the ones the host lists as available (the plugin's included) and any the project keeps itself. For each, did it run this milestone? Use the milestone log and, if the host has transcript access, the milestone's transcripts; otherwise ask the user. Not run because its trigger never came up is fine. If the log and the user disagree, ask. Skipped by choice: for the project's own skill, propose removing or changing it; for a plugin skill, a feedback entry (`unused`, step 6).
 

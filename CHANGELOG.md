@@ -2,6 +2,16 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.7 (2026-12-14)
+
+From the first practices review run with the new refresh skill (2026-12-14). Nothing for projects to change.
+
+- **The wrap's yes stays per session:** a go-ahead your tool remembers from an earlier session (Claude Code can again act on one you asked it to remember, such as "always push after you commit") doesn't count as the wrap's yes for committing, pushing and merging. `wrap` and `P-wrap` say so.
+- **Instructions audit at milestone close:** where the host can audit instruction files (Claude Code's `/doctor prompt-audit` looks for stale rules, missing files and contradictions), the `milestone` close suggests running it next to the size check. `P-instructions` now says a host file should import `AGENTS.md`, and point to it only where the host can't import: with a pointer the agent reads it only if it decides to.
+- **Claude Code page:** auto-update is off by default for third-party marketplaces such as `aips`; if `/plugin` keeps offering an old version, remove and re-add the marketplace, then install the plugin again (removing a marketplace can uninstall its plugins). The merge guard isn't a guarantee everywhere: Claude Code can drop plugin hooks in Desktop SSH sessions, and on Windows without Git Bash a failing guard blocks the merge (a fix is next). The wrap's yes is the check that always holds.
+- `P-context` adds the other reason for a fresh session: a focused context answers better and costs less, even when the window is large. Links to the Claude Code plugin docs follow their move to `plugins/install`.
+- The guide's home page says why to use the plugin and when you don't need it.
+
 ## 0.6.6 (2026-12-11)
 
 - **A feedback type for "this is out of date":** when a pattern or skill contradicts current practice or a tool's current docs, the wrap can log an `outdated` entry with a `Source` line: a public page and what it says instead. `send-feedback` keeps that one public link (every other URL is still removed, and a private or tokened link turns the entry back into `friction`), and lists the kept links in its preview. On the maintainer side, such an entry is checked against its source instead of waiting for more senders to report the same thing (ADR 0039). Projects set up earlier can copy the new entry format into their feedback log's header; it isn't required, since the wrap writes entries from the installed skill.

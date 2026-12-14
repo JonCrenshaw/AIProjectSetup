@@ -8,7 +8,7 @@ Checked 2026-12-02 on Claude Code 2.1.330 (desktop app, Windows). Decisions: [AD
 |---|---|---|
 | Agent file frontmatter | Only `name` and `description` are required; `name` can't contain `:`. `tools` is a comma-separated string or a YAML list; left out, the agent gets every tool. `model`: `sonnet`, `opus`, `haiku`, `fable`, a full model ID, or `inherit`. Unknown fields are ignored without an error. | [sub-agents](https://code.claude.com/docs/en/sub-agents) |
 | Fields plugin agents ignore | `hooks`, `mcpServers`, `permissionMode` (and `initialPrompt`). | sub-agents |
-| Manifest `agents` field | A path or an array of paths to `.md` files, each starting with `./`. Folders aren't accepted. It replaces the default `agents/` scan. | [plugins-reference](https://code.claude.com/docs/en/plugins-reference) |
+| Manifest `agents` field | A path or an array of paths to `.md` files, each starting with `./`. Folders aren't accepted. It replaces the default `agents/` scan. | [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference.md) (was plugins-reference, which now redirects there; re-read 2026-12-14) |
 | Agent name | `<plugin>:<agent>`, so `aips:recovery-reader`. Claude picks agents from their `description`. | plugins-reference, sub-agents |
 | `${CLAUDE_PLUGIN_ROOT}` | Substituted in agent Markdown, but not in the environment of shell commands. The reader doesn't need it. | plugins-reference |
 | Reading outside the project | No documented restriction found for reading files outside the working folder; subagents run under the user's permission rules. Not tested in a fresh install (PR 9). | sub-agents (partly from a summary) |

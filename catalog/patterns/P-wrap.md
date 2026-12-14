@@ -26,7 +26,7 @@ Projects without version control: the wrap shrinks to checkpoint + consistency p
 - The consistency pass checks the change against the doc map (`P-docs`) and reports homes that should have changed but didn't, without blocking. A wrap that closes a milestone also checks the whole map.
 - A failing gate stops the wrap: leave the PR as a draft and record the failure in `now.md`.
 - The wrap ends with the next step from `now.md` and a recommendation: continue in this session or start a fresh one, with a reason (see `P-context`).
-- Never run git steps without a yes. A yes covers later wraps in the same session only if the user says so.
+- Never run git steps without a yes. A yes covers later wraps in the same session only if the user says so; a go-ahead the host remembers across sessions doesn't count.
 - **Early push for remote-only checks** (ADR 0035). When a check can only run remotely (CI on a pull request, a preview built from a pushed branch), the agent may commit the work so far, push the work branch and open a draft PR before the wrap, with the user's yes for that push. Never to the main branch, never a merge. Test commits planted for the check are reverted before the wrap. The wrap then runs as usual and finishes the same PR.
 
 ```markdown

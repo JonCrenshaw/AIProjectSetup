@@ -32,7 +32,7 @@ Small projects where `now.md`'s single next step is enough, or maintenance-only 
 - **Milestone close**, in the wrap of the milestone's last PR:
   - **Docs:** one pass over the whole doc map (`P-docs`), not only the rows that PR touched. Is each home still true? Are any docs dead? Is a planned home that's still unwritten still wanted?
   - **Ideas:** prune the ideas folder, if there is one (`P-ideas`).
-  - **Instructions file:** still under its size budget (`P-instructions`)?
+  - **Instructions file:** still under its size budget (`P-instructions`)? If the host adapter names an instructions audit, suggest running it.
   - **Skills:** any the project uses that nobody ran this milestone by choice? Any **skill candidates**: multi-step work done from memory more than once?
   - **Process feedback:** look back over the whole milestone for friction with the plugin's process and add what isn't logged yet to the feedback log (`P-feedback`), one entry per item. Skip in `feedback.mode: never`.
   Record the outcome in the doc's last log line.
