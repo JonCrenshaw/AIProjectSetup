@@ -20,6 +20,21 @@ Sources: [scheduled tasks](https://code.claude.com/docs/en/routines.md) (formerl
 | What loads | The repo's `CLAUDE.md`, `.claude/skills/` and the `.claude/settings.json` hooks load as "part of the clone". Skills are found only under `.claude/skills/` (or nested ones, or `--add-dir`). Marketplaces declared in the repo's settings don't load in Anthropic-hosted environments; plugins for cloud sessions are added at claude.ai. (Re-read 2026-12-14: the [skills](https://code.claude.com/docs/en/skills.md) page now also lists skills "enabled for your claude.ai account" for cloud sessions. The marketplace claim is on [plugins/loading](https://code.claude.com/docs/en/plugins/loading.md): "An Anthropic-hosted cloud session doesn't add the marketplaces a repository lists under `extraKnownMarketplaces`".) | Confirmed (clone; marketplaces, 2026-12-14); subagent (skills) | The prompt says to read `maintainer/refresh-practices/SKILL.md`. This plugin's hooks, the merge guard included, don't run there. |
 | Merging | No page documents a merge capability or a guard against merging. | Not found | The skill never merges; the PR review is the check. |
 
+## Rechecked 2026-12-14 (M6 PR 8)
+
+Both pages were fetched again with `curl` (200) before setting up the task. The confirmed rows above still read the same: the `claude/` default and "a rule that access can bypass doesn't block a run's push", the proxy that "doesn't limit which branches a push can update", the GraphQL 403 with its REST fallback, the 403 for other repositories, "more often than once per hour are rejected", and subscription usage. New or newly confirmed (all *confirmed*):
+
+| Fact | Detail | Effect |
+|---|---|---|
+| Hourly caps | "Scheduled runs, including one-off runs": 100 per hour per account. "None of these hourly limits has overage." | No effect at two runs a month. |
+| Connectors | "All of your connected MCP connectors are included by default." | The task is created with none (`hosts/claude/notes.md`). |
+| Default allowlist | Lists `code.claude.com`, `anthropic.com`, `www.anthropic.com`, `github.com` and `raw.githubusercontent.com`; not `docs.github.com` or the other source hosts. | Nine hosts go in the `aips-refresh` environment. |
+| Repo hooks | The repo's `.claude/settings.json` hooks load "in a session with one repository". This repo commits no such file. | No hooks in the task, the merge guard included. |
+| Permission prompts | A run "begins in auto mode"; once blocks reach the repeated-block thresholds, "a permission prompt appears in the run's session and waits until someone answers it". | A stalled run needs the maintainer to open it. |
+| Run outcome | "These outcomes say how the session ended, not whether Claude completed the work your prompt describes." | Check the run's transcript, not only its row. |
+| GitHub connection | When it's missing or expired, "the scheduled task skips runs until you reconnect, for up to 72 hours"; after that "the task turns off". | Noted in `hosts/claude/notes.md`. |
+| Environments | Added from the environment selector under the new-session message box. The API `/schedule` uses takes an existing `environment_id` and offered no way to create one (seen 2026-12-14, not from the docs). | The maintainer made `aips-refresh` by hand. |
+
 ## Plain-text forms of doc pages
 
 Each form below was fetched with `curl` and returned 200 on 2026-12-10.
