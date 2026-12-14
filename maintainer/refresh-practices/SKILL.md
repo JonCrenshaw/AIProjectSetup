@@ -5,9 +5,10 @@ description: Maintainer only, not shipped. Read the sources in maintainer/source
 
 # Refresh practices
 
-The best-practices refresh (plan §11; design in ADR 0037). It has two jobs:
+The best-practices refresh (plan §11; design in ADR 0037). It has three jobs:
 - **Catch upstream changes that break us.** Every run checks each claim the repo makes next to a cited doc page. A changed or missing claim names every file that cites the page, since the citing file stands for the feature.
 - **Bring in better practice.** It reads the sources due this run and proposes changes to the catalog.
+- **Retire what a host now does.** It asks, per pattern, whether a host feature now does the pattern's job, and proposes thinning or retiring the pattern if so (step 5).
 
 It runs in one of two ways. A **scheduled task** runs it unattended and ends with a draft PR (ADR 0037, point 5). The **maintainer** can also run it in a session; they review as it goes, and the wrap does the git steps. Either way, the maintainer decides what is kept: the run reads, checks and drafts.
 
@@ -70,6 +71,13 @@ To check the check: plant a stale claim first. Edit a cited claim in a repo file
 
    Leave a finding out if an earlier record already decided it, unless the source has changed since.
 
+   **Retirement check** ([ADR 0040](../../docs/decisions/0040-refresh-retirement-check.md)). For each pattern in `catalog/patterns/`, and each optional one in plan §5 that has an idea file, ask whether a host feature now does its job. Use only what this run read: the release notes, the best-practices page's "What you can stop doing" list, the host docs and the other sources. Don't search further for this check. Give each pattern one verdict:
+   - **keep:** no host feature does its job, or the evidence is only a summary or an inference;
+   - **thin:** a host feature does part of it, so the pattern keeps the rest and points to the feature in its `With host capabilities` section;
+   - **retire:** a host feature does all of it, on every host the plugin supports. If only one host does it, the verdict is **thin**, and that host's adapter maps the pattern to the feature (`hosts/<tool>/notes.md`).
+
+   A **thin** or **retire** verdict is a finding: it needs a verbatim quote, the pattern's skills and templates, and what a project set up earlier keeps meanwhile. It is always a proposal. Retiring a pattern changes user projects, so the maintainer decides it in an ADR, and its ID is never reused (plan §5).
+
 6. **The record.** Write `docs/verification/practices-review-YYYY-MM-DD.md` in the shape of the earlier ones:
    - **Header line:** how it ran (scheduled or session), the branch and the previous review's date.
    - **How:** the sources read, each with its `sources.md` row; the release-notes versions read; the number of cited pages checked; which parts came from a summary.
@@ -80,6 +88,7 @@ To check the check: plant a stale claim first. Edit a cited claim in a repo file
 
      Risk to existing projects says what a project set up earlier would have to change by hand. It is "none" when nothing in user projects changes. Leave the decision column empty for the maintainer to mark.
    - **Still true, no action:** the claims and sources checked that hold, in a few lines, grouped by page or source rather than one line each.
+   - **Retirement check:** every pattern on one line, `P-… · keep | thin | retire`, plus the reason for any verdict other than keep. The thin and retire verdicts are also findings in the table.
    - **Open questions:** rechecked, answered or still open.
    - **Leads:** links found outside the listed sources, not followed.
    - **Due next time:** the monthly and per-volume sources not read this run, each with the date it falls due.

@@ -20,7 +20,7 @@ The agent rereads this file every session, so every line costs attention every t
 Never skip it. A minimal version is five lines: what the project is, the principle, and "read `now.md` first".
 
 ## Implementation
-- Content lives in `AGENTS.md` (the cross-tool convention). A host whose instructions file has another name gets a one-line file that imports or points to `AGENTS.md`.
+- Content lives in `AGENTS.md` (the cross-tool convention). A host whose instructions file has another name gets a one-line file that imports `AGENTS.md` (or, where the host has no import, points to it: a pointer is weaker, since the agent then reads the file only if it decides to).
 - Sections, in order: what this project is · load-bearing principle · authority · session start · while working · finishing (wrap) · conventions.
 - A rule that grows into a checklist moves to a skill; the instructions file keeps one line pointing at it.
 - The wrap's consistency pass checks the file is still under budget, and so does a milestone's close (`P-milestones`), which proposes what moves out.
@@ -37,7 +37,7 @@ Run the start skill (or: read this file, `docs/now.md` and the active milestone 
 ```
 
 ## With host capabilities
-- **Instructions file name:** the adapter says which file the host reads and how it imports `AGENTS.md`.
+- **Instructions file name:** the adapter says which file the host reads and how it imports `AGENTS.md`. If the host can audit instructions files (stale rules, missing files, contradictions), the adapter names it, and the milestone close suggests running it next to the size check.
 
 ## Signals to add it
 Always.

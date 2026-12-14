@@ -20,7 +20,7 @@ A file at the project root, `AGENTS.md`, in this order:
 - how a session starts, saves as it goes, and finishes;
 - the project's conventions (commit style, branch names, what not to add).
 
-Its budget is about 150 lines. Tools that read a file with another name get a one-line file that points to or imports `AGENTS.md`, so every tool reads the same rules.
+Its budget is about 150 lines. Tools that read a file with another name get a one-line file that imports `AGENTS.md` (or points to it, where the tool can't import; then the agent reads it only if it decides to), so every tool reads the same rules.
 
 ## Why
 

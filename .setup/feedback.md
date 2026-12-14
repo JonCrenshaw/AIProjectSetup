@@ -80,3 +80,8 @@ The `Source` line is only for `outdated` (the process contradicts current practi
   What happened (process only): In a first wrap, the fresh-context reviewer for the consistency pass listed the project's files with a plain directory listing, missed a dot-folder, and reported a mapped home as possibly missing though it was tracked. The session had to check and dismiss the finding.
   Suggestion: In the wrap's consistency pass, tell the reviewer to list the project's files from version control (tracked and changed files), not from a directory listing, so hidden folders count.
   Sent: no
+
+- 2026-12-14 · P-start · 0.6.6 · Claude Code · friction
+  What happened (process only): The start step repeated a "waiting on the maintainer" item from the state file (a hosting setting to turn on) that the maintainer had already done. It could have been checked with a read-only command, and the user had to ask whether anything showed it was still pending.
+  Suggestion: In start's staleness step, check blocked items the same way as in-flight ones: when one names something a read-only command can confirm (a setting, a redirect, a merged PR), check it before listing it, and report what was seen.
+  Sent: no

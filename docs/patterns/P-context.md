@@ -29,7 +29,7 @@ Where the tool supports it, the plugin adds some automation:
 
 ## Why
 
-Long sessions get summarized to make room, and a summary loses detail unpredictably: it keeps what happened and drops why. Quality also drops before the limit is reached, as the conversation fills with old file contents and dead ends. If everything that matters is on disk, losing the conversation costs almost nothing, and a fresh session that starts from `now.md` is often sharper than the old one was.
+Long sessions get summarized to make room, and a summary loses detail unpredictably: it keeps what happened and drops why. Quality also drops before the limit is reached, as the conversation fills with old file contents and dead ends. If everything that matters is on disk, losing the conversation costs almost nothing, and a fresh session that starts from `now.md` is often sharper than the old one was. It's also cheaper: a large context window makes running out rare, but a long context still costs more on every turn.
 
 ### In a session
 

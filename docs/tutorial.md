@@ -15,7 +15,7 @@ The full list is in the README's [Requirements](https://github.com/JonCrenshaw/A
 
 - **Claude Code** with plugin support (the CLI, the desktop app's Code tab, or an IDE extension).
 - **Git**, and enough git to know what you're approving: the agent runs the commands, you say yes to every commit, push and merge.
-- **On Windows, Git Bash** (it comes with Git for Windows). The plugin's hooks and the optional status line are shell scripts that need it. Without it they fail with an error notice, and the skills still work.
+- **On Windows, Git Bash** (it comes with Git for Windows). The plugin's hooks and the optional status line are shell scripts that need it. Without it they fail with an error notice, and the skills still work, except that the merge guard then blocks merges (a fix is planned).
 - **Optional:** GitHub and its command-line tool `gh`, signed in. With it, each session ends by pushing, opening a pull request and merging it, and the plugin can create the GitHub repository for you. Without a remote, a session ends after the commit. With a remote but no `gh`, it ends after the push with a link to open the pull request yourself.
 
 ## 2. Install the plugin
@@ -47,7 +47,7 @@ claude plugin install aips@aips --scope user
   }
   ```
 
-Claude Code then refreshes the marketplace a few minutes into each session, and the new version loads at your next launch (or run `/reload-plugins` when it says a plugin was updated) ([discover plugins](https://code.claude.com/docs/en/discover-plugins), [settings reference](https://code.claude.com/docs/en/settings-reference.md)).
+Claude Code then refreshes the marketplace after a random delay of up to ten minutes from your first message, and the new version loads at your next launch (or run `/reload-plugins` when it says a plugin was updated) ([installing plugins](https://code.claude.com/docs/en/plugins/install.md), [plugin loading](https://code.claude.com/docs/en/plugins/loading.md), [settings reference](https://code.claude.com/docs/en/settings-reference.md)).
 
 **Updating by hand.** `claude plugin marketplace update aips`, then `claude plugin update aips@aips`. In the desktop app, use **+** → **Plugins** → **Manage plugins**. The `claude` command needs the CLI installed; the desktop app doesn't add it to your PATH.
 

@@ -7,7 +7,7 @@ Shared skills refer to these capabilities by name. Adding a tool means filling i
 | Capability | What it means |
 |---|---|
 | Install / manifest | How the plugin is packaged and installed for this tool |
-| Instructions file name | The file the tool reads for project instructions (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, …) |
+| Instructions file name | The file the tool reads for project instructions (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, …), and any audit the tool offers for it (stale rules, missing files, contradictions) |
 | Local-only files | Per-user files the tool writes inside the project that must not be committed (they go in `.gitignore`) |
 | Run a skill | How a skill is invoked, by the user or by the model |
 | Fresh-context subagent | How to run a reviewer that shares none of the current session's context |

@@ -14,7 +14,7 @@ guide: docs/patterns/P-context.md
 Working habits that keep the session's context small and its state on disk: state is saved as you go, steps are sized for one session, parallel work, long or noisy output and fresh-eyes review are delegated and only summaries come back, and at a step boundary in a long session the agent offers to checkpoint and continue fresh.
 
 ## Why
-Long sessions get summarized, and summaries lose detail unpredictably. If everything that matters is on disk, losing the conversation costs almost nothing.
+Long sessions get summarized, and summaries lose detail unpredictably. If everything that matters is on disk, losing the conversation costs almost nothing. Even when the window is large and running out is rare, a focused context gives better answers and costs less, so a fresh session at a step boundary still pays.
 
 ## When you don't need it
 Never skip it; on short projects it costs nothing.
