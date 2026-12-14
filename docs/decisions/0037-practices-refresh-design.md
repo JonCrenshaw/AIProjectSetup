@@ -1,6 +1,6 @@
 # 0037. Practices refresh: sources, cited claims, the record and the routine
 
-- Status: Accepted; amended by 0040 (the per-pattern retirement check, and the record section it adds)
+- Status: Accepted; amended by 0040 (the per-pattern retirement check, and the record section it adds); point 6's `main` ruleset settled by 0043
 - Date: 2026-12-10
 
 ## Context
