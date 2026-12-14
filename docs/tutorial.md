@@ -15,7 +15,7 @@ The full list is in the README's [Requirements](https://github.com/JonCrenshaw/A
 
 - **Claude Code** with plugin support (the CLI, the desktop app's Code tab, or an IDE extension).
 - **Git**, and enough git to know what you're approving: the agent runs the commands, you say yes to every commit, push and merge.
-- **On Windows, Git Bash** (it comes with Git for Windows). The plugin's hooks and the optional status line are shell scripts that need it. Without it they fail with an error notice, and the skills still work, except that the merge guard then blocks merges (a fix is planned).
+- **On Windows, Git Bash** (it comes with Git for Windows). The plugin's hooks and the optional status line are shell scripts that need it. Without it they fail with an error notice, and the skills still work, including the merge guard, which then lets merges through unchecked (the wrap's yes still holds).
 - **Optional:** GitHub and its command-line tool `gh`, signed in. With it, each session ends by pushing, opening a pull request and merging it, and the plugin can create the GitHub repository for you. Without a remote, a session ends after the commit. With a remote but no `gh`, it ends after the push with a link to open the pull request yourself.
 
 ## 2. Install the plugin

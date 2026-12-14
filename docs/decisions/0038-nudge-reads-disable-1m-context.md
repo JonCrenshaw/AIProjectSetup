@@ -1,6 +1,6 @@
 # 0038. The nudge reads CLAUDE_CODE_DISABLE_1M_CONTEXT
 
-- Status: Accepted
+- Status: Accepted; amended by 0042 (the window variable is capped and floored, so it no longer wins over the hold)
 - Date: 2026-12-10
 - Amends: [0027](0027-nudge-measures-against-compaction.md) (the model rule)
 
