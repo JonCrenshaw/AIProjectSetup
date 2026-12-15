@@ -21,7 +21,7 @@ cd "$root" || exit 1
 
 # Upstream doc hosts: the tools and standards in maintainer/sources.md's upstream group.
 # Add a host here when the repo starts citing a new tool's docs.
-docs='https?://(code\.claude\.com/docs|docs\.claude\.com|docs\.anthropic\.com|docs\.github\.com|developers\.openai\.com|learn\.chatgpt\.com/docs|geminicli\.com/docs|agentskills\.io|agents\.md)'
+docs='https?://(code\.claude\.com/docs|platform\.claude\.com/docs|docs\.claude\.com|docs\.anthropic\.com|docs\.github\.com|developers\.openai\.com|learn\.chatgpt\.com/docs|geminicli\.com/docs|agentskills\.io|agents\.md)'
 # A URL runs to whitespace, a bracket, a quote, a backtick or a table bar. "<" stays in, so a
 # placeholder (/docs/<path>) is seen whole and dropped below.
 url="$docs"'[^][:space:]()>"`'"'"'*|]*'

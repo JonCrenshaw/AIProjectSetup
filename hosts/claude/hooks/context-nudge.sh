@@ -3,8 +3,8 @@
 # desktop app), works it out from the session transcript: the last assistant message's input
 # tokens (input + cache creation + cache read) over where compaction starts: context.window,
 # else CLAUDE_CODE_AUTO_COMPACT_WINDOW (at least 100000; at most 200000 on a 200K model or
-# under CLAUDE_CODE_DISABLE_1M_CONTEXT: ADR 0042), else by model (near 400k for models with a native 1M
-# window, else 200k; 200k for all under CLAUDE_CODE_DISABLE_1M_CONTEXT): the transcript line's
+# under CLAUDE_CODE_DISABLE_1M_CONTEXT: ADR 0042), else by model (near 400k for models on Claude Code's 400K list, 1M
+# for Mythos, else 200k; 200k for all under CLAUDE_CODE_DISABLE_1M_CONTEXT): the transcript line's
 # own model, else the one session-start.sh recorded (ADR 0027, 0028, 0038). Raised to 1000000 once usage passes it.
 # At two levels it tells Claude to offer a checkpoint and a fresh session: context.nudge_at (default 60: at the next step boundary)
 # and context.urgent_at (default 90: now). Each level speaks once as usage climbs past it;
@@ -31,9 +31,13 @@ tokens_of() {
   esac
 }
 # compact_for MODEL: where Claude Code compacts by default for this model: near 400k for the
-# families with a native 1M window, else 200k. CLAUDE_CODE_DISABLE_1M_CONTEXT holds those at
-# the 200K boundary (ADR 0038); hooks run with Claude Code's environment, settings `env` included.
-# Source: https://code.claude.com/docs/en/model-config.md (checked 2026-12-10)
+# families on its 400K list, the whole 1M for Mythos (a native 1M model off that list, so it
+# "compacts when the conversation reaches the model's context limit"), else 200k.
+# CLAUDE_CODE_DISABLE_1M_CONTEXT holds every model at the 200K boundary (ADR 0038); hooks run
+# with Claude Code's environment, settings `env` included.
+# Source: https://code.claude.com/docs/en/model-config.md (checked 2026-12-15)
+# Source: https://platform.claude.com/docs/en/about-claude/models/overview.md (checked 2026-12-15:
+# Mythos 5, 5.1 and 5.2 have 1M windows; IDs claude-mythos-5, claude-mythos-5-2)
 hold_1m() {
   case ${CLAUDE_CODE_DISABLE_1M_CONTEXT:-} in
     1|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|[Oo][Nn]) return 0 ;;
@@ -56,6 +60,7 @@ is_200k() {
 compact_for() {
   hold_1m && { printf '200000'; return; }
   case $1 in
+    *claude-mythos*) printf '1000000' ;;
     *fable*|*claude-sonnet-[5-9]*|*claude-haiku-5-[5-9]*|*claude-haiku-[6-9]*|\
     *claude-opus-4-[7-9]*|*claude-opus-[5-9]*) printf '400000' ;;
     *) printf '200000' ;;
