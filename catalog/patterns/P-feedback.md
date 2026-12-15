@@ -3,7 +3,7 @@ id: P-feedback
 title: Process feedback capture
 tier: core
 summary: Friction with the process is logged locally and silently, tagged by pattern ID, and offered for sending (with preview and approval) when a threshold is reached.
-skills: [start, wrap, send-feedback]
+skills: [start, wrap, send-feedback, retrofit]
 capabilities: [Session-start event, Local-only files]
 requires: []
 config: [feedback.mode, feedback.threshold_entries, feedback.threshold_days, paths.feedback]
@@ -35,7 +35,7 @@ Opt out at setup (`feedback.mode: never`: nothing is logged). Confidential or em
 
 Types: `friction` (a step got in the way), `missing` (the process lacked something), `unused` (a pattern or skill was skipped by choice), `bug` (a skill or pattern did something wrong as written), `outdated` (it contradicts current practice or a tool's current behavior). An `outdated` entry needs its `Source` line: a public page (a tool's docs or changelog, a public spec or article) and, in a few words, what it says instead. Other types have no `Source` line (ADR 0039).
 
-Entries from the `new-project` retrospective use `new-project.<step>` (the interview step number) in place of `P-<id>`, or `new-project` for the interview as a whole.
+Entries from the `new-project` retrospective use `new-project.<step>` (the interview step number) in place of `P-<id>`, or `new-project` for the interview as a whole. Entries from the `retrofit` retrospective use `retrofit.<step>` (the skill's step number) or `retrofit`.
 
 Template (log header): [`templates/feedback.md`](../templates/feedback.md).
 

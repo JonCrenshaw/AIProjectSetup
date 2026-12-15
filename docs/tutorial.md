@@ -31,7 +31,7 @@ claude plugin install aips@aips --scope user
 
 **Only the desktop app (Code tab)?** The docs don't describe a desktop menu for adding a marketplace, so type `/plugin marketplace add JonCrenshaw/AIProjectSetup` in any session. Then click **+** next to the prompt box → **Add plugins** (or **Plugins** → **Browse plugins**), pick `aips`, and choose a scope: user, this project, or local.
 
-**Check it worked:** open a new Claude Code session, in any folder (or run `/reload-plugins` in an open one), and type `/aips:`. You should see eight skills listed: `new-project`, `start`, `checkpoint`, `wrap`, `adr`, `lesson`, `milestone` and `send-feedback`. If they're missing, the install didn't take; run the commands again and read what they print.
+**Check it worked:** open a new Claude Code session, in any folder (or run `/reload-plugins` in an open one), and type `/aips:`. You should see nine skills listed: `new-project`, `retrofit`, `start`, `checkpoint`, `wrap`, `adr`, `lesson`, `milestone` and `send-feedback`. If they're missing, the install didn't take; run the commands again and read what they print.
 
 **Turn on auto-update.** An installed plugin is a cached copy, replaced only when the plugin's version changes, and auto-update is off by default for marketplaces other than Anthropic's. Turn it on once, in either of two ways:
 
@@ -53,7 +53,7 @@ Claude Code then refreshes the marketplace after a random delay of up to ten min
 
 ## 3. Set up a project
 
-Make a new, empty folder for the project and open a Claude Code session in it (in the CLI, run `claude` from that folder; in the desktop app, pick the folder for a new session). If Claude Code asks whether you trust the folder, say yes: the settings the setup writes into the project (`.claude/settings.json`) apply only in a trusted folder. A README, a licence, a `.gitignore` or an empty git repository already there is fine; you don't need to run `git init` first. The setup is for new projects only: if the folder already has an `AGENTS.md`, a `CLAUDE.md` or a `.setup/` folder, the interview says what it found and stops. Adding the plugin to an existing project is a later skill, `retrofit`, which isn't available yet.
+Make a new, empty folder for the project and open a Claude Code session in it (in the CLI, run `claude` from that folder; in the desktop app, pick the folder for a new session). If Claude Code asks whether you trust the folder, say yes: the settings the setup writes into the project (`.claude/settings.json`) apply only in a trusted folder. A README, a licence, a `.gitignore` or an empty git repository already there is fine; you don't need to run `git init` first. The setup is for new projects only: if the folder already has an `AGENTS.md`, a `CLAUDE.md` or a `.setup/` folder, the interview says what it found and stops. For a project that already exists, type `/aips:retrofit` instead (or `/aips:start`, which offers it): it reads what the project already has, asks only what it couldn't find, and shows every change before writing anything.
 
 Type `/aips:new-project`. The agent interviews you one short question at a time, usually with a suggested answer. You can say "skip" to any question; a skipped answer is left out of the files.
 
@@ -84,7 +84,7 @@ Every project gets these:
 | `docs/doc-map.md` | For each kind of explanation, the one place it lives and which changes mean it needs checking. | [`P-docs`](patterns/P-docs.md) |
 | `.setup/config.yml` | The project's facts the skills read: patterns on, paths, check commands, feedback mode, where the repository lives. | [Config keys](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/config.md) |
 | `.setup/feedback.md` | A log of friction with the plugin's process, never your project. Committed with the project. Not written in `never` mode. | [`P-feedback`](patterns/P-feedback.md) |
-| `.gitignore` | Created or added to: lines for the notes inbox, `.setup/local/` and Claude Code's local settings. `.setup/local/` holds the plugin's per-machine state: the hooks' record of the last session, the conversation size, a feedback snooze. | |
+| `.gitignore` | Created or added to: lines for the notes inbox, `.setup/local/` and Claude Code's local settings. `.setup/local/` holds the plugin's per-machine state: the hooks' record of the last session, the conversation size, a feedback snooze, and which plugin version `start` last offered `retrofit` for. | |
 | `.gitattributes` | Stores text files with LF line endings on every OS, so edits on Windows don't rewrite whole files. Only added if you have none. | |
 
 Depending on your answers, you may also get:
@@ -108,7 +108,7 @@ A fresh session is cleanest, though you can also carry on in the setup session. 
 1. Reads `AGENTS.md`, `docs/now.md` and the active milestone doc, if there is one. If the project has a remote, it fetches first and offers to pull if your copy is behind.
 2. Checks for stale state: a pull request `now.md` calls in flight that has already merged, or a gap longer than the recap setting from interview step 2 (then it opens with a three-line recap).
 3. Checks for a missed wrap: commits or uncommitted changes newer than `now.md`'s last change mean the last session ended without saving. It offers a recovery checkpoint. If you accept, on Claude Code a separate agent reads the previous session's transcript and lists what it left unfiled; you choose what gets filed.
-4. Offers to send process feedback if enough has built up (section 6).
+4. Offers to send process feedback if enough has built up (section 6). After a plugin update, it also says once that your setup is from an older version and offers `/aips:retrofit`, which lists what changed and proposes updates.
 5. Proposes a home for each line in `notes.txt`, if there is one.
 6. Proposes today's goal from the next step in `now.md` and **waits for your yes before editing anything**.
 

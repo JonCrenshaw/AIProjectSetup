@@ -1,6 +1,6 @@
 # catalog/templates/
 
-Files the `new-project` interview builds a project from. Each template belongs to a pattern, and that pattern's file links it (except `config.yml`, the setup record, which [`config.md`](../config.md) links, and `gitattributes`, which belongs to no pattern). Templates are tool-neutral: a host-specific file (a shim instructions file, a settings file) lives in the host adapter, not here.
+Files the `new-project` interview builds a project from, and `retrofit` adds to an existing one. Each template belongs to a pattern, and that pattern's file links it (except `config.yml`, the setup record, which [`config.md`](../config.md) links, and `gitattributes`, which belongs to no pattern). Templates are tool-neutral: a host-specific file (a shim instructions file, a settings file) lives in the host adapter, not here.
 
 ## Placeholder syntax
 

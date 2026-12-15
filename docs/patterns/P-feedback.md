@@ -6,7 +6,7 @@ nav_order: 11
 
 # Process feedback capture (`P-feedback`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-feedback.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-feedback.md) · Skills: [`start`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/start/SKILL.md), [`wrap`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/wrap/SKILL.md), [`send-feedback`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/send-feedback/SKILL.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-feedback.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-feedback.md) · Skills: [`start`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/start/SKILL.md), [`wrap`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/wrap/SKILL.md), [`send-feedback`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/send-feedback/SKILL.md), [`retrofit`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/retrofit/SKILL.md)*
 
 When the process gets in the way, the agent writes a short note about it in a local log, tagged with the pattern it concerns. Once enough notes build up, it offers to send them to the plugin's repository. You see the exact text and approve every send.
 

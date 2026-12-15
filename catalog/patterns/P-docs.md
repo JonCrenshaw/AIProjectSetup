@@ -3,7 +3,7 @@ id: P-docs
 title: Documentation standard (doc map)
 tier: core
 summary: A doc map says, for each kind of explanation the project needs, where it lives and when to check it; the wrap checks every change against it.
-skills: [wrap, new-project, milestone]
+skills: [wrap, new-project, milestone, retrofit]
 capabilities: [Fresh-context subagent]
 requires: [P-wrap, P-instructions]
 config: [paths.doc_map]

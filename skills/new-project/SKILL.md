@@ -9,7 +9,7 @@ Builds a project's setup from the catalog: [`P-instructions`](../../catalog/patt
 
 ## Before you start
 
-- **Check the folder.** If it already has `AGENTS.md`, a host instructions file (see each host adapter's "Instructions file name") or `.setup/`, stop: this skill is for new projects. Say what you found and that the plugin's later `retrofit` skill covers existing setups. A README, licence, `.gitignore` or an empty git repo is fine.
+- **Check the folder.** If it already has `AGENTS.md`, a host instructions file (see each host adapter's "Instructions file name") or `.setup/`, stop: this skill is for new projects. Say what you found and offer the `retrofit` skill instead: it brings an existing project, or an older setup, onto the plugin. A README, licence, `.gitignore` or an empty git repo is fine.
 - **Write nothing outside the project folder**, and nothing at all until the user approves the file list in step 10. Commit nothing except the one setup commit in Finish.
 - **Interview style:** one step at a time, short questions, a suggested answer where you can make one. "Skip" is always fine: a skipped answer drops its line from the files (template rule "no answer, no line"). Keep notes of the answers as you go; you'll need them for step 10 and the retrospective.
 
