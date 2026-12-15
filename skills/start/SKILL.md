@@ -7,7 +7,7 @@ description: Start a work session on this project. Loads the current state, chec
 
 Implements [`P-start`](../../catalog/patterns/P-start.md), reading [`P-now`](../../catalog/patterns/P-now.md).
 
-**Make no edits in this skill** except the ones the user approves in steps 4–6 (and step 4's snooze file). Finish by confirming the goal.
+**Make no edits in this skill** except the ones the user approves in steps 4–6 (and two small files under `.setup/local/`: step 1's retrofit offer record and step 4's snooze file). Finish by confirming the goal.
 
 ## Project facts to read
 
@@ -28,6 +28,8 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 
 1. **Load state.** Read the project instructions file (it may already be loaded), `now.md`, and the active milestone doc if `now.md` links one.
    - **Remote first.** If the project has a remote, fetch it and compare the main branch with the remote's copy before reading `now.md`: work merged elsewhere (another machine, a cloud session) leaves the local copy describing an older state. Behind: say by how many commits and offer to pull (on the main branch, with a clean tree), then read `now.md` from the result. If the fetch fails (offline, no access), say so and carry on with the local copy.
+   - **Not set up?** No `.setup/` folder means the project never used the plugin (the hooks stay silent there). In a folder with work in it (an instructions file, a `now.md`, docs or code; a README, licence, `.gitignore` or empty repository doesn't count), say the project isn't set up with the plugin and offer `retrofit`. In an empty or nearly empty folder, offer `new-project` instead. A yes makes it the session goal (step 6), and replaces the `now.md` offer below, since retrofit proposes one; if the user declines, carry on with what's there, including that offer.
+   - **Older setup?** If `plugin_version` in `.setup/config.yml` is older than the installed plugin's version (its manifest, as the host adapter's "Install / manifest" row says), say so in one line and offer the `retrofit` skill: "set up with X, installed Y; `retrofit` lists what changed and proposes updates. Run it now?" A yes makes it the session goal (step 6); a no leaves it for the user to run later by name. The installed version is in the installed plugin's own manifest (its folder, not the project's; the host adapter's "Install / manifest" row names the file). Offer it once per installed version: skip the line if `.setup/local/retrofit.json` records this installed version as offered; otherwise write `{"offered": "<installed version>"}` there after showing it, but only if `.setup/local/` is gitignored (if it isn't, write nothing and offer it again next time). Like the feedback snooze, it's written without a further yes; gitignored, per machine.
    - No `now.md`? Say the project has no current-state file. Offer to create a minimal one (date + one next step, format in `P-now`), then go to step 6.
 
 2. **Staleness.**
@@ -45,7 +47,7 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 
 4. **Feedback.** Skip if `feedback.mode` is `never`, `private`, or a value `P-feedback` doesn't list. Count unsent entries by [`P-feedback`](../../catalog/patterns/P-feedback.md)'s rule: lines that are exactly `  Sent: no`, after the log's `## Entries` heading (the format example above it doesn't count). The oldest unsent entry's date is on the `- YYYY-MM-DD ·` line that opens it. At the threshold (`feedback.threshold_entries` unsent entries, or the oldest at least `feedback.threshold_days` old), and unless a snooze in `.setup/local/feedback.json` is still running (`P-feedback`, "Offer and snooze"), say so in one line and offer `send-feedback`.
    - **Yes:** run `send-feedback` once the goal is confirmed (step 6), unless the user wants it first.
-   - **Not now:** write the snooze file. This is the one file this skill writes without a further yes; it's gitignored and per machine.
+   - **Not now:** write the snooze file. Like step 1's retrofit offer record, it's written without a further yes; it's gitignored and per machine.
    - **Never:** offer to set `feedback.mode: private` in the config, and write it only with a yes.
 
 5. **Inbox.** If the inbox file exists and has content, propose one home for each item, choosing from those the project has:
@@ -69,8 +71,9 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 Keep it short:
 
 ```
-Status: <branch> · now.md <N> days old · <clean | N uncommitted files>
+Status: <branch> · now.md <N> days old | no now.md · <clean | N uncommitted files>
 <recap, staleness or missed-wrap notes, if any>
+<retrofit offer (not set up, or older setup), if any>
 <feedback line, if any>
 <inbox proposals, if any>
 Proposed goal: <one line>. OK?

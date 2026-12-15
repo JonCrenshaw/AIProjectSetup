@@ -17,8 +17,9 @@ A short routine, run by the `start` skill or by hand from the instructions file:
 1. **Load state:** the instructions file, `now.md`, the active milestone doc. With a remote, fetch first, so a merge made elsewhere isn't missed.
 2. **Staleness:** did the PR `now.md` calls in flight merge? Is `now.md` more than two weeks old? If so, open with a three-line recap.
 3. **Missed wrap:** are there commits or uncommitted changes newer than `now.md`? Then the last session ended without saving, and start offers a recovery checkpoint.
-4. **Inbox and feedback:** propose a home for each note in the inbox; offer to send process feedback once enough has piled up.
-5. **Confirm the goal:** propose today's goal from `now.md`'s next step and wait for a yes.
+4. **Setup check:** a project with work but no setup gets an offer of `retrofit`; one set up with an older plugin version hears so once per update.
+5. **Inbox and feedback:** propose a home for each note in the inbox; offer to send process feedback once enough has piled up.
+6. **Confirm the goal:** propose today's goal from `now.md`'s next step and wait for a yes.
 
 The output is a few lines: branch, how old `now.md` is, anything stale, the proposed goal.
 

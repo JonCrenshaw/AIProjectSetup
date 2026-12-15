@@ -22,6 +22,7 @@ The release steps that `triage-feedback`, a refresh PR's wrap and a milestone's 
    - One bullet per user-visible change, the most important first, leading with the change in bold where it's a headline feature.
    - Each bullet says what changed for users and why, in plain words. Cite the ADR (`(ADR 0030)`) and every feedback issue it acts on (`(#N)`), so senders can see what came of their feedback (plan §10, "Close the loop").
    - Cover everything from step 1, not only the change that prompted the release.
+   - **Say what projects must do.** The entry's lead line says either "Nothing for projects to change" or names each change a project set up earlier must or may make, with the file it touches. `retrofit`'s upgrade path reads these lines to propose upgrades (ADR 0044), so a vague entry means a missed upgrade.
    Show the entry and let the maintainer edit it.
 
 4. **Bump.** Set `version` to the new version in `.claude-plugin/plugin.json` and in every other manifest that carries one: the ones `scripts/check-version.sh` checks. Also update the version placeholder in `.github/ISSUE_TEMPLATE/process-feedback.yml` (a hint, not checked).

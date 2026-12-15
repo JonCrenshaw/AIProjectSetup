@@ -1,6 +1,6 @@
 # 0044. `retrofit`: one skill, two starting points, shipped through the wrap
 
-- Status: Accepted
+- Status: Accepted; amended by [0045](0045-retrofit-baseline-and-found-answers.md) (a baseline check on the upgrade path; answers found outside the instructions file are written into `AGENTS.md`)
 - Date: 2026-12-15
 
 ## Context

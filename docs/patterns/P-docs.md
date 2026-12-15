@@ -6,7 +6,7 @@ nav_order: 12
 
 # Documentation standard (doc map) (`P-docs`)
 
-*Tier: core · Pattern file: [`catalog/patterns/P-docs.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-docs.md) · Skills: [`wrap`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/wrap/SKILL.md), [`new-project`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/new-project/SKILL.md)*
+*Tier: core · Pattern file: [`catalog/patterns/P-docs.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-docs.md) · Skills: [`wrap`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/wrap/SKILL.md), [`new-project`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/new-project/SKILL.md), [`milestone`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/milestone/SKILL.md), [`retrofit`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/retrofit/SKILL.md)*
 
 A short table, the doc map, says where each kind of explanation in the project lives and which changes mean it needs checking. Every wrap checks the change against it.
 

@@ -57,7 +57,8 @@ Installing from the desktop app, for one project only, checking it worked, and u
 
 ### Skills
 
-- `/aips:new-project`: setup interview for a new, empty project.
+- `/aips:new-project`: setup interview for a new, empty project. In a project that already has work, `start` offers `retrofit` instead.
+- `/aips:retrofit`: bring an existing project onto the plugin (it reads what's there and asks only the gaps), or a project set up with an older version up to date. Proposes every change first and hands the commit to the wrap. Since 0.7.0.
 - `/aips:start`, `/aips:checkpoint`, `/aips:wrap`: start, save and finish a session.
 - `/aips:adr`, `/aips:lesson`: record a decision; route a lesson to where it belongs.
 - `/aips:milestone`: plan the next milestone (a review of the whole roadmap and the parked ideas, then the doc) or close the current one (doc map pass, ideas pruned, instructions file size, unused skills and skill candidates, feedback summary). Since 0.6.0.

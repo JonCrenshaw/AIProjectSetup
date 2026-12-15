@@ -2,6 +2,13 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.7.0 (2026-12-15)
+
+A new skill, `retrofit`. Nothing for projects to change; projects set up earlier now get a one-line `retrofit` offer at `start`: it lists what earlier releases ask of them and anything the current setup has that they lack, and changes only what you approve.
+
+- **`/aips:retrofit`: bring an existing project onto the plugin, or an older setup up to date** (ADRs 0044, 0045). In a project set up without the plugin, it reads the instructions file, README and docs, drafts the setup interview's answers from them (showing where each came from), and asks only what it couldn't find. It proposes the missing files, a doc map whose rows point at the docs you already have, and, in Claude Code, moving each `.claude/commands/` file to a skill (optional: the old files keep working). In a project whose `.setup/config.yml` records an older `plugin_version`, it reads this changelog for every release since, checks each item against your files, and also checks for files and sections the current setup has that yours lacks. Either way it shows one list, writes only what you approve on a work branch, tells you what changed in how you work, and hands the commit to the wrap. It never rewrites your own docs, deletes a file or touches code.
+- **`start` points to it:** in a folder with work but no `.setup/`, it offers `retrofit` (an empty folder gets `new-project`); when `plugin_version` is older than the installed plugin, it says so in one line, once per installed version. `new-project` offers `retrofit` when it finds an existing setup.
+
 ## 0.6.9 (2026-12-15)
 
 One hook fix from the 2026-12-15 practices review. Nothing for projects to change.
