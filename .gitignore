@@ -4,6 +4,8 @@ notes.txt
 .claude/settings.local.json
 .claude/worktrees/
 scratch/
+# Maintainer's own project ideas, kept out of the public repo
+docs/ideas/test-projects.md
 
 # OS / editor
 .DS_Store

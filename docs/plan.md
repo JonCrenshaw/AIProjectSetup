@@ -139,6 +139,7 @@ These were decided in the planning session. Each becomes an ADR in `docs/decisio
             │  • staleness (remote ahead? merged? >2 wks?)   │
             │  • missed-wrap check → offer recovery wrap     │
             │  • feedback threshold → offer to send          │
+            │  • not set up or older setup → offer retrofit  │
             │  • triage notes inbox                          │
             │  • confirm session goal                        │
             └────────────────────────────────────────────────┘
@@ -222,12 +223,12 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 | Skill | Invoked by | Does |
 |---|---|---|
 | `new-project` | user | The discovery interview (below), then generates the setup. Ends with a setup retrospective that goes into `.setup/feedback.md`. |
-| `start` | user, or the session-start hook | §4 start steps. Includes **recovery wrap** when the last session ended without one. |
+| `start` | user, or the session-start hook | §4 start steps. Includes **recovery wrap** when the last session ended without one. Offers `retrofit` in a project with work but no `.setup/`, and once per installed version when `plugin_version` is older (ADR 0044). |
 | `checkpoint` | Claude freely, before compaction (by instruction), inside wrap | Updates `now.md` and files notes. **No git.** Safe and cheap. |
 | `wrap` | offered by Claude; user says yes | checkpoint → consistency pass → notes triage → feedback capture and offer to send → gates (offers to add a check if none) → commit → push (offers to create a missing remote) → PR → merge → clean `main` → next step, with a recommendation to continue here or in a fresh session. If a gate fails: stop, leave the PR as a draft, record it in `now.md`. |
 | `adr` | Claude while working | Creates a numbered ADR or ADR stub. |
 | `lesson` | Claude while working | Checks a lesson against the bar, then routes it (below) and proposes where it goes. Never writes silently. |
-| `retrofit` | user | Audits an existing project against the catalog and proposes upgrades as a PR. Also converts old `.claude/commands/` to skills. |
+| `retrofit` | user | One skill, two paths, chosen from `.setup/config.yml`: **adopt** (no `plugin_version`) drafts `new-project`'s answers from the project's own files and asks only the gaps; **upgrade** lists what the changelog asks of projects since the recorded version. Shows every change with its reason, writes only the approved ones on a work branch, summarizes in chat what changed in how the user works, then offers `wrap` for the commit and PR. Offers the host's own migration for older formats (Claude: `.claude/commands/` → skills). Never rewrites the project's docs or deletes files ([ADR 0044](decisions/0044-retrofit-design.md)). |
 | `milestone` | user, start (when the goal is planning or closing a milestone), wrap (the milestone's last PR) | **Plan:** the planning review (roadmap, orphans, ideas, unsent planning feedback), then the doc with the review in its first log line. **Close:** whole doc map pass, ideas pruned, instructions file size, unused skills, skill candidates, feedback summary, recorded in the last log line. No git (ADR 0034). |
 | `send-feedback` | user, or offered by wrap / session start at the threshold | Strips project details, shows the text, creates one GitHub issue (or gives a prefilled form link or text to paste; ADR 0029). |
 
