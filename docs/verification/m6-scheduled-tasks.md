@@ -35,6 +35,16 @@ Both pages were fetched again with `curl` (200) before setting up the task. The 
 | GitHub connection | When it's missing or expired, "the scheduled task skips runs until you reconnect, for up to 72 hours"; after that "the task turns off". | Noted in `hosts/claude/notes.md`. |
 | Environments | Added from the environment selector under the new-session message box. The API `/schedule` uses takes an existing `environment_id` and offered no way to create one (seen 2026-12-14, not from the docs). | The maintainer made `aips-refresh` by hand. |
 
+## First run, 2026-12-15 (seen, not from the docs)
+
+Read with RemoteTrigger `get` and `get_run_log` on the afternoon of the run.
+
+| Seen | Detail | Effect |
+|---|---|---|
+| The run's row ends early | `last_run` read `SUCCEEDED` with `finished_at` 06:04:52 UTC, but the run's log goes on until 06:09: it waited for its subagents, wrote the record, pushed and opened the PR at 06:08:41. The first turn ended while subagents were still working. | Like the run outcome row: read the log or look for the PR, not only the row's time and status. |
+| Network | Every fetch returned 200, including `platform.claude.com`, which isn't in the environment's nine added hosts. | That host isn't a reason the refresh skips those pages; `cited-pages.sh` not listing it is. |
+| After the PR | The run went on working after the PR opened: a CI check came in as a notification, and the run checked it and reported "checks success". | The task's prompt says to stop after the PR; reacting to its own CI did no harm. |
+
 ## Plain-text forms of doc pages
 
 Each form below was fetched with `curl` and returned 200 on 2026-12-10.
