@@ -85,3 +85,8 @@ The `Source` line is only for `outdated` (the process contradicts current practi
   What happened (process only): The start step repeated a "waiting on the maintainer" item from the state file (a hosting setting to turn on) that the maintainer had already done. It could have been checked with a read-only command, and the user had to ask whether anything showed it was still pending.
   Suggestion: In start's staleness step, check blocked items the same way as in-flight ones: when one names something a read-only command can confirm (a setting, a redirect, a merged PR), check it before listing it, and report what was seen.
   Sent: no
+
+- 2026-12-15 · P-start · 0.6.8 · Claude Code · friction
+  What happened (process only): The state file left a check for "the next session start": the result of a scheduled run due the following morning. The next session started the same evening, before the run, so start listed the check as not yet possible and the maintainer had to come back the next day to finish the step.
+  Suggestion: In P-now and checkpoint, give a check left for the next start a "not before" date or time when it waits on something scheduled; start skips it (one line: when it can be checked) until then and keeps it in the state file.
+  Sent: no
