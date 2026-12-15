@@ -437,6 +437,10 @@ new_repo setup; mdl us.anthropic.claude-sonnet-5-5-v1; tnudge 0 370000
 check "compaction: provider-prefixed Sonnet 5.5 → 400k, 370k is urgent" eval 'ok && has "92% of the way" && has "past the 90% mark"'
 new_repo setup; mdl claude-sonnet-4-6; tnudge 0 130000
 check "compaction: 200k model → 200k, 130k is 65%" eval 'ok && has "65% of the way"'
+new_repo setup; tnudge 0 180000 claude-mythos-5-2
+check "compaction: Mythos (1M, off the 400K list) → 1M, 180k silent (not 90% of 200k)" silent
+new_repo setup; mdl claude-mythos-5; tnudge 0 650000
+check "compaction: recorded Mythos → 1M, 650k is 65%" eval 'ok && has "65% of the way"'
 new_repo setup; mdl claude-opus-5-5; tnudge 0 450000
 check "compaction: past 400k (raised another way) → read as 1M, silent" silent
 new_repo setup; CLAUDE_CODE_AUTO_COMPACT_WINDOW=500k; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
@@ -457,6 +461,8 @@ new_repo setup; d1m true 0 185000 claude-fable-5-2
 check "disable 1M: =true on a transcript Fable model → 200k, 185k is urgent" eval 'ok && has "92% of the way" && has "past the 90% mark"'
 new_repo setup; mdl claude-opus-5-5; d1m 0 0 130000
 check "disable 1M: =0 → still 400k, 130k silent" silent
+new_repo setup; d1m 1 0 130000 claude-mythos-5-2
+check "disable 1M: Mythos held at 200k, 130k is 65%" eval 'ok && has "65% of the way"'
 new_repo setup; mdl claude-opus-5-5; CLAUDE_CODE_AUTO_COMPACT_WINDOW=500k; export CLAUDE_CODE_AUTO_COMPACT_WINDOW
 d1m 1 0 130000; unset CLAUDE_CODE_AUTO_COMPACT_WINDOW
 check "disable 1M: CLAUDE_CODE_AUTO_COMPACT_WINDOW=500k capped at 200k (130k is 65%, not 26%) (ADR 0042)" eval 'ok && has "65% of the way"'

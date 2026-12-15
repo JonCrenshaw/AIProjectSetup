@@ -2,6 +2,12 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.6.9 (2026-12-15)
+
+One hook fix from the 2026-12-15 practices review. Nothing for projects to change.
+
+- **Context nudge on Mythos:** Claude Mythos models have a 1M window but aren't on Claude Code's 400K list, so they compact at their context limit. The nudge measured them against 200K, so its flags came far too early. It now uses 1M for any `claude-mythos` model; `CLAUDE_CODE_DISABLE_1M_CONTEXT` still holds them at 200K.
+
 ## 0.6.8 (2026-12-14)
 
 Two hook fixes from the 2026-12-14 practices review. Nothing for projects to change.
