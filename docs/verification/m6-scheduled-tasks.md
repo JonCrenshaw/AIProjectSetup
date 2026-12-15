@@ -31,7 +31,7 @@ Both pages were fetched again with `curl` (200) before setting up the task. The 
 | Default allowlist | Lists `code.claude.com`, `anthropic.com`, `www.anthropic.com`, `github.com` and `raw.githubusercontent.com`; not `docs.github.com` or the other source hosts. | Nine hosts go in the `aips-refresh` environment. |
 | Repo hooks | The repo's `.claude/settings.json` hooks load "in a session with one repository". This repo commits no such file. | No hooks in the task, the merge guard included. |
 | Permission prompts | A run "begins in auto mode"; once blocks reach the repeated-block thresholds, "a permission prompt appears in the run's session and waits until someone answers it". | A stalled run needs the maintainer to open it. |
-| Run outcome | "These outcomes say how the session ended, not whether Claude completed the work your prompt describes." | Check the run's transcript, not only its row. |
+| Run outcome | "These outcomes say how the session ended, not whether Claude completed the work your prompt describes." | Check the run's transcript, not only its row. (v2.1.347 fixed scheduled tasks "showing a run as completed when it had ended with a question from Claude"; noted 2026-12-15.) |
 | GitHub connection | When it's missing or expired, "the scheduled task skips runs until you reconnect, for up to 72 hours"; after that "the task turns off". | Noted in `hosts/claude/notes.md`. |
 | Environments | Added from the environment selector under the new-session message box. The API `/schedule` uses takes an existing `environment_id` and offered no way to create one (seen 2026-12-14, not from the docs). | The maintainer made `aips-refresh` by hand. |
 
