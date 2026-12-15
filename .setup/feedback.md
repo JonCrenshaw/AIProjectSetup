@@ -90,3 +90,8 @@ The `Source` line is only for `outdated` (the process contradicts current practi
   What happened (process only): The state file left a check for "the next session start": the result of a scheduled run due the following morning. The next session started the same evening, before the run, so start listed the check as not yet possible and the maintainer had to come back the next day to finish the step.
   Suggestion: In P-now and checkpoint, give a check left for the next start a "not before" date or time when it waits on something scheduled; start skips it (one line: when it can be checked) until then and keeps it in the state file.
   Sent: no
+
+- 2026-12-15 · P-inbox · 0.6.8 · Claude Code · missing
+  What happened (process only): At start, inbox triage proposed an idea file for an item that named the maintainer's own possible projects. Every triage home is a committed file, and the project's remote is public, so the maintainer had to ask for a local-only home (an idea file kept out of git).
+  Suggestion: In start and wrap triage, when an item holds personal or private details and the remote isn't local, say so and offer a gitignored home (or keeping it in the inbox) next to the committed ones.
+  Sent: no
