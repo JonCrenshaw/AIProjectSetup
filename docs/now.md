@@ -1,6 +1,6 @@
 # Now
 
-*Updated: 2026-12-14 · last-reviewed (best practices): 2026-12-14*
+*Updated: 2026-12-14 · last-reviewed (best practices): 2026-12-15 ([record](verification/practices-review-2026-12-15.md))*
 
 **Active branch / PR:** none; M6 PR 8 (`chore/m6-refresh-routine`) merged. The cloud scheduled task `aips practices refresh` runs the refresh on the 1st and 15th at 06:00 UTC in the `aips-refresh` environment (setup in `hosts/claude/notes.md`). A ruleset on `main` with no bypass now requires a PR for every change (ADR 0043).
 
