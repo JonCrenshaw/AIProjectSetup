@@ -49,6 +49,8 @@ claude plugin install aips@aips --scope user
 
 Claude Code then refreshes the marketplace after a random delay of up to ten minutes from your first message, and the new version loads at your next launch (or run `/reload-plugins` when it says a plugin was updated) ([installing plugins](https://code.claude.com/docs/en/plugins/install.md), [plugin loading](https://code.claude.com/docs/en/plugins/loading.md), [settings reference](https://code.claude.com/docs/en/settings-reference.md)).
 
+In a project whose own `.claude/settings.json` names the `aips` marketplace (one set up with "turn the plugin on for everyone"), that project's entry replaces yours, so put the same entry in the project's `.claude/settings.local.json` instead; it's personal and outranks the project's ([settings reference](https://code.claude.com/docs/en/settings-reference.md)). Skip this if the project chose to give everyone updates.
+
 **Updating by hand.** `claude plugin marketplace update aips`, then `claude plugin update aips@aips`. In the desktop app, use **+** → **Plugins** → **Manage plugins**. The `claude` command needs the CLI installed; the desktop app doesn't add it to your PATH.
 
 ## 3. Set up a project
@@ -94,7 +96,7 @@ Depending on your answers, you may also get:
 | `notes.txt` | A gitignored inbox for thoughts that aren't for right now. The setup doesn't create it; you or the agent do, when you first park a note. | [`P-inbox`](patterns/P-inbox.md) |
 | `docs/milestones/` | One doc per milestone: goal, out of scope, and a table of PRs, each sized for one session. | [`P-milestones`](patterns/P-milestones.md) |
 | `docs/ideas/` | One file per idea worth keeping but not committed to. | [`P-ideas`](patterns/P-ideas.md) |
-| `.claude/settings.json` | Commands the agent may run without asking (read-only ones and your check commands, nothing outward-facing), and the status line. Written if the permissions pattern is on, or if you said yes to the status line (then it holds only that). | [`P-permissions`](patterns/P-permissions.md) |
+| `.claude/settings.json` | Commands the agent may run without asking (read-only ones and your check commands, nothing outward-facing), and the status line. Written if the permissions pattern is on, or if you said yes to the status line (then it holds only that). If you turn the plugin on for everyone, the setup also asks whether everyone gets each new release automatically. Later, `/aips:retrofit` proposes any rule a new check command needs, and leaves rules you added yourself. | [`P-permissions`](patterns/P-permissions.md) |
 | `.claude/statusline.sh` | The status line script, if you said yes to it. | [`P-context`](patterns/P-context.md) |
 
 ## 5. Your first session

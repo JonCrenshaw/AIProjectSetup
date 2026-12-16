@@ -27,7 +27,8 @@
       "source": {
         "source": "github",
         "repo": "JonCrenshaw/AIProjectSetup"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "statusLine": {

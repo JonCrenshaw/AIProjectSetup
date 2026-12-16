@@ -79,19 +79,19 @@ The `Source` line is only for `outdated` (the process contradicts current practi
 - 2026-12-09 · P-wrap · 0.6.0 · Claude Code · friction
   What happened (process only): In a first wrap, the fresh-context reviewer for the consistency pass listed the project's files with a plain directory listing, missed a dot-folder, and reported a mapped home as possibly missing though it was tracked. The session had to check and dismiss the finding.
   Suggestion: In the wrap's consistency pass, tell the reviewer to list the project's files from version control (tracked and changed files), not from a directory listing, so hidden folders count.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/79 · 2026-12-15
 
 - 2026-12-14 · P-start · 0.6.6 · Claude Code · friction
   What happened (process only): The start step repeated a "waiting on the maintainer" item from the state file (a hosting setting to turn on) that the maintainer had already done. It could have been checked with a read-only command, and the user had to ask whether anything showed it was still pending.
   Suggestion: In start's staleness step, check blocked items the same way as in-flight ones: when one names something a read-only command can confirm (a setting, a redirect, a merged PR), check it before listing it, and report what was seen.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/79 · 2026-12-15
 
 - 2026-12-15 · P-start · 0.6.8 · Claude Code · friction
   What happened (process only): The state file left a check for "the next session start": the result of a scheduled run due the following morning. The next session started the same evening, before the run, so start listed the check as not yet possible and the maintainer had to come back the next day to finish the step.
   Suggestion: In P-now and checkpoint, give a check left for the next start a "not before" date or time when it waits on something scheduled; start skips it (one line: when it can be checked) until then and keeps it in the state file.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/79 · 2026-12-15
 
 - 2026-12-15 · P-inbox · 0.6.8 · Claude Code · missing
   What happened (process only): At start, inbox triage proposed an idea file for an item that named the maintainer's own possible projects. Every triage home is a committed file, and the project's remote is public, so the maintainer had to ask for a local-only home (an idea file kept out of git).
   Suggestion: In start and wrap triage, when an item holds personal or private details and the remote isn't local, say so and offer a gitignored home (or keeping it in the inbox) next to the committed ones.
-  Sent: no
+  Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/79 · 2026-12-15
