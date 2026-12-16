@@ -89,8 +89,9 @@ Tool-neutral answers for host settings files (ADR 0024, filling the section ADR 
 
 | Key | Type | Default | Read by |
 |---|---|---|---|
-| `permissions.allow` | list of commands, run from the project root; a trailing ` *` means "with any arguments" | `[]` (none) | `new-project` (step 10 writes the host allowlist: the adapter's read-only set, one rule per `gates` command, and these); `retrofit` (adopt path, where the project has no settings file) · `P-permissions` |
-| `permissions.auto_enable` | boolean | `false` | `new-project` (step 10: host settings turn the plugin on for everyone who opens the folder); `retrofit` (adopt path, where the project has no settings file) · `P-permissions` |
+| `permissions.allow` | list of commands, run from the project root; a trailing ` *` means "with any arguments" | `[]` (none) | `new-project` (step 10 writes the host allowlist: the adapter's read-only set, one rule per `gates` command, and these); `retrofit` (adopt path, where the project has no settings file; either path, a user's own rule they choose to record, ADR 0046) · `P-permissions` |
+| `permissions.auto_enable` | boolean | `false` | `new-project` (step 10: host settings turn the plugin on for everyone who opens the folder); `retrofit` (adopt path, where the project has no settings file; either path, to record what an existing settings file does, ADR 0046) · `P-permissions` |
+| `permissions.auto_update` | boolean | `false` | `new-project` (step 8 asks it after `auto_enable`; step 10: with `auto_enable`, the host settings turn on plugin auto-update for everyone who trusts the folder); `retrofit` (as `auto_enable`) · `P-permissions` (ADR 0046) |
 
 Never put an outward-facing command (push, merge, release, publish, creating issues, comments or repositories, sending messages, deleting remote data) or a local commit in `permissions.allow`; `new-project` doesn't write one (commits happen only in a wrap, with a yes).
 

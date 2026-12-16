@@ -2,6 +2,13 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.8.0 (2026-12-15)
+
+`retrofit` keeps host settings current, and plugin auto-update becomes a setup question. Projects set up earlier with the plugin turned on for everyone may decide `permissions.auto_update` in `.setup/config.yml` (and `retrofit` then adds or leaves `"autoUpdate"` on the `aips` entry in `.claude/settings.json`): until they do, their settings override each collaborator's own auto-update setting in that project.
+
+- **Settings check in `retrofit`** (ADR 0046): where a project has a host settings file, `retrofit` compares it with what the setup would write now: a rule missing for a check command added after setup, a read-only rule the template gained, a changed status line, auto-enable or auto-update entries that don't match their keys. Each difference is its own item you approve. It also flags an outward-facing command (push, merge, publishing…) on the allowlist and offers to remove that rule. Your own rules, `ask` and `deny` rules and personal settings stay as they are, and you can record your own rules in `permissions.allow`. The check also runs when the project is already at the installed version.
+- **Auto-update for everyone, if you choose it:** a new key, `permissions.auto_update` (default `false`). When you turn the plugin on for everyone, `new-project` now asks whether everyone who trusts the folder should get each new release automatically. It warns that releases include hooks that run on each person's machine, and suggests yes for solo projects, no for shared ones. Why it matters: Claude Code uses a project's marketplace entry whole, so a project that declares `aips` without auto-update quietly turns off a collaborator's own setting. With a no, the tutorial and the Claude Code page say how each person turns it on in that project (their `.claude/settings.local.json`).
+
 ## 0.7.0 (2026-12-15)
 
 A new skill, `retrofit`. Nothing for projects to change; projects set up earlier now get a one-line `retrofit` offer at `start`: it lists what earlier releases ask of them and anything the current setup has that they lack, and changes only what you approve.

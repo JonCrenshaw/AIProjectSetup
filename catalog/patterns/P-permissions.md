@@ -3,10 +3,10 @@ id: P-permissions
 title: Permission allowlist template
 tier: recommended
 summary: Read-only and gate commands run without a prompt; outward-facing commands are never allowlisted, and the host's own permission mode decides whether they prompt. The wrap's yes is the approval.
-skills: [new-project]
+skills: [new-project, retrofit]
 capabilities: [Permission model]
 requires: []
-config: [permissions.allow, permissions.auto_enable, gates]
+config: [permissions.allow, permissions.auto_enable, permissions.auto_update, gates]
 guide: docs/patterns/P-permissions.md
 ---
 
@@ -24,8 +24,10 @@ Tools with no permission model, or users who prefer to approve every command. Th
 - Never allow, in any shipped template or from `permissions.allow`: push, merge, release, publishing a package, creating issues or posting comments, creating repositories or changing their visibility, sending messages, deleting remote data. Local commits stay off too, in templates and from `permissions.allow`: they happen only in a wrap, with a yes.
 - No `ask` or `deny` rules: the host's permission mode is the user's choice of how much to be asked, and the plugin doesn't override it (ADR 0036). A deny would also block the action after the user's yes. A user who wants a prompt for every push adds their own `ask` rule.
 - Plugin auto-enable (`permissions.auto_enable`): the host settings turn the plugin on for everyone who opens the folder. Suggested for shared or public projects.
-- Written into the project only with the user's approval (`new-project` step 10), since it changes how the tool behaves for everyone who opens the folder.
-- Config keys: `permissions.allow`, `permissions.auto_enable`, and `gates` ([`config.md`](../config.md), ADR 0024). They're tool-neutral; each host adapter builds its own file from them.
+- Plugin auto-update (`permissions.auto_update`, with auto-enable only): everyone who trusts the folder gets each new release automatically, hooks included. Asked with a warning; suggested for solo projects, not shared ones. Where the host's project settings override a user's own update setting, a no leaves each person to turn it on for themselves in that project (ADR 0046).
+- Keeping it current: `retrofit` compares an existing settings file with what the template and keys build now (a gate added later, a changed template) and proposes each difference; the user's own rules stay (ADR 0046).
+- Written into the project only with the user's approval (`new-project` step 10, `retrofit` step 5), since it changes how the tool behaves for everyone who opens the folder.
+- Config keys: `permissions.allow`, `permissions.auto_enable`, `permissions.auto_update`, and `gates` ([`config.md`](../config.md), ADR 0024). They're tool-neutral; each host adapter builds its own file from them.
 - Template: host-specific, so it lives in the host adapter (`hosts/<tool>/templates/`), not in `catalog/templates/`. Each adapter's notes ("Permission model") say how to build it.
 
 ## With host capabilities

@@ -1,6 +1,6 @@
 # 0045. `retrofit`: a baseline check on upgrade, and found answers written into `AGENTS.md`
 
-- Status: Accepted
+- Status: Accepted; extended by [0046](0046-retrofit-host-settings-and-auto-update.md) (existing host settings files are compared on both paths)
 - Date: 2026-12-15
 
 ## Context
