@@ -2,6 +2,14 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.9.1 (2026-12-18)
+
+Fixes in `retrofit` from its live checks on two throwaway projects. Nothing for projects to change.
+
+- **`retrofit` and your own commands** (ADR 0048): when you pick the plugin's step for a section of your instructions file, the pointer it adds now says the steps below it are your earlier record and no longer current, so the file doesn't contradict itself. A command you keep can still be offered its move to the newer host format.
+- **`retrofit` on the upgrade path** (ADR 0048): when it offers a new settings file, it now asks the setup questions the project never answered (the status line, plugin auto-enable and auto-update) instead of using the defaults silently. Core patterns missing from `patterns` are no longer proposed, since they're always on.
+- **`retrofit` is clearer** (ADR 0048): a rule for telling the plugin's sections of your instructions file from your own steps; work set aside for a retrofit also updates `now.md`'s active-branch line; a new `.gitattributes` comes with a note that git may show files as changed.
+
 ## 0.9.0 (2026-12-18)
 
 The wrap now waits for a PR's checks and merges once they pass, and `retrofit` gains the fixes from its first two real runs. Nothing for projects to change. Projects on GitHub with CI may make the CI job that runs their gates a required check on the main branch and turn on "Allow auto-merge": the wrap then hands its merge to GitHub, which merges even if the session ends first (steps in the Claude Code adapter notes, "Wait for PR checks").

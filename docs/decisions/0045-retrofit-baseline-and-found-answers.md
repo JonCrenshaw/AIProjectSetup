@@ -1,6 +1,6 @@
 # 0045. `retrofit`: a baseline check on upgrade, and found answers written into `AGENTS.md`
 
-- Status: Accepted; extended by [0046](0046-retrofit-host-settings-and-auto-update.md) (existing host settings files are compared on both paths); amended by [0047](0047-retrofit-fixes-and-wrap-waits-for-checks.md) (a missing settings file is step 4's)
+- Status: Accepted; extended by [0046](0046-retrofit-host-settings-and-auto-update.md) (existing host settings files are compared on both paths); amended by [0047](0047-retrofit-fixes-and-wrap-waits-for-checks.md) (a missing settings file is step 4's); amended by [0048](0048-retrofit-fixes-from-live-checks.md) (core IDs missing from `patterns` aren't a baseline gap)
 - Date: 2026-12-15
 
 ## Context

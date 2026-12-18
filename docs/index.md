@@ -7,7 +7,7 @@ nav_order: 1
 
 A plugin and guide for setting up and running projects with an AI coding agent: how to start a project, keep its context across sessions, record decisions and lessons, finish each session cleanly, and keep improving the setup over time.
 
-- **The plugin** holds the process: a setup interview for new projects, skills to start, checkpoint and wrap a session, decision records, lesson routing and a feedback loop.
+- **The plugin** holds the process: a setup interview for new projects, `retrofit` for existing ones, skills to start, checkpoint and wrap a session, decision records, lesson routing and a feedback loop.
 - **This guide** explains why each part exists, in plain language, and when you don't need it.
 
 ## Why use it

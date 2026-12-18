@@ -73,6 +73,7 @@ A cloud scheduled task runs `maintainer/refresh-practices/SKILL.md` unattended. 
 ## Open questions (recheck at each practices review)
 
 Not answered by the docs or a live run yet; nothing the plugin does depends on them.
+- Why does plugin auto-update not bring new `aips` releases? With auto-update on for the marketplace, 0.8.0 (2026-12-15) and 0.9.0 (2026-12-18) each needed `claude plugin update aips@aips --scope user`. Not yet known: when auto-update runs (app start, a schedule), and whether a same-day release is skipped. Nothing breaks: a manual update works, and `start` offers `retrofit` once it's done.
 - Does the CLI's `SessionStart` input include `model`? The docs say it's optional: "It can be omitted, for example after `/clear` or when a session is restored through conversation recovery" (rechecked 2026-12-14); the desktop app's has none (captured 2026-12-03). The nudge reads the model from the transcript first (ADR 0028), so either answer works.
 - Does a resumed session keep its `session_id`? `/branch` and `--fork-session` get new IDs (sessions docs), which implies a plain resume keeps it. If not, the nudge's flags could speak once more after a resume.
 - Does the desktop app run a status line or fire `SessionEnd` on close or archive? Seen not to (M3 PR 9); the desktop docs don't say. Recovery and the nudge don't depend on either.

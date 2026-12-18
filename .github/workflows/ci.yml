@@ -2,6 +2,8 @@
 # Same commands as the wrap gates in .setup/config.yml, plus the link check.
 # Default pull_request trigger only (never pull_request_target), a read-only
 # token, no secrets. Actions are pinned to full commit SHAs; bump them by hand.
+# The main ruleset requires the `checks` job by name (ADRs 0043, 0047): rename
+# it only together with the ruleset's required check.
 name: CI
 
 on:

@@ -95,3 +95,8 @@ The `Source` line is only for `outdated` (the process contradicts current practi
   What happened (process only): At start, inbox triage proposed an idea file for an item that named the maintainer's own possible projects. Every triage home is a committed file, and the project's remote is public, so the maintainer had to ask for a local-only home (an idea file kept out of git).
   Suggestion: In start and wrap triage, when an item holds personal or private details and the remote isn't local, say so and offer a gitignored home (or keeping it in the inbox) next to the committed ones.
   Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/79 · 2026-12-15
+
+- 2026-12-18 · P-start · 0.9.0 · Claude Code · friction
+  What happened (process only): start offers retrofit once per installed plugin version, so the offer depends on new releases being installed. With auto-update on, two releases in a row didn't arrive on their own and each took a manual update, so the offer would never have come without the maintainer checking by hand.
+  Suggestion: In start, when the installed version is older than the latest release the marketplace lists (where the host can read that cheaply), say so in one line with the host's update command; or offer retrofit on a time basis as well (idea: retrofit-drift-check).
+  Sent: no

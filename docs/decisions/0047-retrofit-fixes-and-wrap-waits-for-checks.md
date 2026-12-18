@@ -1,6 +1,6 @@
 # 0047. Retrofit offers a choice for overlapping steps; the wrap waits for checks and merges once they pass
 
-- Status: Accepted
+- Status: Accepted; amended by [0048](0048-retrofit-fixes-from-live-checks.md) (the replaced section's pointer; a kept command's format move; set-aside work also sets `now.md`'s active-branch line)
 - Date: 2026-12-18
 - Amends: [0044](0044-retrofit-design.md) (the "Never" list; the clean-start rule), [0045](0045-retrofit-baseline-and-found-answers.md) (the baseline leaves settings files to step 4), [0046](0046-retrofit-host-settings-and-auto-update.md) (a missing settings file on the upgrade path), [0009](0009-wrap-tied-to-shipping.md) (what the wrap's yes covers), [0043](0043-main-ruleset.md) (the ruleset gains a required check)
 
