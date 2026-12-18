@@ -7,3 +7,5 @@
 **Why it might matter:** The most costly mistakes in a project are domain mistakes that no generic check catches.
 
 **Worth doing when:** a project's correctness principle needs the same multi-step check a second time.
+
+**Update (M6 close, 2026-12-18):** trigger hit. In M6 PR 12's retrofit runs, both earlier projects had built their own multi-step correctness checks (a leakage and a calibration check; a source and quote check) as project-local commands ([record](../verification/m6-retrofit.md#idea-triggers-pr-12s-row)). For M8 planning to commit.

@@ -54,3 +54,33 @@ On the maintainer's machine, the user-scope install was still 0.7.0, even though
 ## Still open
 
 `now.md`'s two questions from PR 11's trials didn't come up: the baseline proposing `AGENTS.md`/`now.md` without interview answers (B already had both), and a `patterns` list without core IDs. They stay open.
+
+## PR 12.5's live checks: `retrofit` 0.9.0 on two throwaway projects
+
+*Run 2026-12-18, plugin 0.9.0 (user scope, installed by hand: auto-update didn't bring it), Claude desktop app, Windows 10. Each project ran in its own desktop session, started from the maintainer's session, which relayed the maintainer's answers as messages; the maintainer answered trial B's work-in-flight question in that session directly. Both projects were tiny, built for the check, with no remote and no CI, and not kept. Nothing was committed or wrapped.*
+
+**Result: PR 12.5's retrofit done-when is met.** The wrap half (a wrap that merges once the PR's checks pass) is left to PR 13's own wrap, as planned.
+
+**Trial A: adopt path, the project's own start command.** A Python CLI with `CLAUDE.md` and `.claude/commands/start.md` (run the tests, pick the top TODO item, show the log, confirm the goal).
+- Drafted the answers from `CLAUDE.md`, the README and `TODO.md`, each with its source, and asked 11 gap questions. ✓
+- Step 2.5: it listed what only theirs does (tests first, TODO pick, git log), what only the plugin's does (fetch and pull, `now.md`, merged-PR check, missed wrap, feedback, inbox) and what both do, then offered A, B and C with no default. ✓
+- Choice A (the plugin's): `git mv` to `.setup/archive/.claude/commands/start.md`, content unchanged, and one pointer line at the top of `CLAUDE.md`'s "Session routine". It wrote nothing for B or C. ✓
+- Settings file offered and written (P-permissions on): read-only rules plus the gate, nothing outward-facing, valid JSON. ✓
+
+**Trial B: upgrade path from 0.6.0, work in flight, no settings file.** A recipe site, `P-permissions` on, one changed and one new file uncommitted on `main`.
+- Before anything else it offered the three choices (set aside, commit first, go on knowingly), with no default, and wrote nothing. ✓ On "set it aside" it stashed the work, untracked file included, branched `chore/retrofit` from `main`, and added the restore steps to `now.md`. ✓
+- Read 0.6.1 to 0.9.0 and named the releases with nothing to change. ✓ Interview-dependent lines of the `AGENTS.md` template were left out, with the reason given (`now.md`'s open question from PR 11's trials: answered by this run). ✓
+- Offered `.claude/settings.json` (item 15) because `P-permissions` was on. ✓ It held items 15 and 6 (`CLAUDE.md`) when the approval came as a message from another session: the host doesn't edit instruction or permission files on a relayed yes. That's the session's own rule, not the skill's, and a yes typed in that session would have written them.
+
+**Findings** (for the M6 close to route; none blocks the done-when):
+
+| # | Finding | Seen in |
+|---|---|---|
+| 1 | Choice A adds a pointer at the top of the replaced section, but "never reword" keeps the project's own line under it ("Use /start…"), which now names an archived command, so the file contradicts itself. | A |
+| 2 | Step 2.6's format move is offered only with choice C; a command the user keeps (B) is never offered the newer format. | A |
+| 3 | The upgrade path offers a new settings file without asking the status-line, `auto_enable` and `auto_update` questions; the agent used the defaults. | B |
+| 4 | No rule tells plugin-written sections of the instructions file (step 3.4's baseline) from the project's own process steps (step 2.5); the agent went by matching headings. | B |
+| 5 | The work-in-flight choice says one line in an existing `now.md`, which leaves its active-branch line ("none") wrong on the work branch. | B |
+| 6 | A `patterns` list without the core IDs: the skill doesn't say whether it's a gap (the other open question from PR 11's trials); the agent treated it as one. | B |
+| 7 | The retrospective logs only the user's points, so the agent's own "unclear in the skill" points are lost when the user has nothing to add. | A, B |
+| 8 | Smaller: the settings template's `gh` read-only rules come in for a project with no PR host; the "catalog order" for pattern sections isn't defined; whether an existing README sentence can be the Requirements row's home; `.gitattributes` with `eol=lf` may show files as changed on Windows. | A, B |
