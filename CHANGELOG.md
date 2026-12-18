@@ -2,6 +2,17 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.9.0 (2026-12-18)
+
+The wrap now waits for a PR's checks and merges once they pass, and `retrofit` gains the fixes from its first two real runs. Nothing for projects to change. Projects on GitHub with CI may make the CI job that runs their gates a required check on the main branch and turn on "Allow auto-merge": the wrap then hands its merge to GitHub, which merges even if the session ends first (steps in the Claude Code adapter notes, "Wait for PR checks").
+
+- **One yes takes the PR to merged** (ADR 0047). The wrap's yes now covers waiting for the PR's checks. Where the repository requires checks and allows auto-merge, it turns on auto-merge, and the required checks decide; otherwise it watches every check for up to 30 minutes and merges when they all pass. A failing check stops the merge, turns auto-merge off and leaves the PR as a draft. `start` says so when a PR that `now.md` calls merged is still open.
+- **`retrofit` and your own commands:** where a project has its own start, wrap, ADR or milestone command (or instruction-file section), `retrofit` shows how it differs from the plugin's and lets you pick: the plugin's (yours moved to `.setup/archive/`), keep yours, or add named pieces of the plugin's to yours. No default.
+- **`retrofit` and work in flight:** uncommitted work or a work branch no longer has to be committed first. It can be stashed, with the retrofit done on a branch from main, and `now.md` says how to get the work back.
+- **`retrofit` checks more:** it offers a missing settings file on the upgrade path when `P-permissions` is on, compares the gates with the commands CI runs, and says whether the CI job is a required check. It says up front that it never writes push, PR or merge rules, and that you can add them to your personal settings file.
+- **Merge guard:** `gh pr merge --help` and `--disable-auto` no longer count as a merge.
+- **Host contract:** a new capability, "Wait for PR checks".
+
 ## 0.8.0 (2026-12-15)
 
 `retrofit` keeps host settings current, and plugin auto-update becomes a setup question. Projects set up earlier with the plugin turned on for everyone may decide `permissions.auto_update` in `.setup/config.yml` (and `retrofit` then adds or leaves `"autoUpdate"` on the `aips` entry in `.claude/settings.json`): until they do, their settings override each collaborator's own auto-update setting in that project.

@@ -1,6 +1,6 @@
 # 0046. `retrofit` brings host settings up to the template; plugin auto-update is an interview question
 
-- Status: Accepted
+- Status: Accepted; amended by [0047](0047-retrofit-fixes-and-wrap-waits-for-checks.md) (a missing settings file is offered on the upgrade path when `P-permissions` is on; step 4 also compares the gates with CI)
 - Date: 2026-12-15
 - Extends: [0024](0024-permissions-keys-and-settings-templates.md) (a third `permissions` key; the auto-enable entry), [0044](0044-retrofit-design.md) (point 6 left settings and `autoUpdate` to M6 PR 11; point 1's stop when up to date), [0045](0045-retrofit-baseline-and-found-answers.md) (the baseline left host settings out)
 
