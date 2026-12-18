@@ -34,7 +34,7 @@ Leaving outward-facing commands off the list keeps your tool's own check in plac
 
 *Without it:* every `git status` and test run asks for approval. After an hour of clicking "allow", you switch on the mode that allows everything. Later the agent pushes a half-finished branch and opens a PR you didn't ask for, and nothing stopped it.
 
-*With it:* status, diffs and the test commands run quietly. The only approvals in the session are for the commit, push, PR and merge at the wrap. They're rare enough that you read each one and approve them knowing what they do.
+*With it:* status, diffs and the test commands run quietly. The only approvals in the session are the wrap's: one yes for the commit, push, PR and the merge once the checks pass. They're rare enough that you read each one and approve them knowing what they do.
 
 ## When you don't need it
 

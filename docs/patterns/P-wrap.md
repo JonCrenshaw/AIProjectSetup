@@ -18,7 +18,7 @@ When work looks finished, or you say you're done, the agent offers to wrap:
 2. **Consistency pass:** check the change against the doc map and report any doc that should have changed but didn't. It also asks whether the change respects the load-bearing principle.
 3. **Notes and feedback:** triage the inbox; log any friction with the process itself.
 4. **Gates:** run the project's checks (tests, linters) listed in `.setup/config.yml`. A failure stops the wrap.
-5. **Git, with your yes:** commit → push → pull request → merge → main branch clean.
+5. **Git, with your yes:** commit → push → pull request → merge → main branch clean. The same yes covers waiting for the pull request's checks: it merges once they pass, and a failing check stops it. If your repository requires checks and allows auto-merge, those required checks decide, and GitHub merges even if the session ends first ([ADR 0047](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0047-retrofit-fixes-and-wrap-waits-for-checks.md)).
 
 It ends with the next step and a suggestion: carry on in this session, or start a fresh one. Commits, pull requests and merges happen only in the wrap. The one exception is pushing the work branch early, with your yes, when a check can only run remotely, such as CI on a pull request ([ADR 0035](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0035-early-push-for-remote-only-checks.md)). Merges always wait for the wrap.
 
@@ -40,7 +40,7 @@ Projects without version control: the wrap shrinks to checkpoint, consistency pa
 
 ## Start small
 
-Make it a habit to end every piece of work by asking the agent to: rewrite `now.md`, check which docs the change affects, run the tests, then commit and open the pull request. Merge only after that. Add gates to `.setup/config.yml` as you find checks worth running every time.
+Make it a habit to end every piece of work by asking the agent to: rewrite `now.md`, check which docs the change affects, run the tests, then commit and open the pull request. Merge only after that. Add gates to `.setup/config.yml` as you find checks worth running every time. Once CI runs them, make that CI job a required check on your main branch, unless it skips some pull requests (a path filter): a required check that never reports blocks the merge forever.
 
 ## Related
 

@@ -50,6 +50,7 @@ These are the [host contract](https://github.com/JonCrenshaw/AIProjectSetup/blob
 | Help before and after the conversation is summarized | Checkpoint at each step boundary, and have the agent reread `now.md` if it seems to have lost the thread. |
 | A view of how full the context is | Keep steps small enough to finish in one session ([`P-context`](../patterns/P-context.md)). |
 | A guard that blocks a merge without a `now.md` update | The rule in `AGENTS.md` and the wrap's steps; you're the check. |
+| Waiting for a pull request's checks before merging | If the agent can't wait, the wrap leaves the pull request open and says so; merge it once the checks pass. Or make the CI job a required check and turn on auto-merge, so the host merges when it passes ([ADR 0047](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0047-retrofit-fixes-and-wrap-waits-for-checks.md)). |
 | A fresh-context reviewer | The agent does the review itself, or you open a new session with a short handover prompt and ask it to review: a reader that hasn't seen the work catches more. |
 | A permission allowlist | Whatever your tool offers; allow read-only and test commands, and never allow push or merge commands. |
 

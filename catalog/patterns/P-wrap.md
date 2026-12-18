@@ -4,7 +4,7 @@ title: Wrap tied to shipping
 tier: core
 summary: Commit, PR and merge happen inside the wrap (an early draft push for a remote-only check aside), which first checkpoints, checks consistency, triages notes and runs gates; git steps need the user's yes.
 skills: [wrap, checkpoint]
-capabilities: [Pre-command guard, Fresh-context subagent, Permission model]
+capabilities: [Pre-command guard, Fresh-context subagent, Permission model, Wait for PR checks]
 requires: [P-now, P-capture]
 config: [gates, wrap.merge, wrap.merge_method, project.remote, paths.doc_map]
 guide: docs/patterns/P-wrap.md
@@ -25,6 +25,7 @@ Projects without version control: the wrap shrinks to checkpoint + consistency p
 - `wrap.merge` (default `true`) and `wrap.merge_method` (default `squash`) control the last steps.
 - The consistency pass checks the change against the doc map (`P-docs`) and reports homes that should have changed but didn't, without blocking. A wrap that closes a milestone also checks the whole map.
 - A failing gate stops the wrap: leave the PR as a draft and record the failure in `now.md`.
+- **The yes covers the PR's checks** (ADR 0047): the wrap waits for them and merges once they pass. Where the repository requires checks and allows auto-merge, the required checks are the gate and auto-merge carries out the yes; otherwise every check gates, watched for up to 30 minutes. A failing check stops the merge and leaves the PR as a draft.
 - The wrap ends with the next step from `now.md` and a recommendation: continue in this session or start a fresh one, with a reason (see `P-context`).
 - Never run git steps without a yes. A yes covers later wraps in the same session only if the user says so; a go-ahead the host remembers across sessions doesn't count.
 - **Early push for remote-only checks** (ADR 0035). When a check can only run remotely (CI on a pull request, a preview built from a pushed branch), the agent may commit the work so far, push the work branch and open a draft PR before the wrap, with the user's yes for that push. Never to the main branch, never a merge. Test commits planted for the check are reverted before the wrap. The wrap then runs as usual and finishes the same PR.
@@ -37,6 +38,7 @@ Commits, PRs and merges happen only as part of a wrap, except an early push of t
 
 ## With host capabilities
 - **Pre-command guard:** block a merge command when `now.md` wasn't updated on the branch.
+- **Wait for PR checks:** watch the PR's checks after the yes, so the merge happens in the same wrap.
 - **Fresh-context subagent:** run the consistency pass with a reviewer that hasn't seen the session. Each finding cites the file plus a heading or a short quote, or is marked unverified and checked before acting on it.
 - **Permission model:** keep push and merge off the allowlist, so the host's own check stays in place; where its mode prompts, that's a second approval (ADR 0036).
 

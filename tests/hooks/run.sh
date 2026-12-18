@@ -289,6 +289,16 @@ check "guard: blocks a merge on a second line" blocked
 new_repo setup; feature; guard "GH_PROMPT_DISABLED=1 /usr/bin/gh pr merge 2>&1 | tail -3"
 check "guard: blocks with an env prefix, a path and a pipe" blocked
 
+new_repo setup; feature; guard "gh pr merge 12 --auto --squash --delete-branch"
+check "guard: blocks turning on auto-merge before the wrap" blocked
+
+new_repo setup; feature; bad=
+for c in "gh pr merge --help" "gh pr merge -h" "gh pr merge 12 --disable-auto"; do
+  guard "$c"; silent || bad="$bad [$c → $code]"
+done
+out=$bad code=0
+check "guard: lets help and turning auto-merge off through" eval '[ -z "$bad" ]'
+
 new_repo setup; feature; bad=
 for c in "gh pr view 5" "echo \"gh pr merge\"" "git commit -m 'run gh pr merge later'" "gh pr mergeable" \
          "ghx pr merge" "git merge main" "gh pr create --title \"x; gh pr merge\"" "grep -n merge README.md"; do

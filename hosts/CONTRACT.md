@@ -18,6 +18,7 @@ Shared skills refer to these capabilities by name. Adding a tool means filling i
 | Context usage visible | Whether the user or agent can see how full the context window is |
 | Transcript access | Whether earlier session transcripts can be read, for how long, and whether the adapter provides a reader that summarizes them in a fresh context |
 | Pre-command guard | Whether a command (e.g. a merge) can be checked and blocked before it runs |
+| Wait for PR checks | How the agent waits up to 30 minutes for a pull request's checks after the wrap's yes, how it reads whether the repository requires checks and allows auto-merge, and how it turns auto-merge on and off (ADR 0047) |
 | Permission model | How allowed and approval-required commands are configured |
 | Persistent memory | Any built-in memory, and what belongs there vs in project docs |
 

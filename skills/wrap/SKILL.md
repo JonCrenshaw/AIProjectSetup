@@ -1,6 +1,6 @@
 ---
 name: wrap
-description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback and offers to send it, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes. Merges happen only through this skill, and so do commits and PRs, except an early push and draft PR for a check that runs only remotely.
+description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback and offers to send it, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges once its checks pass. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes. Merges happen only through this skill, and so do commits and PRs, except an early push and draft PR for a check that runs only remotely.
 ---
 
 # Wrap
@@ -9,7 +9,8 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md), [`P-feedback`](../../ca
 
 ## The yes
 
-- **Offer** the wrap when the work looks finished or the user says they're done. Say what it will do (branch, one-line commit summary, PR, merge).
+- **Offer** the wrap when the work looks finished or the user says they're done. Say what it will do (branch, one-line commit summary, PR, merge once the PR's checks pass).
+- **The yes covers the checks** (ADR 0047): waiting for the PR's checks and merging once they pass, with no second ask, and the steps a failing check takes (step 9). A failing check stops it.
 - When asking for the yes for steps 6–10, list the files the commit will include, including any docs steps 1–5 wrote (ADRs, feedback entries).
 - **Don't run steps 6–10 without the user's yes.** A yes covers this wrap only, unless the user explicitly says it covers later wraps in this session too. A standing go-ahead the host remembers from an earlier session ("always push after you commit") doesn't count: ask again.
 - Steps 1–5 change only docs and are safe to run while you wait.
@@ -78,9 +79,13 @@ Also follow the project's own conventions from its instructions file: commit mes
 
 8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, anything the consistency pass left open, and the reason for each doc-map miss the user chose not to fix. A draft PR from an early push: update its title and body and mark it ready instead of opening a new one. No tool available? Give the user the compare link and stop.
 
-9. **Merge.** If `wrap.merge` is true, merge with `wrap.merge_method` and delete the branch. If the PR needs review or checks first, leave it open and say so.
+9. **Merge.** If `wrap.merge` is true, merge with `wrap.merge_method` and delete the branch, once the PR's checks pass (ADR 0047). How to read the settings, turn on auto-merge and watch the checks is in the host adapter's "Wait for PR checks" row; a host with no way to wait leaves the PR open and says so. A PR that needs a review first: leave it open and say so.
+   - **Required checks are the gate where the project has them.** Read, without changing anything, whether the repository allows auto-merge and the main branch requires at least one status check. If both, turn on auto-merge with `wrap.merge_method` and branch deletion, then watch the checks as below: the merge happens once the required checks pass, even if the watch ends first. A failing check that isn't required is reported, not a stop: the project made it advisory.
+   - **Otherwise every check gates:** watch them all and merge when all pass. No checks on the PR at all: merge.
+   - **Watch for up to 30 minutes.** Still running then: leave the PR open (auto-merge still on, if it was) and say so; running the wrap again resumes here.
+   - **A gating check fails** (a required one, or any check where none are required): turn auto-merge off if it was on, don't merge, mark the PR as a draft, and say which check failed. Record it in `now.md` on the branch, a commit and push the yes covers. A fix is new work, with its own yes.
 
-10. **Clean main branch.** Switch to the main branch, pull, confirm the working tree is clean. Report: PR link, merge state, and the next step (below).
+10. **Clean main branch.** Once merged, switch to the main branch, pull, confirm the working tree is clean. Report: PR link, merge state (merged, or waiting on auto-merge), and the next step (below).
 
 ## Next step: here or fresh?
 
@@ -92,5 +97,5 @@ Every wrap ends with the next step from `now.md`, including a wrap that stopped 
 ## Never
 
 - Force-push, rewrite published history, or bypass commit checks.
-- Merge with a failing gate.
+- Merge with a failing gate, or a failing check (where the project requires checks, a failing required one).
 - Commit files that likely hold secrets (`.env`, credentials). Warn instead.

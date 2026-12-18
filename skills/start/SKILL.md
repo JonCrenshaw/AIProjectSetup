@@ -34,6 +34,7 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
 
 2. **Staleness.**
    - If `now.md` names a PR or branch as in flight, check whether it has merged (the PR host's command-line tool if available, otherwise `git log` on the main branch). If it merged and `now.md` still says it's in flight, say so and offer a checkpoint to fix `now.md`.
+   - If `now.md` says a PR merged (a wrap that handed the merge to auto-merge writes it that way; ADR 0047) and it's still open, say so and why: a check failed, a check is still pending, or a review is waiting. Offer to run the wrap again from its merge step; a failed check is new work.
    - If `now.md`'s date is older than `staleness.recap_after_days`, open with a three-line recap: where things stand, what was last done, the next step.
    - **Checks left for this start.** If an in-flight or blocked item in `now.md` names something to confirm at the next session start (a file a hook should have written, a line the status should show, a fix to see live), check each one now and report what you saw, before proposing the goal.
 

@@ -1,6 +1,6 @@
 # 0043. A ruleset on `main` with no bypass: changes arrive through a pull request
 
-- Status: Accepted
+- Status: Accepted; extended by [0047](0047-retrofit-fixes-and-wrap-waits-for-checks.md) (the ruleset requires the `checks` CI job; auto-merge is allowed)
 - Date: 2026-12-14
 - Settles: [0037](0037-practices-refresh-design.md), point 6 (the `main` ruleset left for M6 PR 8)
 
