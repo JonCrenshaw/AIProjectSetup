@@ -96,7 +96,7 @@ The `Source` line is only for `outdated` (the process contradicts current practi
   Suggestion: In start and wrap triage, when an item holds personal or private details and the remote isn't local, say so and offer a gitignored home (or keeping it in the inbox) next to the committed ones.
   Sent: yes · https://github.com/JonCrenshaw/AIProjectSetup/issues/79 · 2026-12-15
 
-- 2026-12-18 · P-start · 0.9.0 · Claude Code · friction
-  What happened (process only): start offers retrofit once per installed plugin version, so the offer depends on new releases being installed. With auto-update on, two releases in a row didn't arrive on their own and each took a manual update, so the offer would never have come without the maintainer checking by hand.
-  Suggestion: In start, when the installed version is older than the latest release the marketplace lists (where the host can read that cheaply), say so in one line with the host's update command; or offer retrofit on a time basis as well (idea: retrofit-drift-check).
+- 2026-12-19 · P-start · 0.9.1 · Claude Code · bug
+  What happened (process only): The state file left a check for the next session start: whether a plugin release had arrived through auto-update. The start step checked it at once and reported "not arrived", but the host's auto-update runs after a random delay of up to ten minutes after the session's first message. A minute later the release was installed. The wrong result was nearly carried into a feedback entry and a plan change.
+  Suggestion: In start step 2, when a check left for the next start depends on something the host does a while after the session starts (an update, a scheduled sync), say so and check it again before the first edit (start step 6 already re-checks there), or report it as "not yet known" rather than "no".
   Sent: no
