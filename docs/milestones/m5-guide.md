@@ -17,7 +17,7 @@ Two plugin changes come in before the pages that describe them: a `milestone` sk
 - **A Codex guide beyond a stub.** M5 ships a Codex page that says what's missing and points to M7 (maintainer, 2026-12-05). The full page comes with the adapter.
 - **The best-practices refresh and `retrofit`** (M6). The guide names `retrofit` as coming, not as available.
 - **Building the optional patterns** (`P-design-review`, `P-domain-audit`, `P-costs`, `P-worktrees`). They stay ideas. The guide lists them as "available later" with a line each, and explains how the plugin fits with EGM (plan §12) without building `P-design-review`.
-- **Easier idea intake and flagging ideas mid-milestone**: still an idea ([`ideas/idea-intake-and-flagging.md`](../ideas/idea-intake-and-flagging.md)). Only its planning-skill part comes in (PR 4).
+- **Easier idea intake and flagging ideas mid-milestone**: still an idea (`ideas/idea-intake-and-flagging.md`, dropped at M8 planning). Only its planning-skill part comes in (PR 4).
 - **The CI checks still tied to branch protection** (CODEOWNERS, hooks touch nothing outside the project and `.setup/`, plan §16): they stay with the deferred branch-protection item in `now.md`. **Skills lint** stays in M7.
 - **A custom domain, search, analytics or a theme of our own.** The site starts with what Pages gives for free.
 

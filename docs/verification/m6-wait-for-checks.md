@@ -1,6 +1,6 @@
 # M6 PR 12.5: how the wrap can wait for a PR's checks
 
-*Researched 2026-12-18 from the docs, by two subagents (summaries kept) and local `gh` 2.92.0 help. Nothing here was seen live yet: the first wrap run with 0.9.0 checks it. Used by [ADR 0047](../decisions/0047-retrofit-fixes-and-wrap-waits-for-checks.md) and the "Wait for PR checks" row in [`hosts/claude/notes.md`](../../hosts/claude/notes.md).*
+*Researched 2026-12-18 from the docs, by two subagents (summaries kept) and local `gh` 2.92.0 help. Seen live in PR 13's wrap: the last section. Used by [ADR 0047](../decisions/0047-retrofit-fixes-and-wrap-waits-for-checks.md) and the "Wait for PR checks" row in [`hosts/claude/notes.md`](../../hosts/claude/notes.md).*
 
 ## GitHub and the GitHub CLI
 
@@ -27,4 +27,18 @@
 
 - Auto-merge alone doesn't wait where no check is required, so the wrap uses it only where the main branch requires a check (ADR 0047, point 7).
 - The watch runs in the foreground, since only a foreground command's end is documented to return to the agent. A run of `gh pr checks --watch` longer than the tool's timeout is run again while it reports pending, up to 30 minutes.
-- To see live: the wrap waiting and merging on a PR whose checks are still running (PR 12.5's done-when), and whether `gh pr checks` right after `gh pr create` reports no checks before CI registers.
+- Seen live in PR 13's wrap (below): the wrap waited and merged once the required check passed, and `gh pr checks` right after `gh pr create` already listed the check.
+
+## Seen live: PR 13's wrap (2026-12-18, UTC)
+
+The first wrap to wait for checks: M6 PR 13 ([#83](https://github.com/JonCrenshaw/AIProjectSetup/pull/83)), with the ruleset on `main` requiring `checks` and "Allow auto-merge" on. Recorded in M8 planning from the maintainer's notes.
+
+| What | Seen |
+|---|---|
+| Settings read | `allow_auto_merge` true; the ruleset requires `checks`. `gh repo view --json autoMergeAllowed` isn't a valid field; the adapter's `gh api … --jq .allow_auto_merge` is right. |
+| Checks right after `gh pr create` | The PR opened at 22:36:0x. `gh pr checks` right after already showed `checks` pending, not "no checks". One run, so the adapter's retry-once stays. |
+| Auto-merge | `gh pr merge --auto --squash --delete-branch` at about 22:36:10: the PR stayed open with auto-merge on. |
+| The wait | `checks` passed in 15 s. GitHub merged at 22:36:40; the watch (`gh pr checks --watch --fail-fast -i 15`) returned at 22:36:48. |
+| Branch deletion | **The remote branch was not deleted.** With auto-merge, `--delete-branch` didn't delete it, and the repository's "Automatically delete head branches" (`delete_branch_on_merge`) is off. Deleted by hand. The wrap's step 9 and the adapter row don't say how the branch gets deleted under auto-merge: planned in M8's close (PR 8). |
+
+This closes PR 12.5's last done-when: the wrap waited for the required check and the merge happened once it passed.
