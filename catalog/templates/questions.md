@@ -1,0 +1,15 @@
+# Questions: run {{run_id}}
+
+*Calls the run parked for the maintainer, and calls it decided under a delegation (`P-unattended`). Each loop appends; the review session answers and files each one. An answer can be written here before the review: the review files it the same way.*
+
+## Q<n>. <the question in one line>
+- Asked: <date>, loop <n>, item <item>
+- Kind: <engineering | threshold | wording | dependency | scope | product | cost | a project kind>
+- Status: <open | decided under delegation (<kind>, <delegation date>) | answered>
+- Blocks: <the items or work that wait on it, or "nothing">
+- Options: <each option it weighed, one line each>
+- Recommendation: <the option, and why in a sentence>
+- Decision record: <link to the Proposed (or delegated) record on its branch, if one>
+- Answer: <the maintainer's answer, in the review>
+- Took the recommendation: <yes | no>
+- Filed as: <the record, milestone line or `now.md` line it went to>

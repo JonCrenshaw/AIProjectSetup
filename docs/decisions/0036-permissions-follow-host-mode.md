@@ -1,6 +1,6 @@
 # 0036. Permissions follow the host's permission mode; the wrap's yes is the approval
 
-- Status: Accepted
+- Status: Accepted; partly superseded by [0052](0052-unattended-permissions.md) (an unattended run's own settings file has deny rules)
 - Date: 2026-12-09
 - Partly supersedes: [0024](0024-permissions-keys-and-settings-templates.md) (its reason for no deny rules, "the prompt is meant to be the approval")
 

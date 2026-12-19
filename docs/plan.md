@@ -213,7 +213,7 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-milestone-review` | Milestone-close review | retired | Its checks (instructions file size, unused skills, skill candidates) are part of `P-milestones`' close, run by the `milestone` skill ([ADR 0034](decisions/0034-milestone-skill-retires-milestone-review.md)). Never had a pattern file; the ID isn't reused. |
 | `P-costs` | Cost tracking | optional | Track API and hosting spend. Planned for M9, Project records (§14). |
 | `P-worktrees` | Parallel-session hygiene | optional | Clean up leftover worktrees from parallel sessions. Not built; an idea: [`ideas/pattern-worktrees.md`](ideas/pattern-worktrees.md). |
-| `P-unattended` | Unattended runs | optional | One brief, many loops of start → work → wrap with no one driving each session; draft PRs by default, merges only if the user enables them. Planned for M8 (§14; doc: [`milestones/m8-unattended-runs.md`](milestones/m8-unattended-runs.md)). |
+| `P-unattended` | Unattended runs | optional | One brief, many loops of start → work → wrap with no one driving each session; draft PRs by default, merges only if the user enables them. A setup session before each run and a review session after it; delegated kinds of decision. Pattern file written in M8 PR 2 (ADRs 0049–0055); built in M8 (§14; doc: [`milestones/m8-unattended-runs.md`](milestones/m8-unattended-runs.md)). |
 
 The optional patterns keep their IDs (the interview names them as "available later"), but building each one is an idea until a milestone takes it on (M3.5 planning review, ADR 0021).
 
@@ -283,6 +283,7 @@ Each adapter documents how it provides each of these capabilities, or what it do
 | Pre-command guard | `PreToolUse` hook on merge | Instruction only |
 | Wait for PR checks | `gh pr checks --watch` in the foreground; `gh pr merge --auto` where the repo requires a check (ADR 0047) | Leave the PR open and say so; the user merges once checks pass |
 | Permission model | `settings.json` allowlist templates | Tool-specific or none |
+| Unattended loop | A POSIX sh driver running `claude -p` once per loop with `--settings` and caps (M8 PR 4; ADR 0049) | None: `P-unattended` isn't offered |
 | Persistent memory | Auto memory; note what goes there vs in docs | Docs only |
 
 Adding a tool means copying `hosts/codex/` as a starting point, filling each row, and listing the gaps on the guide's per-tool page.
