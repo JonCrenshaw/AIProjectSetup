@@ -20,6 +20,7 @@ Shared skills refer to these capabilities by name. Adding a tool means filling i
 | Pre-command guard | Whether a command (e.g. a merge) can be checked and blocked before it runs |
 | Wait for PR checks | How the agent waits up to 30 minutes for a pull request's checks after the wrap's yes, how it reads whether the repository requires checks and allows auto-merge, and how it turns auto-merge on and off (ADR 0047) |
 | Permission model | How allowed and approval-required commands are configured |
+| Unattended loop | How a driver starts a fresh non-interactive session with a prompt, a settings file and caps; reads whether it failed and what it cost; and waits out a usage limit (ADR 0049) |
 | Persistent memory | Any built-in memory, and what belongs there vs in project docs |
 
 The Claude adapter's answers are in [`claude/notes.md`](claude/notes.md). Fallbacks for tools without a capability are in [`docs/plan.md`](../docs/plan.md) §7 and in each pattern file's "With host capabilities" section.

@@ -1,6 +1,6 @@
 # 0035. An early push and draft PR before the wrap, for checks that run only remotely
 
-- Status: Accepted; partly superseded by 0037 (a second exception: the scheduled practices refresh)
+- Status: Accepted; partly superseded by 0037 (a second exception: the scheduled practices refresh); partly superseded by [0051](0051-unattended-authority.md) (an unattended run pushes and opens draft PRs on the brief's yes)
 - Date: 2026-12-08
 
 ## Context

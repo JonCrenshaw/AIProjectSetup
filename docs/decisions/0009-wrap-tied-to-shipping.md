@@ -1,6 +1,6 @@
 # 0009. The wrap is tied to shipping
 
-- Status: Partly superseded by 0035 (an early push and draft PR before the wrap, for checks that run only remotely; merges stay in the wrap), 0037 (the scheduled practices refresh commits, pushes and opens a draft PR without a wrap; merges stay in the wrap) and [0047](0047-retrofit-fixes-and-wrap-waits-for-checks.md) (the wrap's yes covers waiting for the PR's checks and merging once they pass, through auto-merge where the repository requires a check)
+- Status: Partly superseded by 0035 (an early push and draft PR before the wrap, for checks that run only remotely; merges stay in the wrap), 0037 (the scheduled practices refresh commits, pushes and opens a draft PR without a wrap; merges stay in the wrap), [0047](0047-retrofit-fixes-and-wrap-waits-for-checks.md) (the wrap's yes covers waiting for the PR's checks and merging once they pass, through auto-merge where the repository requires a check) and [0051](0051-unattended-authority.md) (an unattended run's brief is the yes for its own commits, pushes and draft PRs; merges stay in the wrap)
 - Date: 2026-11-29
 
 ## Context
