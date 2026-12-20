@@ -32,6 +32,7 @@ paths:
   milestones: docs/milestones/ # default
   ideas: docs/ideas/           # default
   doc_map: docs/doc-map.md     # default
+  vision: docs/vision.md       # default; used if P-vision is on
 
 # --- Session start ---
 staleness:

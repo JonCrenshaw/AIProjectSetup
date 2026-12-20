@@ -28,6 +28,7 @@ One page per pattern: what it is, why it exists, and when you don't need it. The
 | [`P-ideas`](P-ideas.md) | Ideas parking lot | recommended |
 | [`P-gates`](P-gates.md) | Local gates mirrored in CI | recommended |
 | [`P-permissions`](P-permissions.md) | Permission allowlist template | recommended |
+| [`P-vision`](P-vision.md) | Vision doc | recommended |
 
 **Core** patterns are part of every project the plugin sets up. **Recommended** ones are offered in the setup interview when the project shows the signals for them.
 

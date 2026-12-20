@@ -208,6 +208,7 @@ Initial catalog, drawn from earlier projects plus this session's decisions:
 | `P-ideas` | Ideas parking lot | recommended | One file per idea not yet committed to; committed work goes in a milestone. Reviewed at milestone planning, pruned at close. |
 | `P-gates` | Local gates mirrored in CI | recommended | Code projects. |
 | `P-permissions` | Permission allowlist template | recommended | Leaves outward-facing commands *off* the list on purpose. |
+| `P-vision` | Vision doc | recommended | `docs/vision.md`: core loop, modes, scope, what the product must never do. Written at setup from the interview's rounds; checked when a feature changes what the product does. Added in M8 PR 2.5 ([ADR 0056](decisions/0056-deeper-intake-and-vision.md)). |
 | `P-design-review` | EGM design stage | optional | Install EGM; use for features that need a spec. Not built; an idea: [`ideas/pattern-design-review.md`](ideas/pattern-design-review.md). |
 | `P-domain-audit` | Domain correctness audit skill | optional | E.g. a data-leakage check, sourced reference fixtures, a proofreading pass. The interview names it as available later. Planned for M10 (§14); was idea `pattern-domain-audit`. |
 | `P-milestone-review` | Milestone-close review | retired | Its checks (instructions file size, unused skills, skill candidates) are part of `P-milestones`' close, run by the `milestone` skill ([ADR 0034](decisions/0034-milestone-skill-retires-milestone-review.md)). Never had a pattern file; the ID isn't reused. |
@@ -237,7 +238,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 
 ### `new-project` interview
 
-1. **Basics:** what the project is, whether it's code or not, solo or shared, which AI tool(s). For public-facing work: end format, channels and access (deferring is fine; open options are recorded). Where the repository lives (local, private or public remote), which the first wrap uses to offer creating the remote.
+1. **The idea, in rounds:** the whole idea first, at whatever length; then the basics (name, code or not, solo or shared, which AI tool(s)); then rounds of questions until the structure holds: the core loop, what's wrong with what exists, the first user and the honest success test, the tensions (what an AI part may decide, where content comes from, cost), and v1's shape. "I don't know yet" becomes a research item. The later steps draft from these answers, and they fill `docs/vision.md` (`P-vision`; [ADR 0056](decisions/0056-deeper-intake-and-vision.md)). For public-facing work: end format, channels and access (deferring is fine; open options are recorded). Where the repository lives (local, private or public remote), which the first wrap uses to offer creating the remote.
 2. **Time pattern:** steady or bursty. Bursty turns on staleness recaps and smaller milestone sizing.
 3. **The user's expertise:** where they're strong, where they're new. This decides where Claude explains as it goes and where it can be brief.
 4. **Where wrong answers would hurt:** drafts the correctness principles and names `P-domain-audit` as available later. If the answers suggest confidential material, a privacy sub-step sets where it lives, how it's marked and what must never leave it.
@@ -246,8 +247,8 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 7. **Doc map:** "what will need explaining later, and where should it live?" Suggests rows by project shape (code, non-code, data-heavy) on top of the five starter rows; the user decides ([ADR 0022](decisions/0022-doc-map-core-pattern.md), [ADR 0031](decisions/0031-doc-map-requirements-row.md)).
 8. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
 9. **Feedback preference:** ask when it's worth sending (the default), always ask during wrap, or never.
-10. **Generate:** the instructions file, `now.md`, `.setup/config.yml`, the doc map, the decisions README, the first milestone doc if any, `.gitattributes` (LF line endings), enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files come from each host adapter's templates when `P-permissions` is on; step 8 asks their questions and records the `permissions` keys; ADR 0024.)
-11. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`. Then the one setup commit (ADR 0018), so the log goes in with it.
+10. **Generate:** the instructions file, `now.md`, the vision doc, `.setup/config.yml`, the doc map, the decisions README, the first milestone doc if any, `.gitattributes` (LF line endings), enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files come from each host adapter's templates when `P-permissions` is on; step 8 asks their questions and records the `permissions` keys; ADR 0024.) Then a **goldfish check**: a fresh-context reader gets only the written files and lists what a session with no memory of the interview would have to assume; the user answers each or marks it for research (ADR 0056).
+11. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`. Then the one setup commit (ADR 0018), so the log goes in with it, after an offer to set a git identity in the project's own config (ADR 0056).
 
 ### Lesson routing (replaces gotchas.md)
 

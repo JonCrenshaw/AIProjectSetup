@@ -2,7 +2,7 @@
 
 *Updated: 2026-12-19 · last-reviewed (best practices): 2026-12-15 ([record](verification/practices-review-2026-12-15.md))*
 
-**Active branch / PR:** none; M8 PR 2 (`docs/m8-unattended-design`) merged: ADRs 0049–0055 accepted by the maintainer in the session (driver shape, run lifecycle, authority, permissions, items and stops, costs, delegation), the `P-unattended` pattern file, four templates (brief, questions, run report, delegations), the contract's unattended-loop row, plan §5 and §7, and the refresh's sources (terms and credential pages). Run records live in `.setup/local/runs/<run id>/`. The `main` ruleset requires the `checks` CI job and "Allow auto-merge" is on (since 2026-12-18). The cloud task `aips practices refresh` runs on the 1st and 15th (setup in `hosts/claude/notes.md`).
+**Active branch / PR:** `claude/laughing-einstein-bzqcps` (M8 PR 2.5, deeper intake; cloud session, so not the `feat/m8-deeper-intake` name), pushed (no PR yet). Built: `new-project` step 1 "The idea, in rounds", the goldfish check (step 10.5), the git identity offer, `P-vision` (pattern, template, guide page, `paths.vision`), `retrofit`'s offers of both, ADR 0056 (Proposed), release 0.10.0. Gates pass. Before that, M8 PR 2 (`docs/m8-unattended-design`) merged with ADRs 0049–0055. The `main` ruleset requires the `checks` CI job and "Allow auto-merge" is on (since 2026-12-18). The cloud task `aips practices refresh` runs on the 1st and 15th (setup in `hosts/claude/notes.md`).
 
 **Milestone:** **M8 Unattended runs** planned 2026-12-18 ([`milestones/m8-unattended-runs.md`](milestones/m8-unattended-runs.md)); M6 and earlier done. Then M7 (second host), M9 (project records), M10 (domain audit; added at M8 planning).
 
@@ -17,4 +17,4 @@
 - Decide whether to rename the local folder from `ClaudeProjectSetup` to `AIProjectSetup` (cosmetic). If so, rename the matching `~/.claude/projects/` folder too, so session history and memory follow.
 - Required reviews on `main` (plan §16): deferred until there are outside contributors, since requiring review would block a solo maintainer. The no-approval, no-bypass ruleset is live (ADR 0043).
 
-**Next concrete step:** M8 PR 2.5 (`feat/m8-deeper-intake`): `new-project`'s deeper interview, the goldfish check, `P-vision`, and the project git-identity offer (milestone doc's PR table).
+**Next concrete step:** the maintainer accepts or changes ADR 0056, then PR 2.5's done-when: a live `new-project` run on a throwaway project with this branch's skills loaded (marketplace pointed at a local checkout of the branch; `hosts/claude/notes.md`), recorded in `verification/m8-trial-runs.md` (its PR 2.5 section).
