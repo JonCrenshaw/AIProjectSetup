@@ -43,7 +43,7 @@ Rules:
 
 | Placeholder | Source (interview step, plan §6) | Used in |
 |---|---|---|
-| `project_name` | 1 Basics | `AGENTS.md` |
+| `project_name` | 1.2 Basics | `AGENTS.md` |
 | `project_description` | 1 The idea: a few sentences on what the project is and who it's for, drawn from the whole idea and the rounds | `AGENTS.md` |
 | `distribution` | 1.4 Where it lives, public-facing projects only: end format, channels and access, chosen or still open | `AGENTS.md` |
 | `load_bearing_principle`, `principle_symptom` | 6 Load-bearing principle: the rule, and what a change that breaks it looks like | `AGENTS.md` |

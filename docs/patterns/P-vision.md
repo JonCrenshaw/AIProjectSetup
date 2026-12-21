@@ -6,7 +6,7 @@ nav_order: 18
 
 # Vision doc (`P-vision`)
 
-*Tier: recommended · Pattern file: [`catalog/patterns/P-vision.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-vision.md) · Skills: [`new-project`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/new-project/SKILL.md), [`retrofit`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/retrofit/SKILL.md)*
+*Tier: recommended · Pattern file: [`catalog/patterns/P-vision.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-vision.md) · Skills: [`new-project`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/new-project/SKILL.md), [`retrofit`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/retrofit/SKILL.md), [`wrap`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/wrap/SKILL.md)*
 
 One doc that says what the product is and does as a whole: how it's used, what's in scope, and what it must never do. The setup interview writes it from the questions it asks about your idea.
 

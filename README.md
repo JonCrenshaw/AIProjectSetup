@@ -2,7 +2,7 @@
 
 A plugin and guide for setting up and running projects with an AI coding agent: how to start, keep context across sessions, record decisions and lessons, finish sessions cleanly, and keep improving the setup over time.
 
-> **Status: early (M3 to M6 done).** The core session skills and the setup interview install in Claude Code; hooks, the recovery agent and settings templates ship in 0.4.0, sending process feedback upstream (previewed and approved) in 0.5.0, the `milestone` skill in 0.6.0, `retrofit` for existing projects in 0.7.0 (host settings in 0.8.0), and a wrap that waits for the PR's checks and merges once they pass in 0.9.0. The guide is at **https://aips.joncrenshaw.net/**; new users start with its [tutorial](https://aips.joncrenshaw.net/tutorial.html). The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
+> **Status: early (M3 to M6 done).** The core session skills and the setup interview install in Claude Code; hooks, the recovery agent and settings templates ship in 0.4.0, sending process feedback upstream (previewed and approved) in 0.5.0, the `milestone` skill in 0.6.0, `retrofit` for existing projects in 0.7.0 (host settings in 0.8.0), a wrap that waits for the PR's checks and merges once they pass in 0.9.0, and a deeper setup interview with a vision doc in 0.10.0. The guide is at **https://aips.joncrenshaw.net/**; new users start with its [tutorial](https://aips.joncrenshaw.net/tutorial.html). The design is in [`docs/plan.md`](docs/plan.md) and the decisions behind it are in [`docs/decisions/`](docs/decisions/).
 
 ## What it will be
 

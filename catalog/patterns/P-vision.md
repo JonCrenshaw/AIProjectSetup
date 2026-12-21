@@ -31,7 +31,7 @@ Throwaway scripts and one-off documents, or a project whose README already says 
 ```
 
 ## With host capabilities
-- **Fresh-context subagent:** the goldfish check at setup reads the vision without the interview's context. Fallback: the agent checks it itself, reading only the files, and says it's a weaker check.
+- **Fresh-context subagent:** the goldfish check at setup (which runs whether or not this pattern is on) reads the vision without the interview's context. Fallback: the agent checks it itself, reading only the files, and says it's a weaker check.
 
 ## Signals to add it
 - The idea took more than a paragraph to explain, or has modes, an AI part, or content from somewhere else.
