@@ -1,6 +1,6 @@
 # 0056. A deeper setup interview, a goldfish check, and `P-vision`
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-19
 
 ## Context
