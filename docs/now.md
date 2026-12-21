@@ -1,8 +1,8 @@
 # Now
 
-*Updated: 2026-12-19 · last-reviewed (best practices): 2026-12-15 ([record](verification/practices-review-2026-12-15.md))*
+*Updated: 2026-12-21 · last-reviewed (best practices): 2026-12-15 ([record](verification/practices-review-2026-12-15.md))*
 
-**Active branch / PR:** none; M8 PR 2 (`docs/m8-unattended-design`) merged: ADRs 0049–0055 accepted by the maintainer in the session (driver shape, run lifecycle, authority, permissions, items and stops, costs, delegation), the `P-unattended` pattern file, four templates (brief, questions, run report, delegations), the contract's unattended-loop row, plan §5 and §7, and the refresh's sources (terms and credential pages). Run records live in `.setup/local/runs/<run id>/`. The `main` ruleset requires the `checks` CI job and "Allow auto-merge" is on (since 2026-12-18). The cloud task `aips practices refresh` runs on the 1st and 15th (setup in `hosts/claude/notes.md`).
+**Active branch / PR:** none; M8 PR 2.5 (#87, branch `claude/laughing-einstein-bzqcps`, a cloud session's name in place of `feat/m8-deeper-intake`) merged, released as 0.10.0: `new-project` step 1 "The idea, in rounds", the goldfish check (step 10.5), the git identity offer, `P-vision` (pattern, template, guide page, `paths.vision`), `retrofit`'s offers of both, ADR 0056 (accepted by the maintainer 2026-12-21). Merged before its done-when trial, at the maintainer's request: the trial runs on the released version rather than a local-marketplace checkout of the branch, and nobody else appears to use the plugin yet (no outside issues, stars or forks; repository traffic 2026-12-21). The `main` ruleset requires the `checks` CI job and "Allow auto-merge" is on (since 2026-12-18). The cloud task `aips practices refresh` runs on the 1st and 15th (setup in `hosts/claude/notes.md`).
 
 **Milestone:** **M8 Unattended runs** planned 2026-12-18 ([`milestones/m8-unattended-runs.md`](milestones/m8-unattended-runs.md)); M6 and earlier done. Then M7 (second host), M9 (project records), M10 (domain audit; added at M8 planning).
 
@@ -17,4 +17,4 @@
 - Decide whether to rename the local folder from `ClaudeProjectSetup` to `AIProjectSetup` (cosmetic). If so, rename the matching `~/.claude/projects/` folder too, so session history and memory follow.
 - Required reviews on `main` (plan §16): deferred until there are outside contributors, since requiring review would block a solo maintainer. The no-approval, no-bypass ruleset is live (ADR 0043).
 
-**Next concrete step:** M8 PR 2.5 (`feat/m8-deeper-intake`): `new-project`'s deeper interview, the goldfish check, `P-vision`, and the project git-identity offer (milestone doc's PR table).
+**Next concrete step:** PR 2.5's done-when on the released 0.10.0: once a session start has installed it (and `/reload-plugins` or a restart has loaded it; step 1 reads "The idea, in rounds"), run `new-project` on a fresh throwaway idea in `../aips-trial-<slug>/` (not the PR 1 trial project), and record in `verification/m8-trial-runs.md` (its PR 2.5 section) whether the rounds reach a vision doc, whether the goldfish check finds a gap that's answered before the first milestone, and whether the identity offer appears before the setup commit. Problems found ship as 0.10.1.

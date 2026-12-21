@@ -2,6 +2,15 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.10.0 (2026-12-21)
+
+A deeper setup interview, a new vision doc pattern, and an offer to set a git identity for the project. Nothing is required of projects set up earlier. Any project may add a vision doc (`docs/vision.md`, `paths.vision` in `.setup/config.yml`, a row in the doc map, a line in `AGENTS.md`), and may set a name and email for commits in the repository's own git config. `retrofit` proposes both.
+
+- **The interview starts with your whole idea** (ADR 0056). `new-project` step 1 no longer asks for one paragraph. It asks you to describe the idea at whatever length you like, then questions it in rounds until its structure holds: a session with the product from start to end, what's wrong with what exists, the first user and an honest success test, the tensions (what an AI part may decide, where content comes from, what it costs), and v1's shape. "I don't know yet" is kept as a research item, not guessed, and you can say "enough" at any round. The later steps draft their suggestions from these answers.
+- **New pattern `P-vision`** (recommended; ADR 0056). `docs/vision.md` says what the product is and does: its core loop, modes, scope, what it must never do, and the questions still open. Setup writes it from the rounds and offers it for every kind of project. `AGENTS.md` links it, and its doc-map row is checked whenever a feature changes what the product does. New config key `paths.vision`, template `vision.md`, and a guide page. On the adopt path, `retrofit` makes an existing doc that does the job its home.
+- **A goldfish check before setup ends** (ADR 0056). Once the files are written, a reader with none of the interview's context reads the instructions file, `now.md`, the vision and the first milestone. It lists what a session would have to assume to take the first step. You answer each item or mark it for research, and each change is shown before it's made. This is EGM's fresh-context idea, and EGM isn't needed.
+- **A git identity for the project** (ADR 0056). Before the setup commit, `new-project` shows the name and email git will commit as, and where they come from. It offers to set them for this project only, in the repository's own git config, never the global one. For a public remote it suggests the code host's no-reply address. `retrofit` offers the same, on every path.
+
 ## 0.9.1 (2026-12-18)
 
 Fixes in `retrofit` from its live checks on two throwaway projects. Nothing for projects to change.

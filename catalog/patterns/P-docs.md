@@ -61,6 +61,7 @@ Some recommended patterns create a home of their own. When the pattern is on, `n
 | `P-milestones` | Design and roadmap: later milestones, as rows until their doc is written | The plan or roadmap file the user names at setup (`new-project` asks); no answer, no row, and the `milestone` skill asks when it first needs one | A milestone is added, moved, dropped or closed |
 | `P-ideas` | Ideas worth keeping but not committed to | `docs/ideas/`, one file per idea | An idea is committed to a milestone (delete its file; links to it become plain text) or dropped. Part of one committed: trim the file to what's left and say where the rest went |
 | `P-permissions` | Host settings: permission allowlist, plugin auto-enable | Each host's settings file (the host adapter names it) | `gates` or `permissions.allow` changes: the allowlist doesn't follow by itself |
+| `P-vision` | What the product is and does: core loop, modes, scope, what it must never do | `docs/vision.md` | A feature adds, removes or changes what the product does, a mode, the scope or the never-list; an open question is answered |
 
 ### Instructions-file line
 ```markdown

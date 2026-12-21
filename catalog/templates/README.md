@@ -36,16 +36,18 @@ Rules:
 | [`questions.md`](questions.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/local/runs/{{run_id}}/questions.md` | A run's first parked question |
 | [`run-report.md`](run-report.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/local/runs/{{run_id}}/report.md` | A run's first loop |
 | [`delegations.md`](delegations.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/delegations.md` | The first delegation, in a review session |
+| [`vision.md`](vision.md) | [`P-vision`](../patterns/P-vision.md) | `{{paths.vision}}` | Setup, if `P-vision` is enabled; `retrofit`'s adopt path where the project has no doc that does its job |
 | [`idea.md`](idea.md) | [`P-ideas`](../patterns/P-ideas.md) | `{{paths.ideas}}{{idea_slug}}.md` | By the agent, when an idea is parked. Setup only creates the folder if there's an idea to put in it. |
 
 ## Placeholders used
 
 | Placeholder | Source (interview step, plan §6) | Used in |
 |---|---|---|
-| `project_name` | 1 Basics | `AGENTS.md` |
-| `project_description` | 1 Basics: one paragraph on what the project is and who it's for | `AGENTS.md` |
-| `distribution` | 1 Basics, public-facing projects only: end format, channels and access, chosen or still open | `AGENTS.md` |
+| `project_name` | 1.2 Basics | `AGENTS.md` |
+| `project_description` | 1 The idea: a few sentences on what the project is and who it's for, drawn from the whole idea and the rounds | `AGENTS.md` |
+| `distribution` | 1.4 Where it lives, public-facing projects only: end format, channels and access, chosen or still open | `AGENTS.md` |
 | `load_bearing_principle`, `principle_symptom` | 6 Load-bearing principle: the rule, and what a change that breaks it looks like | `AGENTS.md` |
+| `vision_summary`, `vision_audience`, `vision_core_loop`, `vision_modes`, `vision_gap`, `vision_tensions`, `vision_v1`, `vision_later`, `vision_out_of_scope`, `vision_must_never`, `vision_open_questions` | 1.3 Rounds: what the product is, who it's for and the success test, the core loop and modes, what's wrong with what exists, the tensions, v1's shape, what it must never do, and the research items | `vision.md` |
 | `user_decides`, `agent_researches` | 5 Authority | `AGENTS.md` |
 | `user_expert_areas`, `user_new_areas` | 3 Expertise | `AGENTS.md` |
 | `correctness_principles` | 4 Where wrong answers would hurt: one bullet per principle | `AGENTS.md` |

@@ -39,6 +39,7 @@ A bursty time pattern has no key of its own: `new-project` sets a lower `stalene
 | `paths.feedback` | path | `.setup/feedback.md` | `new-project` (writes it); `start`, `wrap`, `send-feedback`, `milestone`; Claude session-start hook · `P-feedback`, `P-milestones` (unsent planning entries; the close's feedback summary) |
 | `paths.milestones` | folder | `docs/milestones/` | `start`, `wrap`, `milestone`; Claude hooks (ADR 0020) · `P-milestones`, `P-inbox` |
 | `paths.ideas` | folder | `docs/ideas/` | `start`, `wrap`, `milestone` · `P-ideas`, `P-inbox`, `P-milestones` |
+| `paths.vision` | path | `docs/vision.md` | `new-project` (writes it, step 10; reads it in the goldfish check, step 10.5); `retrofit` (adopt path: an existing doc can be its home) · `P-vision` (ADR 0056) |
 | `paths.doc_map` | path | `docs/doc-map.md` | `new-project` (writes it, step 10); `wrap` (consistency pass); `milestone` (whole-map pass at close) · `P-docs` (ADR 0022), `P-wrap`, `P-milestones` |
 
 ### Session start
