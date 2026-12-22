@@ -2,6 +2,15 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.10.1 (2026-12-21)
+
+Fixes from a trial of the new setup interview, and a way to stop the wrap asking each time. Nothing is required of projects set up earlier. If your `AGENTS.md` already says you've given standing permission to commit or merge, the wrap now honors it; delete the sentence if you'd rather be asked.
+
+- **Standing permission for the wrap** (ADR 0057). Tell the agent that commits and merges need no yes each time, and it writes that into `AGENTS.md` with the date. Once it's on your main branch, wraps say what they'll do and carry on. Failing checks still stop them, and creating a repository, publishing or sending feedback still asks. The agent never suggests it.
+- **The goldfish check shows you its whole list** (ADR 0057). It says what the check is, then gives every item the reader found, with a suggested answer. Before, items could be merged or dropped without a word.
+- **The goldfish reader relies on the files alone** (ADR 0057). Claude Code passes your messages to the reader, so it's now told not to use them, and to report anything only they say as a gap.
+- **The setup retrospective gets a message of its own** (ADR 0057), and suggestions you overrode are offered as feedback entries, logged only if you agree.
+
 ## 0.10.0 (2026-12-21)
 
 A deeper setup interview, a new vision doc pattern, and an offer to set a git identity for the project. Nothing is required of projects set up earlier. Any project may add a vision doc (`docs/vision.md`, `paths.vision` in `.setup/config.yml`, a row in the doc map, a line in `AGENTS.md`), and may set a name and email for commits in the repository's own git config. `retrofit` proposes both.

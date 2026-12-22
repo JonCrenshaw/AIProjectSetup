@@ -2,7 +2,7 @@
 id: P-wrap
 title: Wrap tied to shipping
 tier: core
-summary: Commit, PR and merge happen inside the wrap (an early draft push for a remote-only check aside), which first checkpoints, checks consistency, triages notes and runs gates; git steps need the user's yes.
+summary: Commit, PR and merge happen inside the wrap (an early draft push for a remote-only check aside), which first checkpoints, checks consistency, triages notes and runs gates; git steps need the user's yes, given at the wrap or as a standing permission in the instructions file.
 skills: [wrap, checkpoint]
 capabilities: [Pre-command guard, Fresh-context subagent, Permission model, Wait for PR checks]
 requires: [P-now, P-capture]
@@ -28,12 +28,19 @@ Projects without version control: the wrap shrinks to checkpoint + consistency p
 - **The yes covers the PR's checks** (ADR 0047): the wrap waits for them and merges once they pass. Where the repository requires checks and allows auto-merge, the required checks are the gate and auto-merge carries out the yes; otherwise every check gates, watched for up to 30 minutes. A failing check stops the merge and leaves the PR as a draft.
 - The wrap ends with the next step from `now.md` and a recommendation: continue in this session or start a fresh one, with a reason (see `P-context`).
 - Never run git steps without a yes. A yes covers later wraps in the same session only if the user says so; a go-ahead the host remembers across sessions doesn't count.
+- **Standing permission** (ADR 0057): a permission the user gave, written in the instructions file and committed on the main branch, is the yes for the git steps it names, in every session. The agent never suggests it, and writes it only when the user gives it in their own words, with the date. It never covers creating a remote or changing its visibility, pushing to the main branch, publishing, sending feedback, or deleting remote data other than the merged work branch, and it adds nothing to the host's allowlist. An unattended run follows its brief (`P-unattended`), not this. The user withdraws it by deleting the sentence.
 - **Early push for remote-only checks** (ADR 0035). When a check can only run remotely (CI on a pull request, a preview built from a pushed branch), the agent may commit the work so far, push the work branch and open a draft PR before the wrap, with the user's yes for that push. Never to the main branch, never a merge. Test commits planted for the check are reverted before the wrap. The wrap then runs as usual and finishes the same PR.
 
 ```markdown
 ## Finishing: wrap
 Offer to wrap when work looks finished or the user signals they're done. Never run git steps without a yes.
 Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely. Merges happen only in the wrap.
+```
+
+With a standing permission, this sentence replaces "Never run git steps without a yes." (keep only the steps the user named):
+
+```markdown
+The user has given standing permission to commit and merge (YYYY-MM-DD): once a wrap is under way, its commit, push of the work branch, PR and merge need no separate yes, provided the gates and checks pass. Anything else outward-facing (creating the remote, changing its visibility, publishing, deleting remote data other than the merged work branch) still needs a yes.
 ```
 
 ## With host capabilities

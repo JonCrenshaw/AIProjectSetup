@@ -10,7 +10,7 @@ Shared skills refer to these capabilities by name. Adding a tool means filling i
 | Instructions file name | The file the tool reads for project instructions (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, …), and any audit the tool offers for it (stale rules, missing files, contradictions) |
 | Local-only files | Per-user files the tool writes inside the project that must not be committed (they go in `.gitignore`) |
 | Run a skill | How a skill is invoked, by the user or by the model |
-| Fresh-context subagent | How to run a reviewer that shares none of the current session's context |
+| Fresh-context subagent | How to run a reviewer that shares none of the current session's context, and what of that context the host passes on anyway |
 | Session-start event | Something that runs automatically when a session starts |
 | Session-end event | Something that runs automatically when a session ends |
 | Pre-compaction event | Something that runs before the conversation is summarized |

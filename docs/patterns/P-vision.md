@@ -28,7 +28,7 @@ The instructions file says how to work on the project and `now.md` says what's n
 
 In the plugin's first trial, the setup interview asked for the idea in one paragraph and went straight to a first milestone. More rounds of questions changed that milestone from building an importer to doing research first, and the answers needed somewhere to live. That's this doc, and the deeper interview that fills it ([ADR 0056](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0056-deeper-intake-and-vision.md)).
 
-Before setup ends, a reader with no memory of the interview reads the vision, the instructions file, `now.md` and the first milestone. It lists what a session would still have to assume, and you answer those or mark them as research. That's the goldfish idea from [EGM](../egm.md), used without needing EGM.
+Before setup ends, a reader with no memory of the interview reads the vision, the instructions file, `now.md` and the first milestone. It lists what a session would still have to assume. You see the whole list, and answer each item or mark it as research. This "goldfish check" is the plugin's own step. It borrows one idea from [EGM](../egm.md), a reviewer that hasn't seen the conversation, and doesn't use or need EGM.
 
 ### In a session
 

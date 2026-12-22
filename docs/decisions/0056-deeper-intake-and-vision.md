@@ -1,6 +1,6 @@
 # 0056. A deeper setup interview, a goldfish check, and `P-vision`
 
-- Status: Accepted
+- Status: Accepted; amended by [0057](0057-standing-permission-and-intake-fixes.md) (what the goldfish reader is told, how its list is shown, the retrospective's own message)
 - Date: 2026-12-19
 
 ## Context

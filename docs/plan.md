@@ -247,7 +247,7 @@ All are tool-neutral SKILL.md files. They refer to *capabilities* ("run a fresh-
 7. **Doc map:** "what will need explaining later, and where should it live?" Suggests rows by project shape (code, non-code, data-heavy) on top of the five starter rows; the user decides ([ADR 0022](decisions/0022-doc-map-core-pattern.md), [ADR 0031](decisions/0031-doc-map-requirements-row.md)).
 8. **Patterns:** proposes core plus recommended ones based on the answers; the user confirms.
 9. **Feedback preference:** ask when it's worth sending (the default), always ask during wrap, or never.
-10. **Generate:** the instructions file, `now.md`, the vision doc if `P-vision` is on, `.setup/config.yml`, the doc map, the decisions README, the first milestone doc if any, `.gitattributes` (LF line endings), enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files come from each host adapter's templates when `P-permissions` is on; step 8 asks their questions and records the `permissions` keys; ADR 0024.) Then a **goldfish check**: a fresh-context reader gets only the written files and lists what a session with no memory of the interview would have to assume; the user answers each or marks it for research (ADR 0056).
+10. **Generate:** the instructions file, `now.md`, the vision doc if `P-vision` is on, `.setup/config.yml`, the doc map, the decisions README, the first milestone doc if any, `.gitattributes` (LF line endings), enabled pattern files, permission template, project-local auto-enable of the plugin. (The host settings files come from each host adapter's templates when `P-permissions` is on; step 8 asks their questions and records the `permissions` keys; ADR 0024.) Then a **goldfish check**: a fresh-context reader gets only the written files and lists what a session with no memory of the interview would have to assume; the user sees the whole list and answers each item or marks it for research (ADRs 0056, 0057).
 11. **Retrospective:** "Which questions were unclear? What did you override? What was missing?" The answers go to `.setup/feedback.md`. Then the one setup commit (ADR 0018), so the log goes in with it, after an offer to set a git identity in the project's own config (ADR 0056).
 
 ### Lesson routing (replaces gotchas.md)
@@ -312,7 +312,7 @@ Runtime, files, the quiet-when-not-set-up rule and the off switch: [ADR 0020](de
 - **Status line** (also a template, offered with core `P-context`, ADR 0025): shows `context_window.used_percentage` and records it for the nudge.
 - ~~Compaction instructions in `CLAUDE.md`~~: not documented as honored (M0 verification). Compaction is handled by the summary-instructions-before / reload-after hooks instead.
 
-**Wrap offer:** the instructions file and the `wrap` skill description tell Claude to *offer* the wrap when work looks finished or the user signals they're done. It never runs git steps without a yes.
+**Wrap offer:** the instructions file and the `wrap` skill description tell Claude to *offer* the wrap when work looks finished or the user signals they're done. It never runs git steps without a yes, given at the wrap or as a standing permission in the instructions file (ADR 0057).
 
 ---
 

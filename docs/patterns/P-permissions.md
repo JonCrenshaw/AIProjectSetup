@@ -8,7 +8,7 @@ nav_order: 17
 
 *Tier: recommended · Pattern file: [`catalog/patterns/P-permissions.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-permissions.md) · Skill: [`new-project`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/new-project/SKILL.md)*
 
-Commands that only read, and the project's gate commands, run without asking. Commands that push, merge, publish or send are never on the allowlist, and your tool's own permission mode decides whether they prompt. The approval is the yes the wrap asks you for.
+Commands that only read, and the project's gate commands, run without asking. Commands that push, merge, publish or send are never on the allowlist, and your tool's own permission mode decides whether they prompt. The approval is the yes the wrap asks you for, or a standing permission you wrote into the instructions file ([`P-wrap`](P-wrap.md)).
 
 ## What it is
 
@@ -47,6 +47,6 @@ Look at the last few commands you approved without thinking. Allow the read-only
 ## Related
 
 - [`P-gates`](P-gates.md): the gate commands are allowed so the wrap can run them.
-- [`P-wrap`](P-wrap.md): where the commit, push and merge happen, each with a yes.
+- [`P-wrap`](P-wrap.md): where the commit, push and merge happen, with your yes.
 - [`P-authority`](P-authority.md): who approves what; the allowlist enforces part of it.
 - [ADR 0024](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0024-permissions-keys-and-settings-templates.md): the config keys and the settings templates.
