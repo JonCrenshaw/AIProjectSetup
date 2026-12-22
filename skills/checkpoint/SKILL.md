@@ -40,8 +40,9 @@ Implements [`P-capture`](../../catalog/patterns/P-capture.md) and [`P-context`](
 
 ## In an unattended run
 
-In a loop started from a brief (`start`'s [`run-loop.md`](../start/run-loop.md)), the steps are the same, with nobody to ask:
-- `now.md` describes this branch: the draft PR, what it's stacked on if anything, how many questions wait for the maintainer, and the next item.
+In a loop started from a brief (`start`'s [`run-loop.md`](../start/run-loop.md)), nobody can be asked, and `now.md` and the milestone doc aren't written, unless the item is itself a change to one of them (ADR 0059):
+- **Steps 1 and 3 write to the loop's report entry instead:** what's done, what's left, what the branch is stacked on, and the questions that wait. The review writes the shared files as each branch lands.
+- **Step 2** still files decisions, on the work branch. A loose end goes in the entry, not the inbox.
 - A decision that is the maintainer's is parked or decided under a delegation, as `run-loop.md` says.
 - A lesson isn't written: list it under "Offers not taken" in the loop's report entry.
 - No offer to continue in a fresh session: every loop is one.

@@ -30,7 +30,7 @@ Cache each report for one hour, keyed by its filters.
 A report can be up to an hour old. Longer caching was turned down: it would serve stale numbers.
 ```
 
-Records are numbered in order. A stub with only the context and the decision is fine while you work; the wrap fills in the consequences. When a decision changes, the new record says which one it supersedes, and the old record's status line becomes "Superseded by 0012". Its text stays as it was.
+Records are numbered in order, counting records on unmerged branches. A stub with only the context and the decision is fine while you work; the wrap fills in the consequences. When a decision changes, the new record says which one it supersedes, and the old record's status line becomes "Superseded by 0012". Its text stays as it was.
 
 What needs a record: anything that changes behavior users rely on, a new dependency or service, a change to the load-bearing principle, and anything you'd otherwise have to explain twice.
 

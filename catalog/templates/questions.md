@@ -7,9 +7,9 @@
 - Kind: <engineering | threshold | wording | dependency | scope | product | cost | a project kind>
 - Status: <open | decided under delegation (<kind>, <delegation date>) | answered | carried | dropped>
 - Blocks: <the items or work that wait on it, or "nothing">
-- Options: <each option it weighed, one line each>
+- Options: <every option the maintainer might reasonably want, one line each, including ones the recommendation rejects; for a rule about numbers, what each gives for the same example>
 - Recommendation: <the option, and why in a sentence>
 - Decision record: <link to the Proposed (or delegated) record on its branch, if one>
 - Answer: <the maintainer's answer, in the review; for a delegated one, kept or reversed by NNNN>
 - Took the recommendation: <yes | no>
-- Filed as: <the record, milestone line or `now.md` line it went to>
+- Filed as: <empty until it is filed; then the record, milestone line or `now.md` line it went to>

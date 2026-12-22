@@ -1,6 +1,6 @@
 # 0058. Unattended mode in the skills: three files beside `start`, and the report as the run's memory
 
-- Status: Accepted
+- Status: Accepted; partly superseded by [0059](0059-runs-leave-shared-state-to-the-review.md) (loops don't write `now.md`; record numbers count unmerged branches in any session)
 - Date: 2026-12-22
 - Partly supersedes: [0053](0053-unattended-items-and-stops.md) (its table of stop conditions: two more, below)
 - Builds on: [0050](0050-unattended-run-lifecycle.md), [0051](0051-unattended-authority.md), [0055](0055-unattended-delegation.md)

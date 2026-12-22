@@ -11,7 +11,7 @@ guide: docs/patterns/P-adr.md
 ---
 
 ## What
-`docs/decisions/NNNN-slug.md`: context, decision, consequences. Numbered in order. To change a decision, write a new record that supersedes the old one and update the old one's status line.
+`docs/decisions/NNNN-slug.md`: context, decision, consequences. Numbered in order, counting records on unmerged branches. To change a decision, write a new record that supersedes the old one and update the old one's status line.
 
 ## Why
 Months later, "why is it like this?" has no answer in the code, and agents will undo a deliberate choice they don't know about. Rewriting old records hides how the thinking changed; superseding keeps the trail.
