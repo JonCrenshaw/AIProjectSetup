@@ -133,3 +133,26 @@ Each loop: `claude -p "/aips:start unattended run: <brief>" --plugin-dir <checko
 | 2 | Before the loops, a fresh-context reader of the new text listed 15 gaps. Among them: a run started by hand had no deny rules, a loop stopped by a wrong git identity couldn't be resumed, and a decision taken under a delegation kept a review from closing. | Fixed in PR 3 before loop 1 |
 
 **Not tried:** the setup and review sessions, a delegated decision, a stacked item, a failing gate, a cut-off loop, a project with no remote. The deny rules were never tested, since no loop tried a denied command.
+
+### The review session, on 0.11.0
+
+*Run 2026-12-22 by the maintainer in the desktop app, on the same trial project, with the released 0.11.0. Written from the session's own account (the maintainer asked it what was confusing, missing or wrong), the run's report and the project's feedback log.*
+
+**Result:** the review closed the run out. The parked question was answered (recommendation taken), both draft PRs were reworked and merged through the wrap, and the third item became the project's next step.
+
+**The conflict between the run's branches:** when the main branch was brought into the second branch, everything in `now.md` below the date conflicted as one block, since both branches had rewritten the file. It was quick to settle only because the same session had just written the main branch's version. The milestone log, the code and the tests conflicted too.
+
+| # | Finding | Home (M8 PR 3.5, ADR 0059, unless named) |
+|---|---|---|
+| 1 | The answer to the question was written into its record at once, on a branch that wasn't up yet. The uncommitted edit blocked the switch to the first PR's branch, so the session used a separate worktree. | `run-review.md` steps 4 and 5 |
+| 2 | The merge guard then refused the merge from that worktree, because the PR's branch was checked out in the main folder. | `run-review.md`, one checkout |
+| 3 | The report said `Ended: not yet` with no summary or cost, though loop 3 had recorded a stop. The session had to ask whether the run was over. | `run-review.md` steps 1 and 2; the driver writes the summary from PR 4 on |
+| 4 | Commits are allowed only in a wrap, but bringing the main branch into the next branch makes one. | `run-review.md` step 5 |
+| 5 | `now.md` on the branch said "merged" while the guard was refusing the merge. | `wrap` step 9 |
+| 6 | Decision records on two unmerged branches can take the same number. | `adr` step 3 |
+| 7 | A decision known to be open before the run held up two of the three items. | `run-setup.md` step 2 |
+| 8 | Two items listed as independent changed the same code, and their branches conflicted. | `run-setup.md` step 2 |
+| 9 | The question left out an option the maintainer wanted ("always up"), so the answer needed a follow-up. | Questions template; `run-loop.md` |
+| 10 | The wrap's docs check was done without a fresh-context reader, and the user wasn't told. | `wrap` step 2 |
+| 11 | A record was added after the yes and mentioned only afterwards; the feedback step was put off in both wraps; the missing cost wasn't mentioned. | `run-review.md` steps 2, 5 and 6; the rest was the session not following `wrap` |
+| 12 | Notes about the run went into the run's own PRs. | `run-review.md`, "Where the review's own edits go" |

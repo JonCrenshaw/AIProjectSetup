@@ -1,6 +1,6 @@
 # Set up an unattended run
 
-Part of [`start`](SKILL.md), read when the user asks to set up a run. An ordinary interactive session that ends with a brief the user agreed to. Implements [`P-unattended`](../../catalog/patterns/P-unattended.md) (ADRs 0050 to 0054 and 0058 in the plugin repository).
+Part of [`start`](SKILL.md), read when the user asks to set up a run. An ordinary interactive session that ends with a brief the user agreed to. Implements [`P-unattended`](../../catalog/patterns/P-unattended.md) (ADRs 0050 to 0054, 0058 and 0059 in the plugin repository).
 
 ## Project facts to read
 
@@ -24,7 +24,9 @@ They are starting values for the brief. The run reads the brief, not the config.
    - **`.setup/local/` is gitignored.** If not, offer to add it.
    - **A clean tree, on a main branch level with the remote's.** Unfinished work goes through a wrap first; the run would otherwise stop at it.
 
-2. **The items.** Draft them from `now.md`, the active milestone's PR table and what the user asked for, in order. For each: what done looks like, what it depends on, and what depth of research and sources it needs, including whether a fact that can't be checked may go in marked unverified. Unmerged branches of an earlier run that an item needs are listed under the brief's Context. Ask the user what the files don't answer, since nobody can ask later. A call you can already see coming is cheaper to settle now than to park.
+2. **The items.** Draft them from `now.md`, the active milestone's PR table and what the user asked for, in order. For each: what done looks like, what it depends on, and what depth of research and sources it needs, including whether a fact that can't be checked may go in marked unverified. Unmerged branches of an earlier run that an item needs are listed under the brief's Context. Ask the user what the files don't answer, since nobody can ask later.
+   - **Decisions already known to be open:** name each one with the items that wait on it, and settle it now if the user can. One parked call can hold up most of a run.
+   - **Items that change the same code:** look at which files each will touch. Two "independent" ones that change the same lines will conflict in the review. Join them into one item, or make one depend on the other: it then stacks and is written on top of the first, though a squash merge can still ask for a conflict to be settled. Or tell the user to expect it.
 
 3. **Limits.** Propose an end time, how many usage windows the run may use, the most loops, a budget, and the limits from the table above. A budget is required with an API key. Merging is off: no merge mode exists yet.
 

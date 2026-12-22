@@ -2,6 +2,16 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.11.1 (2026-12-22)
+
+Fixes from the first review of an unattended run. Nothing for projects to change. If a run started on 0.11.0 is still waiting for its review, its branches may each have rewritten `now.md`: expect that conflict as they merge.
+
+- **A run's branches no longer conflict over `now.md`** (ADR 0059). Loops leave `now.md`, the milestone doc and the feedback log alone. What they'd have written goes in the run's report and each draft pull request, and the review updates the files as each branch lands.
+- **The review runs in a clearer order** (ADR 0059). It works out whether the run is over before asking you, keeps your answers in the questions file until their branch is up, and finishes one branch at a time in one folder. It tells you that a yes to rework or merge a pull request also covers bringing the main branch into it.
+- **Better briefs and questions.** Setting up a run now names decisions already known to be open, so you can settle them first, and looks for items that would change the same code. Parked questions list every option you might want, with an example for number rules.
+- **Decision records on unmerged branches count** when the next number is picked (ADR 0059), in every session.
+- **The wrap tells you more:** whether a fresh reader or the session itself checked the docs, and, if a merge is refused, that the branch's `now.md` says merged although it isn't.
+
 ## 0.11.0 (2026-12-22)
 
 The skills can now work through a written brief with nobody at the keyboard. The script that starts one loop after another comes in a later release, so for now each loop is started by hand. Nothing is required of projects set up earlier. A project that will use unattended runs may add one sentence to the wrap section of its `AGENTS.md`: "In an unattended run, the run's brief is the yes for its own work branches, commits, pushes and draft PRs, and for nothing else." It may also add `unattended.*` keys to `.setup/config.yml`, and `Rejected` to the statuses in its decisions README.

@@ -1,6 +1,6 @@
 # Decision records (ADRs)
 
-One file per non-trivial decision: `NNNN-short-slug.md`, numbered in order. **Append-only:** to change a decision, write a new record that supersedes the old one and update the old one's status line. Never rewrite history.
+One file per non-trivial decision: `NNNN-short-slug.md`, numbered in order, counting records on unmerged branches. **Append-only:** to change a decision, write a new record that supersedes the old one and update the old one's status line. Never rewrite history.
 
 Needs a record: anything that changes behavior users rely on, a new dependency or service, a change to the load-bearing principle, anything you'd have to explain twice.
 
