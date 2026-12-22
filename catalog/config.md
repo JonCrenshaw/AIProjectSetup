@@ -96,6 +96,18 @@ Tool-neutral answers for host settings files (ADR 0024, filling the section ADR 
 
 Never put an outward-facing command (push, merge, release, publish, creating issues, comments or repositories, sending messages, deleting remote data) or a local commit in `permissions.allow`; `new-project` doesn't write one (commits happen only in a wrap, with a yes).
 
+### Unattended runs
+
+Starting values the setup session puts in a run's brief (`P-unattended`; ADRs 0053, 0054). The run and its driver read the brief, so changing a key affects the next run only.
+
+| Key | Type | Default | Read by |
+|---|---|---|---|
+| `unattended.questions_limit` | integer ≥ 1 | `10` | `start` (setting up a run): the run stops when this many questions are open · `P-unattended` |
+| `unattended.stacking_limit` | integer ≥ 1 | none: no limit | `start` (setting up a run): the most unmerged branches in one chain · `P-unattended` |
+| `unattended.gate_failures` | integer ≥ 1 | `2` | `start` (setting up a run): the run stops when the gates have failed this many times on one item · `P-unattended` |
+| `unattended.failed_loops` | integer ≥ 1 | `2` | `start` (setting up a run): the run stops after this many failed loops in a row · `P-unattended` |
+| `unattended.cost_notice` | boolean | `true` | `start` (setting up a run): `false` leaves out the cost notice; the checks still run · `P-unattended` |
+
 ## Adding a key
 
 1. Add it here: type, default, who reads it. The default must keep existing projects working unchanged.

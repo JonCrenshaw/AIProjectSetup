@@ -38,7 +38,7 @@ Run the `start` skill. Without it: fetch and pull the main branch if the remote 
 
 ## Finishing: wrap
 
-Offer to wrap (`wrap` skill) when a piece of work looks finished or the user signals they're done. Never run its git steps without a yes. Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely. Merges happen only in the wrap.
+Offer to wrap (`wrap` skill) when a piece of work looks finished or the user signals they're done. Never run its git steps without a yes. Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely. Merges happen only in the wrap. In an unattended run, the run's brief is the yes for its own work branches, commits, pushes and draft PRs, and for nothing else.
 
 {{pattern_sections}}
 

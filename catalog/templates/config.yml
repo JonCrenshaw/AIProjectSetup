@@ -65,3 +65,11 @@ permissions:
   allow: []                    # extra commands to allow besides read-only and gates, e.g. ["npm run lint *"]
   auto_enable: false           # default false; true turns the plugin on for everyone who opens the folder
   auto_update: false           # default false; with auto_enable, true gives everyone who trusts the folder each new plugin release automatically
+
+# --- Unattended runs (starting values for each run's brief) ---
+unattended:
+  questions_limit: 10          # default 10 open questions before a run stops
+  # stacking_limit: 3          # most unmerged branches in one chain; default: no limit
+  gate_failures: 2             # default 2 on one item
+  failed_loops: 2              # default 2 in a row
+  cost_notice: true            # default true; false leaves out the notice, never the checks

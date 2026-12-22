@@ -38,6 +38,14 @@ Implements [`P-capture`](../../catalog/patterns/P-capture.md) and [`P-context`](
 
 4. **Report** in one or two lines: what changed, and the next step.
 
+## In an unattended run
+
+In a loop started from a brief (`start`'s [`run-loop.md`](../start/run-loop.md)), the steps are the same, with nobody to ask:
+- `now.md` describes this branch: the draft PR, what it's stacked on if anything, how many questions wait for the maintainer, and the next item.
+- A decision that is the maintainer's is parked or decided under a delegation, as `run-loop.md` says.
+- A lesson isn't written: list it under "Offers not taken" in the loop's report entry.
+- No offer to continue in a fresh session: every loop is one.
+
 ## In a long session
 
 If this checkpoint falls at the end of a step and the session has been long, offer to continue in a fresh session. `now.md` is the handover: a new session only needs to run `start`.

@@ -9,7 +9,7 @@ Needs a record: anything that changes behavior users rely on, a new dependency o
 ```markdown
 # NNNN. <Title>
 
-- Status: Accepted | Proposed | Superseded by NNNN
+- Status: Accepted | Proposed | Rejected | Superseded by NNNN
 - Date: YYYY-MM-DD
 
 ## Context

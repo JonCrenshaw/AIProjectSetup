@@ -41,7 +41,7 @@ Offer to wrap when a piece of work looks finished or the maintainer signals they
 
 Wrap = update `now.md` (replace, don't append; exactly one next step) → check docs are consistent with what changed → triage notes → commit → push → PR → merge → `main` clean.
 
-Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely (ADR 0035), and the scheduled practices refresh, which commits, pushes and opens a draft PR on its own `claude/` branch for the maintainer to review (ADR 0037). Merges happen only in the wrap.
+Commits, PRs and merges happen only as part of a wrap, except an early push of the work branch and a draft PR, with a yes, when a check runs only remotely (ADR 0035), and the scheduled practices refresh, which commits, pushes and opens a draft PR on its own `claude/` branch for the maintainer to review (ADR 0037). Merges happen only in the wrap. In an unattended run, the run's brief is the yes for its own work branches, commits, pushes and draft PRs, and for nothing else (ADR 0051).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start a work session on this project. Loads the current state, checks for staleness and a missed wrap, triages the notes inbox, and confirms the session goal before any edit. Use at the beginning of a session, or when the user says "start", "where were we" or "what's next".
+description: Start a work session on this project. Loads the current state, checks for staleness and a missed wrap, triages the notes inbox, and confirms the session goal before any edit. Use at the beginning of a session, or when the user says "start", "where were we" or "what's next". Also sets up an unattended run, reviews a finished one, and runs one loop of it when the prompt hands over a brief.
 ---
 
 # Start a session
@@ -8,6 +8,13 @@ description: Start a work session on this project. Loads the current state, chec
 Implements [`P-start`](../../catalog/patterns/P-start.md), reading [`P-now`](../../catalog/patterns/P-now.md).
 
 **Make no edits in this skill** except the ones the user approves in steps 4–6 (and two small files under `.setup/local/`: step 1's retrofit offer record and step 4's snooze file). Finish by confirming the goal.
+
+## Which kind of session?
+
+- **A loop of an unattended run:** the prompt says `unattended run:` and gives the path of a `brief.md`. Nobody can answer a question. Follow [`run-loop.md`](run-loop.md) instead of the steps below.
+- **The user asks to set up an unattended run:** follow steps 1 to 3 below, then [`run-setup.md`](run-setup.md).
+- **The user hands over or takes back a kind of decision for runs:** [`run-review.md`](run-review.md), "Withdrawing a delegation".
+- **Anything else:** the steps below. Step 2 finds a run that is waiting for its review.
 
 ## Project facts to read
 
@@ -37,6 +44,8 @@ Read `.setup/config.yml` if it exists. Use these keys, or the defaults (key refe
    - If `now.md` says a PR merged (a wrap that handed the merge to auto-merge writes it that way; ADR 0047) and it's still open, say so and why: a check failed, a check is still pending, or a review is waiting. Offer to run the wrap again from its merge step; a failed check is new work.
    - If `now.md`'s date is older than `staleness.recap_after_days`, open with a three-line recap: where things stand, what was last done, the next step.
    - **Checks left for this start.** If an in-flight or blocked item in `now.md` names something to confirm at the next session start (a file a hook should have written, a line the status should show, a fix to see live), check each one now and report what you saw, before proposing the goal.
+
+   - **A run waiting for its review.** If a `.setup/local/runs/*/report.md` has loop entries and says `Reviewed: no`, say when the run was and how many questions and draft PRs wait, and propose its review as the goal (step 6): [`run-review.md`](run-review.md). Branches and uncommitted files the report accounts for are the run's, not a missed wrap (step 3).
 
 3. **Missed wrap.** Compare when `now.md` was last changed (its date and its last commit) with the latest commits on the current branch and any uncommitted changes.
    - Newer work than `now.md` means the last session probably ended without a checkpoint. Say what you see (commits, changed files) and offer a **recovery checkpoint**: the `checkpoint` skill, using what git shows plus the previous session's transcript (below) if the host provides transcript access. If the user accepts, run it **after step 6**, so its next step matches the confirmed goal.
@@ -75,6 +84,7 @@ Keep it short:
 Status: <branch> · now.md <N> days old | no now.md · <clean | N uncommitted files>
 <recap, staleness or missed-wrap notes, if any>
 <retrofit offer (not set up, or older setup), if any>
+<unattended run waiting for review, if any>
 <feedback line, if any>
 <inbox proposals, if any>
 Proposed goal: <one line>. OK?

@@ -28,6 +28,8 @@ Very short sessions that only answer a question. The goal check is still worth i
 - Checks left for this start: in-flight items in `now.md` that name something to confirm at the next session start are checked before the goal is proposed.
 - Stale report: if time passes between the start report and the first edit, check whether the main branch or `now.md` changed meanwhile, and run start again if so.
 
+- Unattended runs (`P-unattended`): start also sets up a run, proposes the review of a finished one before new work, and, given a brief, runs one loop without asking.
+
 ## With host capabilities
 - **Session-start event:** runs the cheap checks automatically and injects a short status, so nobody has to ask.
 - **Transcript access:** lets a recovery checkpoint read the previous session instead of guessing from git. A read-only reader in a fresh context lists what it left unfiled, picking transcripts by time rather than trusting the last session-end record; the user approves each item.

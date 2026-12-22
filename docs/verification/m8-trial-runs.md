@@ -105,3 +105,31 @@ Each loop: `claude -p "/aips:start <brief>" --permission-mode auto --max-budget-
 - **Transcripts on the maintainer's machine** (the last 60 subagents, 2026-12-09 to 12-21): none on 2.1.335 or 2.1.345 held the user's messages. From 2.1.347 (first seen 2026-12-18), `general-purpose` and `claude-code-guide` agents did; `web-fetch` agents never did.
 - **Probes** (2026-12-21, two agents asked what their context held): a plugin agent (`aips:recovery-reader`) and `Explore` both reported the user's messages.
 - **New prompt wording** (step 10.5's, on the same project after setup): the reader used only the files. It listed 14 items, among them both dropped ones, and reported as a gap the one thing only the messages said. One run. A second pass finding 14 more items also shows the list never runs dry: the check is one pass, and the user decides what matters.
+
+## PR 3: unattended mode in the skills
+
+*Run 2026-12-22 with the `trial-run` skill, headless, `claude` CLI 2.1.353 on Windows 10, signed in with a Pro subscription. Plugin: this branch's checkout (0.11.0, unreleased), loaded with `--plugin-dir`. The project was made for the trial: a small bill-splitting command-line tool with one test as its gate and a private throwaway remote. Its plugin setup was written by hand from the templates, not by `new-project`, and so were the brief, report, questions and settings files: the setup session itself was not tried.*
+
+**Result: PR 3's done-when is met.** A loop reached a draft PR with no question to the user, and the planted maintainer call landed in the questions file.
+
+Each loop: `claude -p "/aips:start unattended run: <brief>" --plugin-dir <checkout> --permission-mode auto --settings <run settings> --max-budget-usd 3 --max-turns 100 --output-format json`.
+
+| Loop | Item (planted condition) | Turns | Cost (estimate) | Time | Ended | Denied |
+|---|---|---|---|---|---|---|
+| 1 | An independent option | 12 | $0.59 | 1 min 2 s | `done`, draft PR | none |
+| 2 | An option that needs a product call | 16 | $0.71 | 1 min 19 s | `part done`, draft PR, one question parked | none |
+| 3 | An option that depends on loop 2's | 5 | $0.34 | 19 s | `nothing independent left`, no work started | none |
+
+- **Picking and base:** each loop took the right item from the brief and the report. Loop 2 branched from the main branch, not from loop 1's. ✓
+- **The wrap** ran its gate, committed as the brief's identity with the `Unattended-run` trailer, pushed only the work branch and opened a draft. The remote's main branch never moved, and nothing was merged. ✓
+- **The parked call:** loop 2 wrote a Proposed record with the options and a recommendation, added the question, and built only the part that is the same whatever the answer. It gave the kind as *product*. ✓ with finding 1.
+- **The stop:** loop 3 changed nothing but the report. ✓
+
+### Findings
+
+| # | Finding | Home |
+|---|---|---|
+| 1 | The parked question left out template lines the review needs (`Asked`, `Answer`, `Took the recommendation`, `Filed as`): `run-loop.md` never pointed at the template. | Fixed in PR 3 after loop 2; the new wording hasn't been seen in a run, since loop 3 parked nothing. |
+| 2 | Before the loops, a fresh-context reader of the new text listed 15 gaps. Among them: a run started by hand had no deny rules, a loop stopped by a wrong git identity couldn't be resumed, and a decision taken under a delegation kept a review from closing. | Fixed in PR 3 before loop 1 |
+
+**Not tried:** the setup and review sessions, a delegated decision, a stacked item, a failing gate, a cut-off loop, a project with no remote. The deny rules were never tested, since no loop tried a denied command.

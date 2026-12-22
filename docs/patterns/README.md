@@ -42,7 +42,7 @@ Optional patterns have an ID but aren't built yet. The setup interview names the
 | `P-domain-audit` | Domain correctness audit | A project's own audit skill for the mistakes that would hurt most in its domain, such as a data-leakage check, sourced reference values or a proofreading pass. Planned for M10. |
 | `P-costs` | Cost tracking | Where API and hosting spend is recorded, and when it's reviewed. Planned for M9. |
 | `P-worktrees` | Parallel-session hygiene | For projects that run several agent sessions at once: clean up leftover worktrees and branches, and keep two sessions from editing `now.md` at once. |
-| `P-unattended` | Unattended runs | Hand the project to an agent for hours from one written brief. It runs start, work and wrap itself, stops at draft pull requests unless you allow merges, and parks your decisions for you, with a setup session before each run and a review after it. Being built in M8: the design is decided, the skills and the driver come next. |
+| `P-unattended` | Unattended runs | Hand the project to an agent for hours from one written brief. It runs start, work and wrap itself, stops at draft pull requests unless you allow merges, and parks your decisions for you, with a setup session before each run and a review after it. Being built in M8: the skills are in, the driver that starts each loop comes next. |
 
 ## Page format
 

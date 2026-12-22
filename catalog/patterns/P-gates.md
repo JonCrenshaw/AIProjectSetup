@@ -20,7 +20,7 @@ If the agent only learns about a failure from CI, it finds out after the session
 Non-code projects, or code projects with no automated checks yet. `gates` defaults to none and the wrap skips the step, offering to add a check once one appears. Without CI, the local half still works on its own.
 
 ## Implementation
-- `gates`: a list of shell commands, run from the project root, in order. The first failure stops the wrap: the PR stays a draft and the failure goes in `now.md`.
+- `gates`: a list of shell commands, run from the project root, in order. The first failure stops the wrap: the PR stays a draft and the failure goes in `now.md`. In an unattended run the work still reaches a draft PR that names the failure, and the next loop takes the item again (ADR 0058).
 - When `gates` is empty and a check command appears (tests, a lint script, a validator), the wrap offers to add it, so the pattern can start later than setup.
 - Keep gates fast enough to run every wrap. Slow suites belong in CI only, and are named as CI-only in the instructions file.
 - CI runs the same commands. When a gate is added or changed, change the CI workflow in the same PR.
