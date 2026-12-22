@@ -24,6 +24,8 @@ It ends with the next step and a suggestion: carry on in this session, or start 
 
 **If you'd rather not be asked each time,** tell the agent it has standing permission to commit and merge. It writes that into `AGENTS.md` with the date, and once that's on your main branch, later wraps say what they'll do and carry on. A failing check still stops them, and creating a repository or publishing anything still asks. Delete the sentence to go back to being asked. The agent won't suggest this itself ([ADR 0057](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0057-standing-permission-and-intake-fixes.md)).
 
+**In an unattended run** nobody is there to say yes. The brief you agreed to beforehand is the yes for the run's own branches and draft pull requests, and nothing else, so the wrap stops at the draft ([ADR 0051](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0051-unattended-authority.md)). Your standing permission doesn't let a run merge.
+
 ## Why
 
 If tidying up is a separate step you have to remember to ask for, it gets skipped whenever work is merged some other way, which is most of the time. Tying it to shipping means every merge made through the agent has passed the consistency pass: `now.md` is current, the docs match the code, and the gates passed ([ADR 0009](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0009-wrap-tied-to-shipping.md)).

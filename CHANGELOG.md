@@ -2,6 +2,17 @@
 
 Semantic versioning (plan §13). Installed copies only update when the version changes, so every release bumps `version` in `.claude-plugin/plugin.json`.
 
+## 0.11.0 (2026-12-22)
+
+The skills can now work through a written brief with nobody at the keyboard. The script that starts one loop after another comes in a later release, so for now each loop is started by hand. Nothing is required of projects set up earlier. A project that will use unattended runs may add one sentence to the wrap section of its `AGENTS.md`: "In an unattended run, the run's brief is the yes for its own work branches, commits, pushes and draft PRs, and for nothing else." It may also add `unattended.*` keys to `.setup/config.yml`, and `Rejected` to the statuses in its decisions README.
+
+- **Set up a run** (ADRs 0050, 0052, 0053, 0054). Ask `start` to set up an unattended run. It drafts a brief with you: the items, the limits, the commands to allow, the git identity, what the run could cost, and about how much it will finish. It won't start a new run while the last one is unreviewed.
+- **A loop asks nothing** (ADRs 0051, 0053, 0058). Started from a brief, `start` picks the next item that doesn't wait on you, works on it, and wraps it as far as a draft pull request. It never merges, even if your `AGENTS.md` gives standing permission. Its commits carry an `Unattended-run:` line.
+- **Your decisions wait for you** (ADR 0055). A call that's yours is parked as a question with a recommendation, and work that depends on it waits. You can hand over kinds of decision you'd rather not be asked about. Runs then decide those and list them for you to check.
+- **Review a run** (ADRs 0050, 0055). The next `start` proposes the review: decisions made on your behalf first, then each question, then the draft pull requests in order.
+- **New config keys** `unattended.questions_limit`, `unattended.stacking_limit`, `unattended.gate_failures`, `unattended.failed_loops` and `unattended.cost_notice`: starting values for each brief.
+- **Decision records can be `Rejected`** (ADR 0058), for a proposal you turn down.
+
 ## 0.10.1 (2026-12-21)
 
 Fixes from a trial of the new setup interview, and a way to stop the wrap asking each time. Nothing is required of projects set up earlier. If your `AGENTS.md` already says you've given standing permission to commit or merge, the wrap now honors it; delete the sentence if you'd rather be asked.

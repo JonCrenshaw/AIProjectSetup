@@ -7,7 +7,7 @@ One file per non-trivial decision: `NNNN-short-slug.md`, numbered in order. **Ap
 ```
 # NNNN. Title
 
-- Status: Accepted | Superseded by NNNN | Proposed
+- Status: Accepted | Superseded by NNNN | Proposed | Rejected
 - Date: YYYY-MM-DD
 
 ## Context

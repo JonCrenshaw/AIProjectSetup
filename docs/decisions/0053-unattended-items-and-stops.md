@@ -1,6 +1,6 @@
 # 0053. Unattended runs: what the run works through, and when it stops
 
-- Status: Accepted
+- Status: Accepted; partly superseded by [0058](0058-unattended-mode-in-skills.md) (two more stop conditions: git identity, uncommitted work the run didn't make)
 - Date: 2026-12-19
 
 ## Context

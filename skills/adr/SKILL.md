@@ -16,9 +16,9 @@ Implements [`P-adr`](../../catalog/patterns/P-adr.md), as part of [`P-capture`](
 
 1. **Is it a decision worth recording?** Yes if it changes behavior users rely on, adds a dependency or service, touches the load-bearing principle, or would need explaining twice. A choice anyone would make without thinking isn't one.
 
-2. **Who decided?** If the user agreed to it, status `Accepted`. If you're proposing it, status `Proposed` and ask the user.
+2. **Who decided?** If the user agreed to it, status `Accepted`. If you're proposing it, status `Proposed` and ask the user. In an unattended run nobody can answer: a call the maintainer owns stays `Proposed` with a question parked, or is `Accepted` with a line naming the delegation it was taken under ([`run-loop.md`](../start/run-loop.md), "Calls the maintainer owns"). A `Proposed` record the user turns down becomes `Rejected`, with a line saying why.
 
-3. **Number and name.** Next number after the highest existing `NNNN-*.md` (start at `0001`). Slug: a few lowercase words, hyphenated.
+3. **Number and name.** Next number after the highest existing `NNNN-*.md` (start at `0001`). In an unattended run, look on the main branch and on every unmerged branch of the run (and any earlier one the brief lists), so two branches don't take the same number. Slug: a few lowercase words, hyphenated.
 
 4. **Write it.** Short: the reasoning is the valuable part.
    - **Context:** the problem or question, and the options considered.

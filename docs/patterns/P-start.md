@@ -21,6 +21,8 @@ A short routine, run by the `start` skill or by hand from the instructions file:
 5. **Inbox and feedback:** propose a home for each note in the inbox; offer to send process feedback once enough has piled up.
 6. **Confirm the goal:** propose today's goal from `now.md`'s next step and wait for a yes.
 
+If an unattended run finished since you were last here, start proposes reviewing it before any new work.
+
 The output is a few lines: branch, how old `now.md` is, anything stale, the proposed goal.
 
 ## Why

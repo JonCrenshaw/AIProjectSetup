@@ -29,7 +29,7 @@ Projects with almost no design choices (a single document, a short script). Mini
 ```markdown
 # NNNN. Title
 
-- Status: Accepted | Proposed | Superseded by NNNN
+- Status: Accepted | Proposed | Rejected | Superseded by NNNN
 - Date: YYYY-MM-DD
 
 ## Context

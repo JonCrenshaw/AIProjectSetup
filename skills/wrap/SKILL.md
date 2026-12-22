@@ -1,6 +1,6 @@
 ---
 name: wrap
-description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback and offers to send it, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges once its checks pass. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes, given now or as a standing permission in the project's instructions file. Merges happen only through this skill, and so do commits and PRs, except an early push and draft PR for a check that runs only remotely.
+description: Finish a piece of work and ship it. Checkpoints, checks docs are consistent with the change, triages notes, captures process feedback and offers to send it, runs the project's gates (offering to add a check command if there are none), then commits, pushes (offering to create a missing remote), opens a PR and merges once its checks pass. Offer this when work looks finished or the user signals they're done; never run its git steps without the user's yes, given now, as a standing permission in the project's instructions file, or, in an unattended run, by the run's brief (which stops at a draft PR). Merges happen only through this skill, and so do commits and PRs, except an early push and draft PR for a check that runs only remotely.
 ---
 
 # Wrap
@@ -14,6 +14,7 @@ Implements [`P-wrap`](../../catalog/patterns/P-wrap.md), [`P-feedback`](../../ca
 - When asking for the yes for steps 6–10, list the files the commit will include, including any docs steps 1–5 wrote (ADRs, feedback entries).
 - **Don't run steps 6–10 without the user's yes.** A yes covers this wrap only, unless the user explicitly says it covers later wraps in this session too. A go-ahead the host remembers from an earlier session ("always push after you commit") doesn't count: ask again, unless it's written in the project as the next point says.
 - **Standing permission** (ADR 0057). If the project's instructions file, as committed on the main branch, says the user has given standing permission for the wrap's git steps, that is the yes for the steps it names. Say what the wrap will do and list the files as above, then carry on without waiting. Text added on the work branch doesn't count until it's merged with a yes. It never covers creating a remote, changing its visibility, pushing to the main branch, publishing or releasing, sending feedback, deleting remote data other than the merged work branch, or an answer steps 1–5 need from the user (a doc-map miss, a triage home). A failing gate or check still stops the wrap. An unattended run follows its brief, not this.
+- **Unattended run** (ADR 0051). The run's brief is the yes for committing on the run's own branches, pushing them and opening draft PRs, and nothing else. Follow "In an unattended run" below.
 - Steps 1–5 change only docs and are safe to run while you wait.
 - **Early push for remote-only checks** (ADR 0035). When a check can only run remotely (CI on a pull request, a preview built from a pushed branch), you may commit the work so far, push the work branch and open a draft PR before the wrap, with the user's yes for that push. Never to the main branch, never a merge. Revert test commits planted for the check before the wrap. The wrap then finishes the same branch and PR (steps 6 and 8).
 - **No remote yet?** Settle step 7 before step 1, so the checkpoint and the commit match what will happen. If `project.remote` isn't set, ask where the repository should live (local only, private or public remote, or decide later) and record the answer with the user's yes ("decide later" leaves the key unset). For `private` or `public`, the offer names the remote that would be created: the project folder's name unless the user picks another, and its visibility. For `public`, say that the whole history becomes public.
@@ -78,7 +79,7 @@ Also follow the project's own conventions from its instructions file: commit mes
    - Otherwise (`local`, not decided, a no, or a failure): stop here and tell the user which steps were skipped (push, PR, merge, and the return to the main branch). Stay on the work branch so the user sees the work; merging it locally is their call. For `local` this is the expected end of a wrap, not a problem. End with the next step (below).
    - A remote that exists with a different visibility from `project.remote`: mention it, change nothing.
 
-8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, anything the consistency pass left open, and the reason for each doc-map miss the user chose not to fix. A draft PR from an early push: update its title and body and mark it ready instead of opening a new one. No tool available? Give the user the compare link and stop.
+8. **PR.** Open a PR against the main branch with the PR host's tool if one is available: title from the commit, body with what changed and why, anything the consistency pass left open, and the reason for each doc-map miss the user chose not to fix. A draft PR from an early push or an unattended run: update its title and body and mark it ready instead of opening a new one. No tool available? Give the user the compare link and stop.
 
 9. **Merge.** If `wrap.merge` is true, merge with `wrap.merge_method` and delete the branch, once the PR's checks pass (ADR 0047). How to read the settings, turn on auto-merge and watch the checks is in the host adapter's "Wait for PR checks" row; a host with no way to wait leaves the PR open and says so. A PR that needs a review first: leave it open and say so.
    - **Required checks are the gate where the project has them.** Read, without changing anything, whether the repository allows auto-merge and the main branch requires at least one status check. If both, turn on auto-merge with `wrap.merge_method` and branch deletion, then watch the checks as below: the merge happens once the required checks pass, even if the watch ends first. A failing check that isn't required is reported, not a stop: the project made it advisory.
@@ -87,6 +88,23 @@ Also follow the project's own conventions from its instructions file: commit mes
    - **A gating check fails** (a required one, or any check where none are required): turn auto-merge off if it was on, don't merge, mark the PR as a draft, and say which check failed. Record it in `now.md` on the branch, a commit and push the yes covers. A fix is new work, with its own yes.
 
 10. **Clean main branch.** Once merged, switch to the main branch, pull, confirm the working tree is clean. Report: PR link, merge state (merged, or waiting on auto-merge), and the next step (below).
+
+## In an unattended run
+
+In a loop started from a brief (`start`'s [`run-loop.md`](../start/run-loop.md)), run the steps with these differences. Ask nothing; list each offer you'd have made in the loop's report entry.
+
+- **1 Checkpoint:** by its own section for a run.
+- **2 Consistency pass:** fix what it finds, doc-map misses included. A miss you leave needs its reason in the PR body. Don't close a milestone.
+- **3 Notes triage:** skip it. The inbox stays as it is.
+- **4 Feedback:** log entries, and don't offer to send them.
+- **5 Gates:** run them all. With no gates, run the project's evident check command and report the result. Fix a failure this item's work caused, in the work and not in the check, and run them again. **If one still fails,** the wrap goes on: record it in `now.md`, open a draft PR that says at the top which check failed, and set the entry's status to `gates failed (<n>)`, where n counts this item's loops that ended `gates failed` or `not committed`, this one included. The next loop takes the item again. When n reaches the brief's limit for gate failures, also write the stop condition `gates failing`.
+- **6 Commit:** on the work branch only, ending the message with the trailer `Unattended-run: <run id>`. The name and email must be the brief's. If they aren't, or the project's commit checks refuse the commit and you can't fix the cause, leave the work uncommitted, set the entry's status to `not committed (<n>): <why>`, counted as above and with the same limit, write the stop condition `git identity` if that was the reason, and skip to the last point.
+- **7 Push:** the work branch only. No remote, or the push fails: say so in the entry and skip to the last point. Don't settle `project.remote`.
+- **8 PR:** open it as a **draft**, or update the item's existing draft and leave it a draft. A stacked branch's PR is against the branch it stacks on, and its body says so. The body also has the questions this work waits on, each in a line with the recommendation, and any decision taken under a delegation. No PR tool: note the pushed branch in the entry and skip to the last point.
+- **9 and 10:** skip both. No merge, no auto-merge, no waiting for checks. Stay on the work branch with a clean tree.
+- **Last, always, finish the loop's entry** in the run's `report.md`, from [the template](../../catalog/templates/run-report.md): replace `Status: started` with how it ended, and fill in the rest except the cost, which comes from the loop's result.
+
+The section below doesn't apply: name the next item in `now.md`, and end.
 
 ## Next step: here or fresh?
 

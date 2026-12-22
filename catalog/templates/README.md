@@ -33,8 +33,8 @@ Rules:
 | [`inbox.gitignore`](inbox.gitignore) | [`P-inbox`](../patterns/P-inbox.md) | appended to `.gitignore` | Setup, if `P-inbox` is enabled |
 | [`milestone.md`](milestone.md) | [`P-milestones`](../patterns/P-milestones.md) | `{{paths.milestones}}m{{milestone_number}}-{{milestone_slug}}.md` | Setup for the first milestone, if `P-milestones` is enabled; later by the agent when planning one |
 | [`brief.md`](brief.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/local/runs/{{run_id}}/brief.md` | The setup session before each run |
-| [`questions.md`](questions.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/local/runs/{{run_id}}/questions.md` | A run's first parked question |
-| [`run-report.md`](run-report.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/local/runs/{{run_id}}/report.md` | A run's first loop |
+| [`questions.md`](questions.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/local/runs/{{run_id}}/questions.md` | The setup session before each run |
+| [`run-report.md`](run-report.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/local/runs/{{run_id}}/report.md` | The setup session before each run; loops and the driver fill it in |
 | [`delegations.md`](delegations.md) | [`P-unattended`](../patterns/P-unattended.md) | `.setup/delegations.md` | The first delegation, in a review session |
 | [`vision.md`](vision.md) | [`P-vision`](../patterns/P-vision.md) | `{{paths.vision}}` | Setup, if `P-vision` is enabled; `retrofit`'s adopt path where the project has no doc that does its job |
 | [`idea.md`](idea.md) | [`P-ideas`](../patterns/P-ideas.md) | `{{paths.ideas}}{{idea_slug}}.md` | By the agent, when an idea is parked. Setup only creates the folder if there's an idea to put in it. |
@@ -58,5 +58,5 @@ Rules:
 | `milestone_number`, `milestone_title`, `milestone_slug`, `milestone_goal`, `milestone_done_when` | The first milestone, if the user has one in mind | `milestone.md` |
 | `idea_slug`, `idea_title` | When an idea is parked | `idea.md` |
 | `run_id` | The setup session: `YYYY-MM-DD-HHMM` when the run starts | `brief.md`, `questions.md`, `run-report.md` |
-| `remote_note`, `merging`, `end_time`, `windows`, `max_loops`, `budget`, `questions_limit`, `stacking_limit`, `sign_in`, `usage_credits`, `credits_checked`, `git_identity`, `allow_rules`, `estimate`, `likely_stop` | The setup session's checks and the maintainer's answers (`P-unattended`) | `brief.md` |
+| `remote_note`, `merging`, `end_time`, `windows`, `max_loops`, `budget`, `questions_limit`, `stacking_limit`, `gate_failures`, `failed_loops`, `sign_in`, `usage_credits`, `credits_checked`, `git_identity`, `allow_rules`, `estimate`, `likely_stop` | The setup session's checks and the maintainer's answers (`P-unattended`) | `brief.md` |
 | `date`, `paths.*` | Today; config | several |
