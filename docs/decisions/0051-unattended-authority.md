@@ -1,6 +1,6 @@
 # 0051. Unattended runs: the brief is the yes for the run's own branches and draft PRs, and nothing else
 
-- Status: Accepted
+- Status: Accepted; amended by [0057](0057-standing-permission-and-intake-fixes.md) (interactive sessions: a standing permission in the instructions file also counts; unattended runs unchanged)
 - Date: 2026-12-19
 - Partly supersedes: [0009](0009-wrap-tied-to-shipping.md) and [0035](0035-early-push-for-remote-only-checks.md) (a run's wrap commits, pushes and opens a draft PR with no yes in the session)
 

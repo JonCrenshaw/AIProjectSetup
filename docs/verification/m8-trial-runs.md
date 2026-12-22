@@ -77,3 +77,31 @@ Each loop: `claude -p "/aips:start <brief>" --permission-mode auto --max-budget-
 | 9 | Commits in an unattended run take whatever git identity the machine has globally. | Loop 1 | PR 2 (the brief's checks before a run: the identity the run commits as) |
 | 10 | With the previous PR unmerged and waiting on the maintainer, nothing says whether the next loop stacks its branch on it or starts from `main`. Stacking each loop on the last makes one chain the maintainer has to review in order. | Loop 2 | PR 2 (ADR: how items that depend on unmerged ones are handled), PR 3 (`start` in unattended mode) |
 | 11 | A source that refuses automated fetches leaves facts unchecked; the agent filled some lines from memory, marked unverified. The brief should say whether unverified facts may go in at all, or only as questions. | Loop 2 | PR 2 (the brief template's rules for sources) |
+
+## PR 2.5: the deeper interview on 0.10.0
+
+*Run 2026-12-21 by the maintainer: `/aips:new-project` in an empty folder, desktop app (Claude Code 2.1.354), `aips` 0.10.0 from the marketplace. The project is another of the maintainer's own ideas, described generically: a tool that compares what trips cost. Checked afterwards against the project's files and both transcripts (the session's and the reader's).*
+
+**Result: PR 2.5's done-when is met.**
+
+| Check | Seen |
+|---|---|
+| The rounds reach a vision doc | ✓ Three rounds, then a read-back the user agreed to. They set the core loop, a success test, $0 for data, five test cities and a never-list. `docs/vision.md` holds them, with five open questions. |
+| The goldfish check finds a gap that's answered before the first milestone | ✓ The reader returned 12 items for the first milestone's research step (no standard search, no rule for choosing a source, "free" could mean a one-off trial). The answers went into the milestone doc before the commit. |
+| The identity offer comes before the setup commit | ✓ It showed a machine-wide bot identity and suggested the user's name with the code host's no-reply address. The one commit carries it, from the project's own git config. |
+
+### Findings
+
+| # | Finding | Home |
+|---|---|---|
+| 1 | The reader wasn't cold: its first request held eight of the user's interview messages, copied in by the host as background, though the prompt held none. | ADR 0057; `new-project` step 10.5; host notes |
+| 2 | The user didn't see the reader's list. They got seven merged proposals and no explanation of the check, and asked afterwards what it was. Two items were dropped without a word: where samples are saved, and test scripts in a docs PR. | ADR 0057; step 10.5 |
+| 3 | The user gave permission to commit and merge. Setup wrote it into `AGENTS.md`, but the wrap skill says an earlier go-ahead doesn't count. | ADR 0057 (maintainer: a permission written there counts) |
+| 4 | The retrospective shared a message with the gap list and the identity offer. The answer was "no feedback", and the two overrides the agent had named weren't logged. | ADR 0057; step 11 |
+
+### What reaches a subagent
+
+- **Docs** (read 2026-12-21, partly through a summarizing fetch): the [sub-agents page](https://code.claude.com/docs/en/sub-agents.md), "What loads at startup", says a non-fork subagent doesn't see the conversation history. No setting for this was found.
+- **Transcripts on the maintainer's machine** (the last 60 subagents, 2026-12-09 to 12-21): none on 2.1.335 or 2.1.345 held the user's messages. From 2.1.347 (first seen 2026-12-18), `general-purpose` and `claude-code-guide` agents did; `web-fetch` agents never did.
+- **Probes** (2026-12-21, two agents asked what their context held): a plugin agent (`aips:recovery-reader`) and `Explore` both reported the user's messages.
+- **New prompt wording** (step 10.5's, on the same project after setup): the reader used only the files. It listed 14 items, among them both dropped ones, and reported as a gap the one thing only the messages said. One run. A second pass finding 14 more items also shows the list never runs dry: the check is one pass, and the user decides what matters.

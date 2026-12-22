@@ -17,7 +17,7 @@ The project ships a permission allowlist for its AI tool: commands that only rea
 Too many prompts train the user to approve without reading, and a blanket allow removes the check entirely. Allowing the safe, frequent commands keeps prompts rare enough to read; leaving outward-facing ones off keeps the host's own check (its prompt, or its automatic review) in place. The approval itself is the yes the wrap asks for in chat; where the host prompts too, that's a second yes.
 
 ## When you don't need it
-Tools with no permission model, or users who prefer to approve every command. Then the instructions file's "never run git steps without a yes" rule is the only check.
+Tools with no permission model, or users who prefer to approve every command. Then the instructions file's "never run git steps without a yes" rule is the only check (with a standing permission, `P-wrap`, only the gates and the PR's checks are left).
 
 ## Implementation
 - Allow: read-only version-control and file commands (beyond what the tool already allows without asking); one exact rule per command under `gates`; the commands under `permissions.allow`.

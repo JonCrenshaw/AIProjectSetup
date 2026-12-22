@@ -22,6 +22,7 @@ In EGM's terms, the *elephant* holds your project context and drafts the specifi
 - **Use EGM for a feature big enough to need a spec.** Most work doesn't: a bug fix, a small change, a refactor with an obvious shape.
 - **Link, don't copy.** A milestone doc or decision record that depends on a design links to its file in `docs/designs/` and doesn't restate it. If the design changes, there's one place to change it. A doc map row can name `docs/designs/` as the home for feature designs.
 - **The milestone splits the work, the design shapes it.** An approved spec says what to build. The milestone doc splits it into one-session pull requests and tracks them. A design decision with consequences beyond the feature still gets a decision record, linking to the spec.
+- **The setup's goldfish check isn't EGM.** `new-project` ends with a check of that name: a separate reader goes through the new setup files and lists what a session would have to assume to start work. It borrows EGM's idea of a reviewer without the conversation, but it reviews the project's setup, not a design, and runs whether or not EGM is installed.
 - **No forking or copying.** This plugin doesn't ship EGM's skills. If EGM changes, the plugin's practices refresh (milestone M6) will pick it up.
 
 ## What's not built yet

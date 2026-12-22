@@ -8,7 +8,7 @@ nav_order: 7
 
 *Tier: core · Pattern file: [`catalog/patterns/P-wrap.md`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/catalog/patterns/P-wrap.md) · Skills: [`wrap`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/wrap/SKILL.md), [`checkpoint`](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/skills/checkpoint/SKILL.md)*
 
-The wrap is how work reaches the main branch. Tidying up comes first, then the git steps, and each git step waits for your yes.
+The wrap is how work reaches the main branch. Tidying up comes first, then the git steps, and the git steps wait for your yes.
 
 ## What it is
 
@@ -22,11 +22,13 @@ When work looks finished, or you say you're done, the agent offers to wrap:
 
 It ends with the next step and a suggestion: carry on in this session, or start a fresh one. Commits, pull requests and merges happen only in the wrap. The one exception is pushing the work branch early, with your yes, when a check can only run remotely, such as CI on a pull request ([ADR 0035](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0035-early-push-for-remote-only-checks.md)). Merges always wait for the wrap.
 
+**If you'd rather not be asked each time,** tell the agent it has standing permission to commit and merge. It writes that into `AGENTS.md` with the date, and once that's on your main branch, later wraps say what they'll do and carry on. A failing check still stops them, and creating a repository or publishing anything still asks. Delete the sentence to go back to being asked. The agent won't suggest this itself ([ADR 0057](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0057-standing-permission-and-intake-fixes.md)).
+
 ## Why
 
 If tidying up is a separate step you have to remember to ask for, it gets skipped whenever work is merged some other way, which is most of the time. Tying it to shipping means every merge made through the agent has passed the consistency pass: `now.md` is current, the docs match the code, and the gates passed ([ADR 0009](https://github.com/JonCrenshaw/AIProjectSetup/blob/main/docs/decisions/0009-wrap-tied-to-shipping.md)).
 
-Asking before each git step keeps outward-facing actions in your hands. A push or a merge is visible to others and hard to take back. Where the tool has a permission system, push and merge are kept off its allowlist, so its own check stays in place, and in a mode that asks, the tool asks too. Where it can guard commands, a merge is blocked if `now.md` wasn't updated on the branch.
+Asking before the git steps keeps outward-facing actions in your hands. A push or a merge is visible to others and hard to take back. Where the tool has a permission system, push and merge are kept off its allowlist, so its own check stays in place, and in a mode that asks, the tool asks too. Where it can guard commands, a merge is blocked if `now.md` wasn't updated on the branch.
 
 ### In a session
 

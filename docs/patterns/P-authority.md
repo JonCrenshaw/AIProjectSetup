@@ -43,4 +43,4 @@ Write that one line in `AGENTS.md`. The first time the agent decides something y
 ## Related
 
 - [`P-instructions`](P-instructions.md): where it's written.
-- [`P-wrap`](P-wrap.md): outward-facing steps (push, merge) always wait for your yes, whatever the split says.
+- [`P-wrap`](P-wrap.md): outward-facing steps (push, merge) always need your yes, whatever the split says: at each wrap, or once as a standing permission written in `AGENTS.md`.
