@@ -1,6 +1,6 @@
 # Now
 
-*Updated: 2026-12-22 · last-reviewed (best practices): 2026-12-15 ([record](verification/practices-review-2026-12-15.md))*
+*Updated: 2026-12-22 · last-reviewed (best practices): 2027-01-01 ([record](verification/practices-review-2027-01-01.md))*
 
 **Active branch / PR:** none. M8 PR 3.5 (0.11.1, ADR 0059) merged: a run's loops leave `now.md`, the milestone doc and the feedback log to the review, plus the fixes from the first review session. Not yet seen in a run; PR 4's trial shows it. The `main` ruleset requires the `checks` CI job and "Allow auto-merge" is on (since 2026-12-18). The cloud task `aips practices refresh` runs on the 1st and 15th (setup in `hosts/claude/notes.md`).
 
